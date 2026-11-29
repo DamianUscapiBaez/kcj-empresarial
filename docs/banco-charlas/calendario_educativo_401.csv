@@ -1,0 +1,402 @@
+﻿codigo,fecha,tema,titulo,ambito,contenido,imagen,preguntas,aprobacion_ssoma
+CHS-20261126,2026-11-26,"IPERC continuo, PETS y controles críticos",Peligro no es lo mismo que consecuencia,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261127,2026-11-27,Inspección preoperacional y liberación,Checklist completado por adelantado,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261128,2026-11-28,Fatiga: señales y decisión de detenerse,Bostezos antes del primer servicio,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261129,2026-11-29,Visibilidad y puntos ciegos,Ver un camión minero no significa que su operador nos haya visto,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261130,2026-11-30,Averías y emergencias vehiculares,Temperatura alta del motor,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261201,2026-12-01,"Políticas institucionales, derechos y responsabilidades",Política sin versión identificada,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261202,2026-12-02,"Transporte de pasajeros, cinturones y capacidad",Un pasajero sin asiento,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261203,2026-12-03,"Salud ocupacional, altura y aptitud",Dolor de cabeza y mareo en altura,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261204,2026-12-04,"Embarque, descenso y maniobras de personal",Parada al otro lado de la vía,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261205,2026-12-05,Conciencia al volante,Llegar seguro vale más que llegar rápido,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261206,2026-12-06,"Lluvia, lodo y alerta roja en vías",Alerta roja antes de entrar,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261207,2026-12-07,Refugios y vías auxiliares,Intersección con vía principal,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261208,2026-12-08,Prioridad de paso e interacción,Dos camionetas de igual prioridad,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261209,2026-12-09,Comunicación radial y coordinación,Mensaje sin ubicación,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261210,2026-12-10,"Reporte de incidentes, investigación y acciones correctivas",Casi choque sin daño,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261211,2026-12-11,"Neumáticos, aros y repuestos",Corte lateral en neumático,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261212,2026-12-12,Fatiga: señales y decisión de detenerse,No recordar el último tramo,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261213,2026-12-13,"Monitoreo, alertas y evidencia digital",GPS sin señal reciente,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261214,2026-12-14,Tormentas eléctricas y refugio seguro,Pausa activa bajo alerta roja,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261215,2026-12-15,Conciencia al volante,La charla de seguridad puede esperar hasta estacionar,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261216,2026-12-16,Sentido de circulación y transiciones,De la vía convencional al tajo,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261217,2026-12-17,"Luces, señalización y sistemas de retroceso",Luz de freno intermitente,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261218,2026-12-18,"Cultura preventiva, formación y coordinación entre áreas",Lectura aprobada no acredita reunión,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261219,2026-12-19,Áreas restringidas y operaciones especiales,La zona de carguío no es parada de pasajeros,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261220,2026-12-20,Documentación y habilitación vehicular,SOAT por vencer antes del siguiente turno,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261221,2026-12-21,"Custodia vehicular, mantenimiento y entrega",Firma antes de inspeccionar,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261222,2026-12-22,Conducción nocturna,Luces bajas con alcance reducido,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261223,2026-12-23,"Frenos, dirección y fluidos",Pedal de freno diferente,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261224,2026-12-24,"Derrames, combustibles y kit antiderrame",Goteo cerca de drenaje,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261225,2026-12-25,Conducción en vía pública y site,Peatón próximo al cruce,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261226,2026-12-26,"Medio ambiente, residuos y orden",Botellas bajo los pedales,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261227,2026-12-27,"Sueño, descanso y programación de guardias",Turno adicional inesperado,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261228,2026-12-28,Distancia segura durante desplazamiento,Los cincuenta metros no son un objetivo fijo,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261229,2026-12-29,Extintores y respuesta inicial a incendios,Extintor debajo de equipaje,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261230,2026-12-30,Botiquines y primeros auxilios,Gasas consumidas y no repuestas,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20261231,2026-12-31,"Herramientas, encintado y trabajo seguro",Cinta vigente sobre herramienta dañada,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270101,2027-01-01,Autorización e ingreso a Operaciones Mina,La tarjeta no acompaña a otra unidad,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270102,2027-01-02,Adelantamiento y decisiones de espera,El camión de acarreo lento,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270103,2027-01-03,Estacionamiento y prevención de rodadura,Entrega en terreno inclinado,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270104,2027-01-04,"Niebla, polvo, heladas y visibilidad adversa",Niebla que se cierra en minutos,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270105,2027-01-05,"Medio ambiente, residuos y orden",Residuos de pasajeros,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270106,2027-01-06,Averías y emergencias vehiculares,Pinchadura en una curva,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270107,2027-01-07,Conducción nocturna,Vehículo contrario deslumbra,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270108,2027-01-08,Tormentas eléctricas y refugio seguro,Ingreso a mina con tormenta,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270109,2027-01-09,"Políticas institucionales, derechos y responsabilidades",Confirmación sin haber leído,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270110,2027-01-10,Documentación y habilitación vehicular,PDF de otra placa,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270111,2027-01-11,"Neumáticos, aros y repuestos",Desgaste irregular de una rueda,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270112,2027-01-12,Prioridad de paso e interacción,Equipo pesado en la intersección,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270113,2027-01-13,Áreas restringidas y operaciones especiales,Perforación al lado de la ruta,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270114,2027-01-14,"Embarque, descenso y maniobras de personal",Escalón húmedo,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270115,2027-01-15,"Niebla, polvo, heladas y visibilidad adversa",Polvo al cruzar maquinaria,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270116,2027-01-16,Comunicación radial y coordinación,Código similar al de otro vehículo,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270117,2027-01-17,Visibilidad y puntos ciegos,El poste del parabrisas,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270118,2027-01-18,"Cultura preventiva, formación y coordinación entre áreas",Pregunta que no comprendió,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270119,2027-01-19,Ergonomía y pausas activas,Asiento demasiado alejado,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270120,2027-01-20,Conciencia al volante,"Transportamos personas, no solamente pasajeros",Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270121,2027-01-21,Autorización e ingreso a Operaciones Mina,Licencia interna vigente,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270122,2027-01-22,"Frenos, dirección y fluidos",Dirección con juego excesivo,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270123,2027-01-23,Conducción en vía pública y site,Animal en carretera,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270124,2027-01-24,"Monitoreo, alertas y evidencia digital",Alerta de cámara que requiere revisión,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270125,2027-01-25,Botiquines y primeros auxilios,Vencimientos individuales,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270126,2027-01-26,"Luces, señalización y sistemas de retroceso",Direccional que no funciona,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270127,2027-01-27,Ergonomía y pausas activas,Volante y espalda,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270128,2027-01-28,Refugios y vías auxiliares,Un refugio condicional en tramo recto,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270129,2027-01-29,Estacionamiento y prevención de rodadura,Cuñas olvidadas,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270130,2027-01-30,"Lluvia, lodo y alerta roja en vías",Alerta roja mientras circula,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270131,2027-01-31,Sentido de circulación y transiciones,Salir del tajo sin conservar el hábito izquierdo,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270201,2027-02-01,Adelantamiento y decisiones de espera,Un gesto no es autorización,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270202,2027-02-02,Distancia segura durante desplazamiento,Lluvia repentina durante el servicio,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270203,2027-02-03,"Herramientas, encintado y trabajo seguro",Cambio de trimestre sin inspección,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270204,2027-02-04,"IPERC continuo, PETS y controles críticos",IPERC copiado del día anterior,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270205,2027-02-05,Extintores y respuesta inicial a incendios,Precinto ausente,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270206,2027-02-06,"Salud ocupacional, altura y aptitud",Visión borrosa,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270207,2027-02-07,"Transporte de pasajeros, cinturones y capacidad",Cinturón detrás de la espalda,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270208,2027-02-08,"Derrames, combustibles y kit antiderrame",Paños usados en el kit,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270209,2027-02-09,"Reporte de incidentes, investigación y acciones correctivas",Condición insegura antes del evento,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270210,2027-02-10,"Custodia vehicular, mantenimiento y entrega",Daño previo en carrocería,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270211,2027-02-11,"Sueño, descanso y programación de guardias",Viaje largo antes de entrar a guardia,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270212,2027-02-12,Inspección preoperacional y liberación,Unidad cambiada en el último momento,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270213,2027-02-13,Distracciones y uso de dispositivos,Foto del odómetro,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270214,2027-02-14,"Cultura preventiva, formación y coordinación entre áreas",Charla durante descanso de guardia,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270215,2027-02-15,"Derrames, combustibles y kit antiderrame",Derrame sin identificar,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270216,2027-02-16,Áreas restringidas y operaciones especiales,Desvío hacia chancadora primaria,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270217,2027-02-17,Ergonomía y pausas activas,Pausa activa en lugar transitado,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270218,2027-02-18,Refugios y vías auxiliares,Esperar al relevo fuera del óvalo,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270219,2027-02-19,Conciencia al volante,Un mensaje urgente no justifica mirar el celular,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270220,2027-02-20,"Luces, señalización y sistemas de retroceso",Luz de retroceso frente a alarma,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270221,2027-02-21,Adelantamiento y decisiones de espera,Curva antes de pasar,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270222,2027-02-22,"Niebla, polvo, heladas y visibilidad adversa",Helada en zona de sombra,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270223,2027-02-23,Inspección preoperacional y liberación,Alerta en tablero antes de salir,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270224,2027-02-24,Visibilidad y puntos ciegos,Baliza entre polvo,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270225,2027-02-25,Autorización e ingreso a Operaciones Mina,Autorización para un tramo concreto,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270226,2027-02-26,"Embarque, descenso y maniobras de personal",Pasamanos flojo,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270227,2027-02-27,Comunicación radial y coordinación,Emergencia en el canal,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270228,2027-02-28,Estacionamiento y prevención de rodadura,Talud después de lluvias,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270301,2027-03-01,"Políticas institucionales, derechos y responsabilidades",Reglamento y orden verbal contradictoria,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270302,2027-03-02,"Frenos, dirección y fluidos",Ruido al frenar,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270303,2027-03-03,Prioridad de paso e interacción,Ambulancia en respuesta,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270304,2027-03-04,Conducción nocturna,Parada sin iluminación,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270305,2027-03-05,Tormentas eléctricas y refugio seguro,Pasajero quiere recuperar equipaje,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270306,2027-03-06,"Neumáticos, aros y repuestos",Medidas diferentes tras reemplazo,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270307,2027-03-07,"Lluvia, lodo y alerta roja en vías",Charco de profundidad desconocida,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270308,2027-03-08,"Sueño, descanso y programación de guardias",Cambio de día a noche,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270309,2027-03-09,"Custodia vehicular, mantenimiento y entrega",Recepción con defecto crítico,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270310,2027-03-10,"Velocidad, frenado y curvas",Descenso prolongado,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270311,2027-03-11,"Transporte de pasajeros, cinturones y capacidad",Hebilla que no bloquea,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270312,2027-03-12,"Medio ambiente, residuos y orden",Trapo con aceite,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270313,2027-03-13,Sentido de circulación y transiciones,La señalización temporal manda,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270314,2027-03-14,Extintores y respuesta inicial a incendios,Fecha de mantenimiento no acreditada,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270315,2027-03-15,Averías y emergencias vehiculares,Olor a quemado,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270316,2027-03-16,Conducción en vía pública y site,Vehículo que invade el carril,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270317,2027-03-17,Distancia segura durante desplazamiento,Polvo de una motoniveladora,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270318,2027-03-18,"Salud ocupacional, altura y aptitud",Medicamento que causa sueño,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270319,2027-03-19,"Herramientas, encintado y trabajo seguro",Gata con fuga,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270320,2027-03-20,Documentación y habilitación vehicular,Homologación y curso interno,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270321,2027-03-21,"IPERC continuo, PETS y controles críticos",Cambio de unidad durante servicio,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270322,2027-03-22,Botiquines y primeros auxilios,Empaque de gasa roto,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270323,2027-03-23,Fatiga: señales y decisión de detenerse,Desviación repetida de trayectoria,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270324,2027-03-24,"Monitoreo, alertas y evidencia digital",Video solicitado por un tercero,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270325,2027-03-25,"Reporte de incidentes, investigación y acciones correctivas",Fotografía sin contexto,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270326,2027-03-26,Distancia segura durante desplazamiento,Neblina en la vía auxiliar,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270327,2027-03-27,"Neumáticos, aros y repuestos",Presión medida con llanta caliente,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270328,2027-03-28,"Salud ocupacional, altura y aptitud",Malestar gastrointestinal,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270329,2027-03-29,Botiquines y primeros auxilios,Botiquín sin acceso rápido,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270330,2027-03-30,Conciencia al volante,Avisar del cansancio es cuidar a tu compañero,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270331,2027-03-31,"Reporte de incidentes, investigación y acciones correctivas",Versión de un testigo,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270401,2027-04-01,Averías y emergencias vehiculares,Puerta no abre tras una parada,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270402,2027-04-02,"Niebla, polvo, heladas y visibilidad adversa",Polvo en espejo de retrovisión,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270403,2027-04-03,"Custodia vehicular, mantenimiento y entrega",Cambio de unidad en servicio,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270404,2027-04-04,Inspección preoperacional y liberación,Goteo bajo la unidad,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270405,2027-04-05,Distracciones y uso de dispositivos,Navegación recalcula ruta,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270406,2027-04-06,Extintores y respuesta inicial a incendios,Capacidad incorrecta en unidad,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270407,2027-04-07,"Embarque, descenso y maniobras de personal",Persona cerca de la rueda,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270408,2027-04-08,Áreas restringidas y operaciones especiales,Aviso de voladura,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270409,2027-04-09,"Derrames, combustibles y kit antiderrame",Gota de aceite durante mantenimiento,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270410,2027-04-10,Autorización e ingreso a Operaciones Mina,El acceso controlado no es un atajo,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270411,2027-04-11,"Frenos, dirección y fluidos",Nivel de líquido de freno bajo,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270412,2027-04-12,"Sueño, descanso y programación de guardias",Dormitorio con interrupciones,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270413,2027-04-13,Estacionamiento y prevención de rodadura,No estacionar detrás del equipo,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270414,2027-04-14,"Transporte de pasajeros, cinturones y capacidad",Cinturón después de cada parada,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270415,2027-04-15,Conciencia al volante,La distancia de seguridad también es paciencia,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270416,2027-04-16,Documentación y habilitación vehicular,Documento vencido tras reemplazo,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270417,2027-04-17,"Monitoreo, alertas y evidencia digital",Hora del dispositivo incorrecta,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270418,2027-04-18,"Herramientas, encintado y trabajo seguro",Llave de rueda de medida incorrecta,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270419,2027-04-19,Ergonomía y pausas activas,Ejercicio intenso antes de volver,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270420,2027-04-20,"Luces, señalización y sistemas de retroceso",Circulina cubierta de suciedad,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270421,2027-04-21,Tormentas eléctricas y refugio seguro,Aviso de cambio de alerta,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270422,2027-04-22,Conducción nocturna,Baliza que no enciende,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270423,2027-04-23,Conducción en vía pública y site,Salida de zona urbana,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270424,2027-04-24,"Políticas institucionales, derechos y responsabilidades",Nueva revisión después de confirmación,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270425,2027-04-25,"Medio ambiente, residuos y orden",Limpieza cerca de una quebrada,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270426,2027-04-26,Visibilidad y puntos ciegos,Espejo desajustado tras relevo,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270427,2027-04-27,Sentido de circulación y transiciones,No seguir al vehículo equivocado,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270428,2027-04-28,Adelantamiento y decisiones de espera,Mensaje cortado en radio,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270429,2027-04-29,"Lluvia, lodo y alerta roja en vías",Barro adherido a neumáticos,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270430,2027-04-30,"IPERC continuo, PETS y controles críticos",Control crítico no disponible,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270501,2027-05-01,Comunicación radial y coordinación,Ruido dentro de cabina,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270502,2027-05-02,Prioridad de paso e interacción,Vigía cambia el flujo,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270503,2027-05-03,Refugios y vías auxiliares,Salida perpendicular,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270504,2027-05-04,Conciencia al volante,La experiencia no reemplaza una inspección,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270505,2027-05-05,Prioridad de paso e interacción,Vía estrecha con carga ascendente,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270506,2027-05-06,Documentación y habilitación vehicular,Tarjeta Amarilla y circulación INSITE,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270507,2027-05-07,Sentido de circulación y transiciones,Una vuelta en U no resuelve el error,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270508,2027-05-08,Distracciones y uso de dispositivos,Bebida caliente en cabina,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270509,2027-05-09,Conducción nocturna,Cambio de sombras a luz intensa,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270510,2027-05-10,Extintores y respuesta inicial a incendios,Soporte de extintor flojo,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270511,2027-05-11,Conciencia al volante,Cuida al compañero que continúa tu guardia,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270512,2027-05-12,"Neumáticos, aros y repuestos",Repuesto sin condición de uso,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270513,2027-05-13,Distancia segura durante desplazamiento,Un vehículo se intercala,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270514,2027-05-14,"Políticas institucionales, derechos y responsabilidades",Participación en seguridad,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270515,2027-05-15,"Transporte de pasajeros, cinturones y capacidad",Mochila sobre pasillo,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270516,2027-05-16,"Lluvia, lodo y alerta roja en vías",Escorrentía cruza la ruta,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270517,2027-05-17,"Velocidad, frenado y curvas",Velocidad después de un cambio de superficie,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270518,2027-05-18,Autorización e ingreso a Operaciones Mina,Radio de base inoperativa,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270519,2027-05-19,Conducción en vía pública y site,Cruce ferroviario o similar señalizado,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270520,2027-05-20,Refugios y vías auxiliares,La vía auxiliar no es opcional,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270521,2027-05-21,Áreas restringidas y operaciones especiales,Vigía de voladura bloquea el paso,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270522,2027-05-22,"Embarque, descenso y maniobras de personal",Descenso en superficie desnivelada,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270523,2027-05-23,"IPERC continuo, PETS y controles críticos",PETS no disponible en la versión vigente,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270524,2027-05-24,"Custodia vehicular, mantenimiento y entrega",Inspección de rutina sin cambio de conductor,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270525,2027-05-25,Averías y emergencias vehiculares,Unidad inmovilizada en vía principal,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270526,2027-05-26,"Salud ocupacional, altura y aptitud",Dolor de pecho durante traslado,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270527,2027-05-27,"Luces, señalización y sistemas de retroceso",Pértiga golpeada,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270528,2027-05-28,"Frenos, dirección y fluidos",Testigo de presión de aceite,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270529,2027-05-29,"Sueño, descanso y programación de guardias",Relevo aún no llega,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270530,2027-05-30,Tormentas eléctricas y refugio seguro,Unidad con condición de refugio desconocida,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270531,2027-05-31,"Reporte de incidentes, investigación y acciones correctivas",Acción correctiva sin evidencia,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270601,2027-06-01,Inspección preoperacional y liberación,Fotografía borrosa del odómetro,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270602,2027-06-02,Estacionamiento y prevención de rodadura,Alarma de retroceso desconectada,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270603,2027-06-03,"Monitoreo, alertas y evidencia digital",Alerta repetida en tramo conocido,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270604,2027-06-04,Visibilidad y puntos ciegos,Camión detenido no es camión seguro,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270605,2027-06-05,Conciencia al volante,Conocer la ruta no significa conocer todos sus riesgos,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270606,2027-06-06,Comunicación radial y coordinación,Radio en canal equivocado,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270607,2027-06-07,Botiquines y primeros auxilios,Inventario de otra categoría,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270608,2027-06-08,Adelantamiento y decisiones de espera,Camión detenido en fila,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270609,2027-06-09,Ergonomía y pausas activas,Dolor al estirar,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270610,2027-06-10,"Niebla, polvo, heladas y visibilidad adversa",Neblineros frente a luces altas,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270611,2027-06-11,"Derrames, combustibles y kit antiderrame",Kit incompleto antes de ingreso,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270612,2027-06-12,"Herramientas, encintado y trabajo seguro",Mango de alicate deteriorado,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270613,2027-06-13,"Medio ambiente, residuos y orden",Neumático retirado,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270614,2027-06-14,Conducción en vía pública y site,Motocicleta en espejo lateral,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270615,2027-06-15,Fatiga: señales y decisión de detenerse,Cafeína no es habilitación,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270616,2027-06-16,"Embarque, descenso y maniobras de personal",Equipaje en la bodega durante maniobra,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270617,2027-06-17,Botiquines y primeros auxilios,Tijeras con daño,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270618,2027-06-18,Inspección preoperacional y liberación,Inspección en un sitio sin control,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270619,2027-06-19,"Frenos, dirección y fluidos",Freno de estacionamiento no retiene,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270620,2027-06-20,"Monitoreo, alertas y evidencia digital",Celular sin internet al cerrar servicio,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270621,2027-06-21,"Medio ambiente, residuos y orden",Envase sin etiqueta,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270622,2027-06-22,Sentido de circulación y transiciones,El sentido de una vía auxiliar,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270623,2027-06-23,Averías y emergencias vehiculares,Pasajero con malestar durante ruta,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270624,2027-06-24,Visibilidad y puntos ciegos,Reflejo del amanecer,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270625,2027-06-25,"Políticas institucionales, derechos y responsabilidades",RIT frente a RISST,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270626,2027-06-26,Estacionamiento y prevención de rodadura,Vehículo vacío de noche,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270627,2027-06-27,Autorización e ingreso a Operaciones Mina,Pértiga sin iluminación completa,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270628,2027-06-28,Conducción nocturna,Parabrisas sucio bajo luces,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270629,2027-06-29,"Niebla, polvo, heladas y visibilidad adversa",Polvo dentro de cabina,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270630,2027-06-30,Refugios y vías auxiliares,Refugio ocupado,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270701,2027-07-01,"Derrames, combustibles y kit antiderrame",Repostaje con pasajeros,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270702,2027-07-02,"Neumáticos, aros y repuestos",Llanta doble con objeto entre ruedas,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270703,2027-07-03,"Reporte de incidentes, investigación y acciones correctivas",Reporte después de recuperar señal,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270704,2027-07-04,Ergonomía y pausas activas,Pausa bajo restricción de salida,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270705,2027-07-05,Tormentas eléctricas y refugio seguro,Pértiga requiere ajuste durante alerta,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270706,2027-07-06,Distancia segura durante desplazamiento,Pendiente y unidad con pasajeros,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270707,2027-07-07,"Transporte de pasajeros, cinturones y capacidad",Objeto pesado sobre asiento,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270708,2027-07-08,"Salud ocupacional, altura y aptitud",Confidencialidad del diagnóstico,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270709,2027-07-09,Extintores y respuesta inicial a incendios,Manómetro fuera de rango,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270710,2027-07-10,"Lluvia, lodo y alerta roja en vías",Limpiaparabrisas no despeja,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270711,2027-07-11,"Custodia vehicular, mantenimiento y entrega",Relevo con conductor programado distinto,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270712,2027-07-12,"Herramientas, encintado y trabajo seguro",Herramienta suelta bajo asiento,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270713,2027-07-13,Prioridad de paso e interacción,Pasajero con urgencia de llegada,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270714,2027-07-14,Comunicación radial y coordinación,Mensaje de llegada sin confirmar,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270715,2027-07-15,Áreas restringidas y operaciones especiales,Silencio radial durante voladura,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270716,2027-07-16,"Sueño, descanso y programación de guardias",Descanso programado con llamada de servicio,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270717,2027-07-17,Documentación y habilitación vehicular,Código duplicado visible,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270718,2027-07-18,"Velocidad, frenado y curvas",Aceleración en un tramo de baja visibilidad,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270719,2027-07-19,Adelantamiento y decisiones de espera,Permiso dado a otro conductor,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270720,2027-07-20,"Luces, señalización y sistemas de retroceso",Neblinero dañado,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270721,2027-07-21,Distracciones y uso de dispositivos,Audífonos para evitar ruido,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270722,2027-07-22,"IPERC continuo, PETS y controles críticos",Presión para firmar IPERC,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270723,2027-07-23,"Cultura preventiva, formación y coordinación entre áreas",Pedir ayuda antes de una tarea nueva,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270724,2027-07-24,"Neumáticos, aros y repuestos",Indicador de tuerca desplazado,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270725,2027-07-25,Adelantamiento y decisiones de espera,Cambio de condiciones tras autorización,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270726,2027-07-26,Inspección preoperacional y liberación,Ítem no aplica sin justificación,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270727,2027-07-27,"Políticas institucionales, derechos y responsabilidades",Información institucional para proveedor,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270728,2027-07-28,"Cultura preventiva, formación y coordinación entre áreas",Reunión con lista prellenada,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270729,2027-07-29,Conducción en vía pública y site,Vehículo estacionado abre puerta,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270730,2027-07-30,Conciencia al volante,El último viaje merece el mismo cuidado que el primero,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270731,2027-07-31,"Herramientas, encintado y trabajo seguro",Herramientas de un servicio especial,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270801,2027-08-01,Conciencia al volante,Una conversación puede esperar hasta pasar el peligro,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270802,2027-08-02,"Medio ambiente, residuos y orden",Polvo generado por conducción,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270803,2027-08-03,"Custodia vehicular, mantenimiento y entrega",Mantenimiento informado sin liberación,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270804,2027-08-04,Refugios y vías auxiliares,Avería cerca de un refugio,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270805,2027-08-05,"Embarque, descenso y maniobras de personal",Niños o visitantes cerca del estacionamiento,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270806,2027-08-06,Tormentas eléctricas y refugio seguro,Otra emergencia durante tormenta,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270807,2027-08-07,"Frenos, dirección y fluidos",Vibración al girar,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270808,2027-08-08,"Niebla, polvo, heladas y visibilidad adversa",Hielo en parabrisas,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270809,2027-08-09,"Velocidad, frenado y curvas",Observar la velocidad sin fijar la mirada,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270810,2027-08-10,"Derrames, combustibles y kit antiderrame",Derrame en pendiente,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270811,2027-08-11,Averías y emergencias vehiculares,Choque sin lesiones aparentes,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270812,2027-08-12,Áreas restringidas y operaciones especiales,Movimiento de equipo por vía principal,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270813,2027-08-13,Visibilidad y puntos ciegos,El parabrisas empañado,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270814,2027-08-14,Conducción nocturna,Intermitentes de unidad detenida,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270815,2027-08-15,Botiquines y primeros auxilios,Guantes de barrera insuficientes,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270816,2027-08-16,"Sueño, descanso y programación de guardias",Horas extra de días anteriores,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270817,2027-08-17,Autorización e ingreso a Operaciones Mina,La radio portátil no está disponible,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270818,2027-08-18,Sentido de circulación y transiciones,El ocho no es un estacionamiento,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270819,2027-08-19,Estacionamiento y prevención de rodadura,El estacionamiento no bloquea evacuación,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270820,2027-08-20,Distancia segura durante desplazamiento,El convoy no cambia la regla,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270821,2027-08-21,Extintores y respuesta inicial a incendios,Olor a combustible y fuente de ignición,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270822,2027-08-22,Prioridad de paso e interacción,Unidad que sale de estacionamiento,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270823,2027-08-23,"Lluvia, lodo y alerta roja en vías",Desprendimiento después de lluvia,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270824,2027-08-24,"Monitoreo, alertas y evidencia digital",Foto ajena como evidencia,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270825,2027-08-25,"Luces, señalización y sistemas de retroceso",Sensor emite alerta constante,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270826,2027-08-26,Comunicación radial y coordinación,Coordinación desde el celular,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270827,2027-08-27,"Transporte de pasajeros, cinturones y capacidad",Cabecera mal regulada,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270828,2027-08-28,Documentación y habilitación vehicular,Certificado de GPS no asegura transmisión actual,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270829,2027-08-29,"Salud ocupacional, altura y aptitud",Sed y dificultad de concentración,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270830,2027-08-30,"Reporte de incidentes, investigación y acciones correctivas",Hallazgo se repite tras cierre,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270831,2027-08-31,Ergonomía y pausas activas,Movilidad después de largo tiempo sentado,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270901,2027-09-01,"IPERC continuo, PETS y controles críticos",Control basado únicamente en atención,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270902,2027-09-02,Refugios y vías auxiliares,No usar el refugio como paseo peatonal,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270903,2027-09-03,Inspección preoperacional y liberación,Inspector encuentra observación anterior,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270904,2027-09-04,Tormentas eléctricas y refugio seguro,Grupo espera transporte al aire libre,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270905,2027-09-05,"Neumáticos, aros y repuestos",Rotación sin actualizar posiciones,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270906,2027-09-06,Prioridad de paso e interacción,"Dos radios, mensajes distintos",Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270907,2027-09-07,Sentido de circulación y transiciones,Indicación de un vigía en la entrada,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270908,2027-09-08,Conciencia al volante,Escuchar una alerta puede evitar un accidente,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270909,2027-09-09,Adelantamiento y decisiones de espera,El pasajero no dirige la maniobra,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270910,2027-09-10,"Sueño, descanso y programación de guardias",Fin de guardia y viaje personal,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270911,2027-09-11,"Luces, señalización y sistemas de retroceso",Luz interior para pasajeros,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270912,2027-09-12,Botiquines y primeros auxilios,Pasajero pide una pastilla,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270913,2027-09-13,"Herramientas, encintado y trabajo seguro",Desarmador improvisado como palanca,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270914,2027-09-14,Extintores y respuesta inicial a incendios,Humo en zona de pasajeros,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270915,2027-09-15,"Monitoreo, alertas y evidencia digital",Contraseña compartida para reportar,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270916,2027-09-16,Distancia segura durante desplazamiento,Madrugada con lodo acumulado,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270917,2027-09-17,Estacionamiento y prevención de rodadura,Suelo blando bajo la unidad,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270918,2027-09-18,"Lluvia, lodo y alerta roja en vías",Parada en barro profundo,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270919,2027-09-19,"Frenos, dirección y fluidos",Refrigerante bajo con motor caliente,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270920,2027-09-20,"Niebla, polvo, heladas y visibilidad adversa",Viento lateral con polvo,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270921,2027-09-21,Áreas restringidas y operaciones especiales,Ingreso al taller de camiones,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270922,2027-09-22,Distracciones y uso de dispositivos,Objeto cae al piso,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270923,2027-09-23,Visibilidad y puntos ciegos,Cámara de retroceso con barro,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270924,2027-09-24,Documentación y habilitación vehicular,Archivo ilegible de revisión técnica,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270925,2027-09-25,"Cultura preventiva, formación y coordinación entre áreas",Hallazgo entre dos áreas,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270926,2027-09-26,"Políticas institucionales, derechos y responsabilidades",Trato respetuoso durante reporte,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270927,2027-09-27,"IPERC continuo, PETS y controles críticos",Ruta modificada por cierre,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270928,2027-09-28,"Salud ocupacional, altura y aptitud",Estrés antes de conducir,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270929,2027-09-29,"Embarque, descenso y maniobras de personal",Fila de pasajeros en pendiente,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20270930,2027-09-30,"Derrames, combustibles y kit antiderrame",Bolsas del kit contaminadas,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271001,2027-10-01,Conducción en vía pública y site,Trabajos viales en carretera,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271002,2027-10-02,"Custodia vehicular, mantenimiento y entrega",Accesorio adicional del proveedor,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271003,2027-10-03,Ergonomía y pausas activas,Espejos antes de arrancar,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271004,2027-10-04,Conducción nocturna,Carga visual del tablero,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271005,2027-10-05,Conciencia al volante,Ningún horario vale una vida,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271006,2027-10-06,Comunicación radial y coordinación,Cambio de ruta por voz,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271007,2027-10-07,"Transporte de pasajeros, cinturones y capacidad",Menor o visitante sin autorización,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271008,2027-10-08,Autorización e ingreso a Operaciones Mina,Ingreso después de una ausencia prolongada,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271009,2027-10-09,Fatiga: señales y decisión de detenerse,Descanso interrumpido por ruido,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271010,2027-10-10,Averías y emergencias vehiculares,Ruta de escape desconocida,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271011,2027-10-11,"Medio ambiente, residuos y orden",Agua usada sin necesidad,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271012,2027-10-12,Comunicación radial y coordinación,Falla de radio durante servicio,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271013,2027-10-13,"IPERC continuo, PETS y controles críticos",Riesgo residual no aceptable,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271014,2027-10-14,"Herramientas, encintado y trabajo seguro",Pérdida durante entrega,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271015,2027-10-15,Documentación y habilitación vehicular,Proveedor solicita modificar vigencia,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271016,2027-10-16,"Cultura preventiva, formación y coordinación entre áreas",Una buena práctica compartida,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271017,2027-10-17,"Transporte de pasajeros, cinturones y capacidad",Pasajero se levanta durante marcha,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271018,2027-10-18,"Frenos, dirección y fluidos",Fuga hidráulica cerca de una rueda,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271019,2027-10-19,Estacionamiento y prevención de rodadura,Motor encendido durante descanso,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271020,2027-10-20,Visibilidad y puntos ciegos,El camión ocupa gran parte de la vía,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271021,2027-10-21,"Reporte de incidentes, investigación y acciones correctivas",Alerta técnica y culpa automática,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271022,2027-10-22,Extintores y respuesta inicial a incendios,Fuego que supera capacidad de respuesta,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271023,2027-10-23,"Políticas institucionales, derechos y responsabilidades",Cumplimiento de un procedimiento nuevo,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271024,2027-10-24,Distracciones y uso de dispositivos,Pantalla del entretenimiento,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271025,2027-10-25,"Lluvia, lodo y alerta roja en vías",Reapertura por comentario informal,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271026,2027-10-26,"Neumáticos, aros y repuestos",Cocada y temporada,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271027,2027-10-27,"Salud ocupacional, altura y aptitud",Síntomas respiratorios con falta de aire,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271028,2027-10-28,Inspección preoperacional y liberación,Un indicador cambia durante la marcha,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271029,2027-10-29,Conducción en vía pública y site,Prioridad de peatones en estacionamiento,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271030,2027-10-30,Averías y emergencias vehiculares,Batería con olor extraño,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271031,2027-10-31,Fatiga: señales y decisión de detenerse,El monitoreo detecta conducta anormal,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271101,2027-11-01,"Derrames, combustibles y kit antiderrame",Mancha cerca de neumático,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271102,2027-11-02,Tormentas eléctricas y refugio seguro,Objeto metálico en exterior,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271103,2027-11-03,Conducción nocturna,Rutina de madrugada y somnolencia,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271104,2027-11-04,Refugios y vías auxiliares,Refugio en una zona ciega,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271105,2027-11-05,"Monitoreo, alertas y evidencia digital",Confirmación de programación por Monitoreo,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271106,2027-11-06,Áreas restringidas y operaciones especiales,Ruta a la concentradora,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271107,2027-11-07,Sentido de circulación y transiciones,Reconocer el lado ciego del camión,Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271108,2027-11-08,Distancia segura durante desplazamiento,Distancia y curva cerrada,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271109,2027-11-09,"Velocidad, frenado y curvas",Frenar sobre hielo posible,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271110,2027-11-10,Prioridad de paso e interacción,Prioridad no es permiso de ingreso,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271111,2027-11-11,"Luces, señalización y sistemas de retroceso",Reflectivos deteriorados,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271112,2027-11-12,Botiquines y primeros auxilios,Atención de una herida,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271113,2027-11-13,"Custodia vehicular, mantenimiento y entrega",Firma de ambas partes por misma persona,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271114,2027-11-14,"Niebla, polvo, heladas y visibilidad adversa",Aviso de visibilidad al turno entrante,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271115,2027-11-15,Autorización e ingreso a Operaciones Mina,El código debe identificar al vehículo,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271116,2027-11-16,"Medio ambiente, residuos y orden",Objeto arrojado desde vehículo,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271117,2027-11-17,"Embarque, descenso y maniobras de personal",Cierre de puerta con prenda atrapada,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271118,2027-11-18,Ergonomía y pausas activas,Subir a la unidad con manos ocupadas,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271119,2027-11-19,Adelantamiento y decisiones de espera,Esperar en lugar adecuado,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271120,2027-11-20,Conciencia al volante,La programación debe respetar el descanso,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271121,2027-11-21,Averías y emergencias vehiculares,Ayuda sin exponer al rescatista,Todos los servicios; en Operaciones Mina aplicar protocolo local,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271122,2027-11-22,"Salud ocupacional, altura y aptitud",Retorno tras descanso médico,Todos los colaboradores; no diagnóstico médico,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271123,2027-11-23,Prioridad de paso e interacción,El paso después de una detención,Operaciones Mina exclusivamente para las reglas locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271124,2027-11-24,"Custodia vehicular, mantenimiento y entrega",Odómetro menor al registro anterior,Todas las categorías,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271125,2027-11-25,Visibilidad y puntos ciegos,Reportar una zona sin visibilidad,Operaciones Mina cuando hay interacción con equipos; principio general de conducción,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271126,2027-11-26,"Herramientas, encintado y trabajo seguro",Tacos con superficie dañada,Todas las categorías según inventario aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271127,2027-11-27,"Velocidad, frenado y curvas",Reducción por zona de trabajo,Todos los servicios; valores de mina solo en el ámbito indicado,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271128,2027-11-28,"IPERC continuo, PETS y controles críticos",Tres preguntas antes de actuar,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271129,2027-11-29,Adelantamiento y decisiones de espera,Terminar la maniobra no es volver de inmediato,Operaciones Mina exclusivamente para restricciones locales,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271130,2027-11-30,Extintores y respuesta inicial a incendios,Registro de uso parcial,Todas las categorías; equipo según ficha y estándar aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271201,2027-12-01,Sentido de circulación y transiciones,"Cambio de unidad, mismo sentido autorizado",Operaciones Mina exclusivamente; no generalizar a todo el site,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271202,2027-12-02,Comunicación radial y coordinación,Mensaje de condición vial,Operaciones Mina cuando se citan canales; demás servicios según protocolo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271203,2027-12-03,Ergonomía y pausas activas,Registro de pausa y tiempo real,Todos los conductores; pausas en condiciones autorizadas,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271204,2027-12-04,Documentación y habilitación vehicular,Documento anterior sigue en la carpeta,Todas las categorías; diferenciar INSITE y acceso a Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271205,2027-12-05,"Niebla, polvo, heladas y visibilidad adversa",Acumulación de granizo,Todos los servicios; distancias de mina solo en Operaciones Mina,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271206,2027-12-06,Tormentas eléctricas y refugio seguro,Confundir tipos de alerta roja,Todos los servicios conforme a protocolo del área,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271207,2027-12-07,"Transporte de pasajeros, cinturones y capacidad",Puerta abierta antes de inmovilizar,Todos los servicios de transporte de personal,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271208,2027-12-08,Distancia segura durante desplazamiento,No confundir distancia en marcha y aproximación,Operaciones Mina exclusivamente para los mínimos citados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271209,2027-12-09,"Luces, señalización y sistemas de retroceso",DASH CAM con memoria llena,Todas las categorías y servicios según implementación aplicable,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271210,2027-12-10,"Neumáticos, aros y repuestos",Pérdida lenta de presión,Todas las categorías; configuración y requisitos aplicables,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271211,2027-12-11,"Medio ambiente, residuos y orden",Orden antes de entregar unidad,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271212,2027-12-12,Conducción en vía pública y site,Límite de velocidad no visible,"Vías públicas y vías convencionales, no trasladar reglas del tajo",DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271213,2027-12-13,Conducción nocturna,Revisión de cristales laterales,Servicios en horas de oscuridad,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271214,2027-12-14,Estacionamiento y prevención de rodadura,Conos no sustituyen autorización,Operaciones Mina para los requisitos específicos; principios de estacionamiento general,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271215,2027-12-15,Refugios y vías auxiliares,Señal del refugio deteriorada,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271216,2027-12-16,Conciencia al volante,Detener un trabajo inseguro es una decisión profesional,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271217,2027-12-17,"Lluvia, lodo y alerta roja en vías",Lluvia en ruta pública,Operaciones Mina para alerta y distancias; demás vías según condición real,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271218,2027-12-18,"Frenos, dirección y fluidos",Reparación informal de un defecto,Todas las categorías vehiculares,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271219,2027-12-19,Distracciones y uso de dispositivos,Fotografía de condición insegura,Todos los servicios; restricciones específicas de mina cuando corresponda,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271220,2027-12-20,"Embarque, descenso y maniobras de personal",Parada extraordinaria por solicitud,Todos los servicios,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271221,2027-12-21,Botiquines y primeros auxilios,Equipo adicional no inventariado,Todas las categorías; no sustituye atención médica,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271222,2027-12-22,Inspección preoperacional y liberación,Conforme no significa mantenimiento realizado,Todas las categorías; requisitos conforme a servicio,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271223,2027-12-23,Autorización e ingreso a Operaciones Mina,Solicitud clara de ingreso,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271224,2027-12-24,"Derrames, combustibles y kit antiderrame",Reporte de consumo después de contingencia,Todas las categorías conforme a modalidad y riesgo,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271225,2027-12-25,"Sueño, descanso y programación de guardias",Tareo de inicio y fin real,Todos los colaboradores conductores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271226,2027-12-26,"Políticas institucionales, derechos y responsabilidades",Consulta al Comité de Seguridad,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271227,2027-12-27,"Monitoreo, alertas y evidencia digital",Registro de alerta con evidencia parcial,Todos los servicios y sistemas autorizados,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271228,2027-12-28,Áreas restringidas y operaciones especiales,Área nueva tras cambio de servicio,Operaciones Mina exclusivamente,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271229,2027-12-29,"Reporte de incidentes, investigación y acciones correctivas",Informar también lo que no se sabe,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271230,2027-12-30,Fatiga: señales y decisión de detenerse,Pausa activa con sueño intenso,Todos los turnos; especial atención a nocturno,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE
+CHS-20271231,2027-12-31,"Cultura preventiva, formación y coordinación entre áreas",Cierre anual: aprender de los controles,Todos los colaboradores,DESARROLLADO,DIAGRAMA TEMÁTICO,2,PENDIENTE

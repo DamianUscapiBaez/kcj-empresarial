@@ -39,10 +39,11 @@ test("Menú desplegable accesible y coherente en escritorio y móvil",()=>{
  assert.match(group,/aria-controls=\{regionId\}/);
  assert.match(group,/onClick=\{\(\)=>setOpen/);
  assert.match(group,/usePathname\(\)/);
- assert.match(layout,/lg:sticky/);
+ assert.match(layout,/xl:sticky/);
+ assert.match(read("components/ui/MobileNavigation.tsx"),/showModal\(\)/);
  assert.match(layout,/MobileNavigation/);
  assert.match(read("components/ui/MobileNavigation.tsx"),/setOpen\(false\)/);
- assert.equal((layout.match(/<Navigation sections=\{sections\}\/>/g)??[]).length,2);
+ assert.equal((layout.match(/<Navigation sections=\{sections\} showRutina=\{showRutina\} showCharlas=\{showCharlas\} showRoster=\{showRoster\} showMiCharla=\{showMiCharla\}\/>/g)??[]).length,2);
  assert.match(panel,/navigationForRole\(rolesParaPanel\(user,panel\)\)/);
 });
 test("Etiquetas más claras sin cambiar los identificadores de negocio",()=>{

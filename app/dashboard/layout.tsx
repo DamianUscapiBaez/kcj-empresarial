@@ -1,3 +1,5 @@
+import {canReadPersonalTalk} from '@/lib/charlas-seguridad';
+import {consultaMonitoreo} from '@/lib/acceso-charlas';
 import {ThemeToggle} from "@/components/ui/ThemeToggle";
 import {rolesActivos} from "@/lib/permisos-kcj";
 import {panelActual} from "@/lib/panel-sesion";
@@ -13,11 +15,16 @@ import {MobileNavigation} from "@/components/ui/MobileNavigation";
 import {UIIcon} from "@/components/ui/ModuleIcon";
 
 type Sections = ReturnType<typeof navigationForRole>;
-function Navigation({sections}:{sections:Sections}){
+function Navigation({sections,showRutina,showCharlas,showRoster,showMiCharla}:{sections:Sections;showRutina:boolean;showCharlas:boolean;showRoster:boolean;showMiCharla:boolean}){
  return <nav aria-label="Navegación de procesos KCJ" className="space-y-2">
   <Link href="/dashboard" className="kcj-focus flex items-center gap-3 rounded-xl border border-kcj-border bg-white/70 px-3 py-3 text-sm font-semibold text-kcj-charcoal transition hover:bg-white/90">
    <UIIcon name="dashboard" size={19}/><span className="flex-1">Panel general</span><UIIcon name="arrow" size={14} className="text-kcj-muted"/>
   </Link>
+  <Link href="/dashboard/nuestra-empresa" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Nuestra Empresa</Link>
+  {showRoster&&<Link href="/dashboard/calendario-roster" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Calendario ROSTER</Link>}
+  {showRutina&&<Link href="/dashboard/inspeccion-rutina" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Checklist digital de rutina</Link>}
+  {showMiCharla&&<Link href="/dashboard/charlas-seguridad/mi-charla" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Mi charla de seguridad</Link>}
+  {showCharlas&&<Link href="/dashboard/charlas-seguridad" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Gestión de charlas de seguridad</Link>}
   {sections.map((section,index)=><NavigationGroup key={section.title} title={section.title}
    modules={section.modules} showPausas={section.showPausas} initiallyOpen={index===0}/>)}
  </nav>;
@@ -33,15 +40,20 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
  const sections=(panel==="conductor"?navigationForRole(["CONDUCTOR"]):baseSections)
   .map(s=>({...s,modules:panel!=="conductor"&&dual?s.modules.filter(m=>m.slug!=="connect"):s.modules}))
   .filter(s=>s.modules.length>0||s.showPausas);
+ const currentRoles=rolesParaPanel(user,panel);
+ const showRoster=currentRoles.some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES","RRHH","SSOMA","MANTENIMIENTO","GERENCIA","SALUD"].includes(r));
+ const showRutina=currentRoles.some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES"].includes(r));
+ const showCharlas=currentRoles.some(r=>["SSOMA","OPERACIONES","JEFE_OPERACIONES","GERENCIA","ADMIN"].includes(r))||await consultaMonitoreo(currentRoles,user.workerId);
+ const showMiCharla=canReadPersonalTalk(user.workerId,currentRoles);
  const initials=user.displayName.trim().split(/\s+/).map(w=>w.charAt(0)).slice(0,2).join("").toUpperCase();
- return <div className="min-h-screen lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
-  <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto border-r border-kcj-border bg-kcj-sidebar text-kcj-charcoal">
+ return <div className="kcj-shell min-h-screen xl:grid xl:grid-cols-[260px_minmax(0,1fr)]">
+  <aside className="hidden xl:sticky xl:top-0 xl:flex xl:h-screen xl:flex-col xl:overflow-y-auto border-r border-kcj-border bg-kcj-sidebar text-kcj-charcoal">
    <div className="border-b border-kcj-border px-5 pb-6 pt-6">
     <Link href="/dashboard" className="kcj-focus inline-block rounded-xl"><KcjLogo/></Link>
     <p className="mt-4 text-[15px] font-black tracking-[.09em] text-kcj-charcoal">KCJ CONTROL</p>
     <p className="mt-1 text-[11px] tracking-wide text-[#596774]">{panel==="conductor"?"PANEL CONDUCTOR · KCJ CONNECT":`PANEL ${nombrePanel(panel).toUpperCase()}`}</p>
    </div>
-   <div className="flex-1 px-3 py-5"><Navigation sections={sections}/>{dual&&<Link href="/seleccionar-panel" className="kcj-focus mt-5 flex items-center justify-center rounded-xl border border-kcj-border bg-white px-4 py-3 text-sm font-bold text-kcj-charcoal hover:border-kcj-red">Cambiar de área / panel</Link>}</div>
+   <div className="flex-1 px-3 py-5"><Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla}/>{dual&&<Link href="/seleccionar-panel" className="kcj-focus mt-5 flex items-center justify-center rounded-xl border border-kcj-border bg-white px-4 py-3 text-sm font-bold text-kcj-charcoal hover:border-kcj-red">Cambiar de área / panel</Link>}</div>
    <div className="border-t border-kcj-border px-5 py-4">
     <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-700"/><p className="text-xs font-medium text-[#46545F]">Entorno de trabajo KCJ</p></div>
     <p className="mt-2 text-[11px] text-[#596774]">Acceso y funciones según permisos</p>
@@ -49,23 +61,23 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
    </div>
   </aside>
   <div className="flex min-w-0 flex-col">
-   <header className="sticky top-0 z-30 border-b border-kcj-border bg-white/95 backdrop-blur-xl">
-    <div className="mx-auto flex min-h-[74px] max-w-[1536px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+   <header className="kcj-topbar sticky top-0 z-30 border-b border-kcj-border bg-white/95 backdrop-blur-xl">
+    <div className="kcj-header-inner mx-auto flex min-h-[64px] max-w-[1536px] items-center justify-between gap-2 px-3 sm:px-5 xl:px-6">
      <div className="flex min-w-0 items-center gap-3">
-      <div className="lg:hidden"><KcjLogo className="max-w-[148px]"/></div>
-      <div className="hidden border-l-2 border-kcj-red pl-3 lg:block">
+      <div className="xl:hidden"><KcjLogo className="kcj-header-logo"/></div>
+      <div className="hidden border-l-2 border-kcj-red pl-3 xl:block">
        <p className="text-sm font-bold text-kcj-charcoal">KCJ PERÚ S.A.C.</p>
        <p className="text-xs text-slate-500">Control y gestión empresarial</p>
       </div>
      </div>
      <div className="flex min-w-0 items-center gap-2">
       <ThemeToggle scope={user.id}/>
-      <div className="hidden min-w-0 text-right sm:block"><p className="truncate text-sm font-semibold text-slate-800">{user.role==="ADMIN"?"Centro de Control":user.displayName}</p><p className="text-xs text-[#56636F]">{panel==="conductor"?"Panel Conductor · KCJ CONNECT":panel.startsWith("area:")?`Panel de ${nombrePanel(panel)}`:user.role==="ADMIN"?`Administración principal · ${user.displayName}`:user.role.replaceAll("_"," ")}</p></div>
-      <div title={user.displayName} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-kcj-charcoal text-xs font-bold text-white">{initials||"KC"}</div>
-      {dual&&<Link href="/seleccionar-panel" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft sm:inline-flex">Cambiar área</Link>}
-      <Link href="/cambiar-clave" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft sm:inline-flex">Cambiar mi contraseña</Link><div className="hidden sm:block"><SignOut/></div>
+      <div className="hidden min-w-0 text-right 2xl:block"><p className="truncate text-sm font-semibold text-slate-800">{user.role==="ADMIN"?"Centro de Control":user.displayName}</p><p className="text-xs text-[#56636F]">{panel==="conductor"?"Panel Conductor · KCJ CONNECT":panel.startsWith("area:")?`Panel de ${nombrePanel(panel)}`:user.role==="ADMIN"?`Administración principal · ${user.displayName}`:user.role.replaceAll("_"," ")}</p></div>
+      <div title={user.displayName} className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-kcj-charcoal text-xs font-bold text-white sm:grid">{initials||"KC"}</div>
+      {dual&&<Link href="/seleccionar-panel" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar área</Link>}
+      <Link href="/cambiar-clave" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar mi contraseña</Link><div className="hidden xl:block"><SignOut/></div>
       <MobileNavigation>
-       <Navigation sections={sections}/>
+       <Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla}/>
        {dual&&<Link href="/seleccionar-panel" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-semibold text-kcj-charcoal">Cambiar de área / panel</Link>}
        <Link href="/cambiar-clave" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-medium text-kcj-charcoal">Cambiar mi contraseña</Link>
        <Link href="/dashboard/acerca-del-sistema" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-medium text-kcj-charcoal">Acerca del sistema</Link>
@@ -74,7 +86,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
      </div>
     </div>
    </header>
-   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-6 px-4 pb-10 pt-7 sm:px-6 lg:px-8">{children}</main>
+   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-4 px-3 pb-10 pt-4 sm:space-y-6 sm:px-6 sm:pt-7 xl:px-8">{children}</main>
    <footer className="border-t border-kcj-border bg-white/70 px-4 py-3 text-center text-xs text-slate-500">KCJ CONTROL · Uso interno autorizado · KCJ PERÚ S.A.C. · <Link href="/dashboard/acerca-del-sistema" className="font-semibold underline underline-offset-2 hover:text-kcj-red">Acerca del sistema</Link></footer>
   </div>
  </div>;

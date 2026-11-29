@@ -5,6 +5,8 @@ const mod=get('lib/modulos.ts');const nav=get('lib/navegacion-kcj.ts');const con
 const icons=get('components/ui/ModuleIcon.tsx');const dashboard=get('app/dashboard/layout.tsx');
 const modules=[...mod.matchAll(/\{slug:"([\w-]+)",title:/g)].map(m=>m[1]);
 const cases=[...cont.matchAll(/case "([\w-]+)":/g)].map(m=>m[1]);
+const simulacrosPath='components/dominio/ContenidoSimulacros.tsx';
+if(/if\s*\(modulo\s*===\s*"simulacros-tecsup"\s*\|\|\s*modulo\s*===\s*"simulacros-mmg"\)\s*return\s*<ContenidoSimulacros\s+modulo=\{modulo\}\s+user=\{user\}/.test(cont)&&existsSync(path.join(root,simulacrosPath))&&/export\s+(?:async\s+)?function\s+ContenidoSimulacros/.test(get(simulacrosPath)))cases.push('simulacros-tecsup','simulacros-mmg');
 const navSlugs=[...nav.matchAll(/slugs:\[([^\]]+)\]/g)].flatMap(m=>[...m[1].matchAll(/"([\w-]+)"/g)].map(n=>n[1]));
 const missing=[];const check=(condition,message)=>{if(!condition)missing.push(message)};
 check(modules.length===20,`Módulos: esperados 20, detectados ${modules.length}`);

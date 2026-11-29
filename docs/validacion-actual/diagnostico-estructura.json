@@ -1,0 +1,10 @@
+{
+  "status": "OK",
+  "scope": "SOLO ARCHIVOS LOCALES; NO VERIFICA POSTGRESQL",
+  "node": "v22.16.0",
+  "models": 49,
+  "migrations": 25,
+  "tablesAcrossMigrations": 49,
+  "lockfile": "presente",
+  "errors": []
+}

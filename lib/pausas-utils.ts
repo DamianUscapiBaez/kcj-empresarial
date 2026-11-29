@@ -13,7 +13,7 @@ export function todayInLima(now=new Date()):string{
 }
 export type Situation="TRABAJANDO"|"DESCANSANDO"|"SIN_PROGRAMACION"|"CRUCE_ROSTER"|"TRABAJO_Y_DESCANSO";
 export function rosterSituation(kinds:string[],actualOverlap=false):Situation{
- const guard=kinds.includes("GUARDIA"),rest=kinds.includes("DESCANSO");
+ const guard=kinds.includes("GUARDIA"),rest=kinds.some(k=>["DESCANSO","VACACIONES","PERMISO","LICENCIA","DESCANSO_MEDICO","FALTA","SUSPENSION","FERIADO"].includes(k));
  if(guard&&rest)return actualOverlap?"CRUCE_ROSTER":"TRABAJO_Y_DESCANSO";
  return guard?"TRABAJANDO":rest?"DESCANSANDO":"SIN_PROGRAMACION";
 }

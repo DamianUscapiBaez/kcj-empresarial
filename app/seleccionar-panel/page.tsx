@@ -22,7 +22,7 @@ export default async function SeleccionarPanel(){
    <section className="rounded-3xl border border-kcj-border bg-white p-6 shadow-pane sm:p-10">
     <p className="kcj-eyebrow">KCJ CONTROL EMPRESARIAL</p>
     <h1 className="mt-2 text-2xl font-black text-kcj-charcoal sm:text-3xl">Bienvenido, {user.displayName}</h1>
-    <p className="mt-3 text-sm leading-6 text-slate-600">Iniciaste sesión correctamente. Selecciona el panel con el que deseas trabajar. Ambos utilizan tu misma cuenta y contraseña.</p>
+    <p className="mt-3 text-sm leading-6 text-slate-600">Iniciaste sesión correctamente. Selecciona el panel con el que deseas trabajar. Todos utilizan tu misma cuenta y contraseña.</p>
     {disponibles.some(p=>p.startsWith("area:"))?<div className="mt-7 grid gap-4 sm:grid-cols-2">
      {disponibles.map((p,i)=><form key={p} action={seleccionarPanel}>
       <input type="hidden" name="panel" value={p}/>

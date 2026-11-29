@@ -27,6 +27,7 @@ import {panelActual} from "@/lib/panel-sesion";
 import {autorizarOperacionServicio} from "@/lib/validaciones-prepiloto";
 import {esRolKCJ,validarCambioRolPrincipal,validarBajaAdministrativa,validarVinculosRol,validacionReactivacion,motivoAdmin} from "@/lib/superadmin-policy";
 import {ADMIN_PRINCIPAL_SINGLETON,bloquearCambioCuentaPrincipal} from "@/lib/administrador-principal";
+import {tipoRoster,turnoRoster,requiereRRHH,validarPublicacionAusencia} from "@/lib/calendario-roster";
 const change=()=>revalidatePath("/dashboard", "layout");
 /** Guardia transaccional: comprueba la protección persistida antes de cada mutación administrativa. */
 async function exigirNoProtegida(tx:Prisma.TransactionClient,targetUserId:string){
@@ -344,17 +345,37 @@ export async function registrarAptitud(form:FormData){const u=await requireRole(
   await tx.auditLog.create({data:{userId:u.id,entity:"MedicalFitness",entityId:v.id,action:"ACTUALIZAR_APTITUD",payload:{workerId,status,validUntil:v.validUntil.toISOString(),previous:previous?{status:previous.status,validUntil:previous.validUntil.toISOString(),reviewedBy:previous.reviewedBy,reviewedAt:previous.reviewedAt.toISOString()}:null}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();}
 export async function crearRoster(form:FormData){
- const u=await requireRole("OPERACIONES","JEFE_OPERACIONES"),workerId=field(form,"workerId");
+ const u=await requireRole("OPERACIONES","JEFE_OPERACIONES","RRHH"),workerId=field(form,"workerId");
+ const kind=tipoRoster(field(form,"kind")),shift=turnoRoster(kind,optionalField(form,"shift",20));
+ if(!requiereRRHH(kind))await requireRole("OPERACIONES","JEFE_OPERACIONES");
  const startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");
  if(!validInterval({startsAt,endsAt}))throw new Error("Intervalo incorrecto");
- const kind=field(form,"kind");if(kind!=="GUARDIA"&&kind!=="DESCANSO")throw new Error("Tipo de jornada no válido");
+ const reason=optionalField(form,"reason",500),absenceReference=optionalField(form,"absenceReference",160),replacesRosterId=optionalField(form,"replacesRosterId",100);
+ if(requiereRRHH(kind)&&(!reason||!absenceReference))throw new Error("Registra motivo administrativo y referencia de RR. HH. (sin diagnóstico médico).");
  await prisma.$transaction(async tx=>{
   const worker=await tx.worker.findUnique({where:{id:workerId},select:{active:true}});
-  if(!worker?.active)throw new Error("El colaborador debe estar activo para programar una guardia");
-  const same=await tx.roster.findMany({where:{workerId,startsAt:{lt:endsAt},endsAt:{gt:startsAt}}});
-  if(same.some(x=>overlaps({startsAt,endsAt},x)))throw new Error("Cruce de horarios: este colaborador ya tiene una guardia o descanso durante el período seleccionado. Consulta el ROSTER y corrige las fechas");
-  const r=await tx.roster.create({data:{workerId,startsAt,endsAt,kind,createdBy:u.id}});
-  await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:r.id,action:"BORRADOR"}});
+  if(!worker?.active)throw new Error("El colaborador debe estar activo para programar.");
+  const old=replacesRosterId?await tx.roster.findUniqueOrThrow({where:{id:replacesRosterId}}):null;
+  if(old){if(old.workerId!==workerId||old.status!=="PUBLICADO"||old.startsAt<=new Date()||!reason||reason.length<10)throw new Error("Rectificación solo de una programación futura publicada del mismo colaborador, con motivo.");if(await tx.roster.findFirst({where:{replacesRosterId:old.id,status:"BORRADOR"}}))throw new Error("Ya existe una rectificación pendiente.");}
+  const same=await tx.roster.findMany({where:{workerId,id:old?{not:old.id}:undefined,status:{not:"SUPERADO"},startsAt:{lt:endsAt},endsAt:{gt:startsAt}}});
+  if(same.some(x=>overlaps({startsAt,endsAt},x)))throw new Error("Cruce de horarios: revisa la programación existente antes de registrar.");
+  const r=await tx.roster.create({data:{workerId,startsAt,endsAt,kind,shift,reason,absenceReference,replacesRosterId,version:old?old.version+1:1,createdBy:u.id}});
+  await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:r.id,action:"BORRADOR",payload:{workerId,kind,shift,reason,absenceReference,replacesRosterId,startsAt:startsAt.toISOString(),endsAt:endsAt.toISOString()}}});
+ },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
+}
+export async function validarAusenciaRoster(form:FormData){
+ const u=await requireRole("RRHH"),id=field(form,"id");
+ await prisma.$transaction(async tx=>{const r=await tx.roster.findUniqueOrThrow({where:{id}});if(r.status!=="BORRADOR"||!requiereRRHH(r.kind)||!r.reason||!r.absenceReference)throw new Error("Solo se validan ausencias documentadas en borrador.");
+ await tx.roster.update({where:{id},data:{reviewedByHR:u.id,reviewedAtHR:new Date()}});await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:id,action:"VALIDAR_AUSENCIA_RRHH",payload:{version:r.version,reference:r.absenceReference}}});
+ },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
+}
+/** Corrige borradores y conserva los valores anteriores. Publicados: no alterar silenciosamente. */
+export async function editarBorradorRoster(form:FormData){
+ const u=await requireRole("OPERACIONES","JEFE_OPERACIONES"),id=field(form,"id"),reason=field(form,"changeReason",10,500),startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Intervalo incorrecto");
+ await prisma.$transaction(async tx=>{const r=await tx.roster.findUniqueOrThrow({where:{id}});if(r.status!=="BORRADOR")throw new Error("Una programación publicada requiere rectificación formal.");const shift=turnoRoster(r.kind,optionalField(form,"shift",20));
+ if(await tx.roster.findFirst({where:{id:{notIn:[id,...(r.replacesRosterId?[r.replacesRosterId]:[])]},workerId:r.workerId,status:{not:"SUPERADO"},startsAt:{lt:endsAt},endsAt:{gt:startsAt}}}))throw new Error("Cruce de horarios.");
+ await tx.roster.update({where:{id},data:{startsAt,endsAt,shift,version:{increment:1},reviewedAtHR:null,reviewedByHR:null}});
+ await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:id,action:"EDITAR_BORRADOR",payload:{reason,previous:{version:r.version,startsAt:r.startsAt.toISOString(),endsAt:r.endsAt.toISOString(),shift:r.shift},next:{startsAt:startsAt.toISOString(),endsAt:endsAt.toISOString(),shift}}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
 export async function publicarRoster(form:FormData){
@@ -362,13 +383,20 @@ export async function publicarRoster(form:FormData){
  await prisma.$transaction(async tx=>{
   const r=await tx.roster.findUniqueOrThrow({where:{id}});
   if(r.status!=="BORRADOR")throw new Error("El ROSTER ya fue publicado o no está en borrador");
-  const others=await tx.roster.findMany({where:{workerId:r.workerId,status:"PUBLICADO",id:{not:id},startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}}});
+  validarPublicacionAusencia(r.kind,r.reviewedAtHR);
+  if(r.kind!=="GUARDIA"&&await tx.service.findFirst({where:{workerId:r.workerId,status:{in:["ASIGNADO","EN_CURSO"]},startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}}}))throw new Error("Existe un servicio asignado o en curso: regulariza la programación antes de publicar la ausencia.");
+  const old=r.replacesRosterId?await tx.roster.findUniqueOrThrow({where:{id:r.replacesRosterId}}):null;
+  if(old){if(old.status!=="PUBLICADO"||old.workerId!==r.workerId||old.startsAt<=new Date())throw new Error("La versión anterior dejó de ser rectificable.");
+   const linked=await tx.service.findMany({where:{workerId:r.workerId,status:{in:["ASIGNADO","EN_CURSO"]},startsAt:{lt:old.endsAt},endsAt:{gt:old.startsAt}}});if(linked.some(s=>r.kind!=="GUARDIA"||s.startsAt<r.startsAt||s.endsAt>r.endsAt))throw new Error("La rectificación deja servicios sin cobertura. Regulariza asignaciones primero.");
+  }
+  const others=await tx.roster.findMany({where:{workerId:r.workerId,status:"PUBLICADO",id:{notIn:[id,...(old?[old.id]:[])]},startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}}});
   if(others.some(x=>overlaps({startsAt:r.startsAt,endsAt:r.endsAt},x)))throw new Error("Cruce de horarios con un ROSTER ya publicado: revisa la programación antes de aprobar");
+  if(old){await tx.roster.update({where:{id:old.id,status:"PUBLICADO"},data:{status:"SUPERADO"}});await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:old.id,action:"SUPERSEDER",payload:{newId:id,reason:r.reason,version:old.version}}});}
   await tx.roster.update({where:{id,status:"BORRADOR"},data:{status:"PUBLICADO",publishedBy:u.id,publishedAt:new Date()}});
   await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:id,action:"PUBLICAR"}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
-export async function crearServicio(form:FormData){const u=await requireRole("OPERACIONES","JEFE_OPERACIONES");const startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Horas inválidas");const s=await prisma.service.create({data:{code:uniforme(field(form,"code",3,40)),customer:uniforme(field(form,"customer",2,120)),route:field(form,"route",3,300),startsAt,endsAt,mineRequired:flag(form,"mineRequired"),mineScope:flag(form,"mineRequired")?field(form,"mineScope",3,120):null}});await log(u.id,"Service",s.id,"CREAR");change();}
+export async function crearServicio(form:FormData){const u=await requireRole("OPERACIONES","JEFE_OPERACIONES");const startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Horas inválidas");const s=await prisma.service.create({data:{code:uniforme(field(form,"code",3,40)),customer:uniforme(field(form,"customer",2,120)),route:field(form,"route",3,300),supervisor:optionalField(form,"supervisor",150),startsAt,endsAt,mineRequired:flag(form,"mineRequired"),mineScope:flag(form,"mineRequired")?field(form,"mineScope",3,120):null}});await log(u.id,"Service",s.id,"CREAR");change();}
 export async function asignarServicio(form:FormData){
  const u=await requireRole("OPERACIONES","JEFE_OPERACIONES");
  const id=field(form,"id"),workerId=field(form,"workerId"),vehicleId=field(form,"vehicleId");
@@ -419,6 +447,7 @@ export async function crearTareo(form:FormData){
    if(!servicio)throw new Error("Servicio de origen inexistente");
    validarVinculoServicioTareo({workerId,servicio,startsAt,endsAt});
   }
+  if(await tx.roster.findFirst({where:{workerId,status:"PUBLICADO",kind:{not:"GUARDIA"},startsAt:{lt:endsAt},endsAt:{gt:startsAt}}}))throw new Error("Existe descanso o ausencia publicada; regulariza ROSTER antes de registrar horas trabajadas.");
   const exists=await tx.timesheet.findFirst({where:{workerId,status:{not:"OBSERVADO"},startsAt:{lt:endsAt},endsAt:{gt:startsAt}}});
   if(exists)throw new Error("Tareo solapado o duplicado");
   const t=await tx.timesheet.create({data:{workerId,serviceId,startsAt,endsAt,hours,source,areaAtEntry,reason}});

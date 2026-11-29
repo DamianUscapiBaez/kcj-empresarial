@@ -42,10 +42,18 @@ enum WorkStatus {
 enum RosterStatus {
   BORRADOR
   PUBLICADO
+  SUPERADO
 }
 enum RosterKind {
   GUARDIA
   DESCANSO
+  VACACIONES
+  PERMISO
+  LICENCIA
+  DESCANSO_MEDICO
+  FALTA
+  SUSPENSION
+  FERIADO
 }
 enum ServiceStatus {
   PLANIFICADO
@@ -93,6 +101,8 @@ model Worker {
   safetyCases SafetyCase[]
   pauses ActivePause[]
   practiceAttempts PracticeAttempt[]
+  relevosTitular RosterCoverage[] @relation("CoverageTitular")
+  relevosCubre RosterCoverage[] @relation("CoverageCubre")
   @@index([area,active])
 }
 
@@ -329,6 +339,12 @@ model Roster {
   workerId String
   worker Worker @relation(fields:[workerId],references:[id])
   kind RosterKind
+  shift String? // DIA / NOCHE / MIXTO, definido por Operaciones; null histórico
+  reason String?
+  absenceReference String? // referencia administrativa, no diagnóstico médico
+  replacesRosterId String? // versión anterior; se conserva en historial
+  reviewedByHR String?
+  reviewedAtHR DateTime?
   startsAt DateTime
   endsAt DateTime
   status RosterStatus @default(BORRADOR)
@@ -338,6 +354,7 @@ model Roster {
   version Int @default(1)
   createdAt DateTime @default(now())
   @@index([workerId,startsAt,endsAt])
+  @@index([replacesRosterId])
 }
 
 model Service {
@@ -345,6 +362,7 @@ model Service {
   code String @unique
   customer String
   route String
+  supervisor String?
   startsAt DateTime
   endsAt DateTime
   mineRequired Boolean @default(false)
@@ -358,6 +376,7 @@ model Service {
   endedAt DateTime?
   createdAt DateTime @default(now())
   events ServiceEvent[]
+  relevos RosterCoverage[]
   inspections Inspection[]
   timesheets Timesheet[]
   pauses ActivePause[]
@@ -699,6 +718,7 @@ enum EvidencePurpose {
   CUSTODIA
   CONNECT
   AULA
+  POLITICAS
 }
 
 model EvidenceAsset {
@@ -798,4 +818,120 @@ model PracticeAttempt {
   score Int
   createdAt DateTime @default(now())
   @@index([workerId,topicCode,createdAt])
+}
+
+// Lectura preventiva individual; no equivale a capacitación certificada ni a asistencia a reunión.
+model SafetyTalk {
+  id String @id @default(cuid())
+  day String @unique
+  title String
+  content String
+  references String
+  questions Json
+  version Int @default(1)
+  createdBy String
+  createdAt DateTime @default(now())
+  approvedBy String?
+  approvedAt DateTime?
+  approvalEvidence String?
+  publicationMode String? // MANUAL / AUTOMATICA, habilitada por Operaciones
+  publicationAuthorizedAt DateTime?
+  publicationAuthorizedBy String?
+  withdrawnAt DateTime?
+  readings SafetyTalkReading[]
+}
+model SafetyTalkReading {
+  id String @id @default(cuid())
+  talkId String
+  talk SafetyTalk @relation(fields:[talkId],references:[id],onDelete:Restrict)
+  workerId String
+  rosterId String?
+  // Evidencia de jornada al responder; las lecturas antiguas conservan su clasificación original.
+  participation String @default("HISTORICA_GUARDIA")
+  timesheetId String?
+  areaAtReading String?
+  userId String
+  version Int
+  answers Json
+  score Int
+  submittedAt DateTime @default(now())
+  @@unique([talkId,workerId])
+  @@index([workerId,submittedAt])
+}
+
+// Reunión de seguridad previa a labores: evidencia separada de lectura individual.
+model SafetyBriefing {
+  id String @id @default(cuid())
+  clientEventId String @unique
+  day String
+  topic String
+  location String
+  startsAt DateTime
+  endsAt DateTime
+  facilitatorId String
+  facilitatorName String
+  participants Json
+  summary String
+  evidenceKey String
+  recordedBy String
+  recordedAt DateTime @default(now())
+  @@index([day,startsAt])
+}
+
+// Repositorio institucional: cada versión conserva su PDF original y constancias.
+model InstitutionalDocument {
+  id String @id @default(cuid())
+  code String
+  revision String
+  title String
+  category String
+  approvalDate String
+  effectiveDate String
+  approvedBy String
+  evidenceKey String @unique
+  sha256 String
+  supplierVisible Boolean @default(false)
+  requiresReceipt Boolean @default(true)
+  createdBy String
+  createdAt DateTime @default(now())
+  publishedAt DateTime?
+  publishedBy String?
+  supersededAt DateTime?
+  receipts InstitutionalReceipt[]
+  @@unique([code,revision])
+  @@index([code,publishedAt])
+}
+
+model InstitutionalReceipt {
+  id String @id @default(cuid())
+  documentId String
+  document InstitutionalDocument @relation(fields:[documentId],references:[id],onDelete:Restrict)
+  userId String
+  workerId String
+  displayName String
+  confirmedAt DateTime @default(now())
+  @@unique([documentId,workerId])
+  @@index([workerId,confirmedAt])
+}
+
+// Cobertura explícita de un servicio existente; no genera asistencia ni duplica asignaciones.
+model RosterCoverage {
+ id String @id @default(cuid())
+ serviceId String
+ service Service @relation(fields:[serviceId],references:[id],onDelete:Restrict)
+ titularId String
+ titular Worker @relation("CoverageTitular",fields:[titularId],references:[id],onDelete:Restrict)
+ cubreId String?
+ cubre Worker? @relation("CoverageCubre",fields:[cubreId],references:[id],onDelete:Restrict)
+ kind String
+ status String @default("BORRADOR")
+ startsAt DateTime
+ endsAt DateTime
+ createdBy String
+ createdAt DateTime @default(now())
+ approvedBy String?
+ approvedAt DateTime?
+ @@index([serviceId,status])
+ @@index([titularId,startsAt])
+ @@index([cubreId,startsAt])
 }

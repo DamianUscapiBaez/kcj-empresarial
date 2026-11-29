@@ -1,0 +1,79 @@
+from pathlib import Path
+from datetime import date,timedelta
+import random,json,hashlib,csv,html,base64
+from PIL import Image, ImageDraw, ImageFont
+R=Path(__file__).resolve().parents[1]; D=R/'docs/banco-charlas'; A=R/'public/assets'; O=A/'charlas'; O.mkdir(exist_ok=True)
+groups=[]; cases=[]
+for line in (D/'casos.tsv').read_text().splitlines():
+ if not line.strip():continue
+ if line.startswith('@'):
+  g=line[1:].split('|'); assert len(g)==7,g; groups.append(g)
+ else:
+  x=line.split('|'); assert len(x)==8,x; cases.append((len(groups)-1,x))
+assert len(cases)==401 and len(groups)==40
+alts=[l.split('|') for l in (D/'alternativas-conceptuales.tsv').read_text().splitlines() if l.strip()]; assert len(alts)==40 and all(len(x)==2 for x in alts)
+rng=random.Random(20261128)
+ordered=[]
+for k in range(10):
+ batch=[ [c for c in cases if c[0]==g][k] for g in range(40)];rng.shuffle(batch);ordered+=batch
+ordered.append([c for c in cases if c[0]==39][10])
+for i,t in [(0,'Peligro no es lo mismo que consecuencia'),(1,'Checklist completado por adelantado'),(2,'Bostezos antes del primer servicio'),((date(2027,2,2)-date(2026,11,26)).days,'Lluvia repentina durante el servicio')]:
+ j=next(j for j,c in enumerate(ordered) if c[1][0]==t);ordered[i],ordered[j]=ordered[j],ordered[i]
+MINEM='https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2026'
+LEY='https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783'
+MTC='https://www.gob.pe/institucion/mtc/normas-legales/9897-016-2009-mtc'
+TR='https://sinia.minam.gob.pe/normas/ley-seguridad-salud-trabajo-reglamento-modificatorias-edicion-concordada'
+legal={'M417':'D.S. 024-2016-EM y modificatorias, art. 417 (transporte de personal; controles y condiciones de seguridad). '+MINEM,'M417C':'D.S. 024-2016-EM y modificatorias, art. 417 c) (fatiga y aptitud). '+MINEM,'M417EF':'D.S. 024-2016-EM y modificatorias, art. 417 a), e), f), g), k), según vehículo. '+MINEM,'M417AG':'D.S. 024-2016-EM y modificatorias, art. 417 a), g), i), y art. 95 según riesgo. '+MINEM,'M95':'D.S. 024-2016-EM y modificatorias, arts. 95–99 (IPERC y procedimientos). '+MINEM,'M382':'D.S. 024-2016-EM y modificatorias, art. 382 e) (tormentas eléctricas y refugios). '+MINEM,'MTC':'D.S. 016-2009-MTC y modificatorias (Reglamento Nacional de Tránsito, vía pública). '+MTC+'; D.S. 024-2016-EM, art. 417 para transporte minero. '+MINEM,'L79':'Ley 29783, art. 79 (deberes de trabajadores). '+LEY+'; D.S. 005-2012-TR y modificatorias (marco SST). '+TR}
+font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+mascot=Image.open(A/'personaje-kcj-seguridad.png').convert('RGB'); mascot.thumbnail((330,610)); logo=Image.open(A/'kcj-logo-original.jpg').convert('RGB');logo.thumbnail((235,100))
+def ft(n,b=False):return ImageFont.truetype(bold if b else font,n)
+def wrap(draw,s,f,w):
+ lines=[]; cur=''
+ for word in s.split():
+  test=(cur+' '+word).strip()
+  if draw.textlength(test,font=f)>w and cur:lines.append(cur);cur=word
+  else:cur=test
+ return lines+[cur]
+def textfit(draw,s,x,y,w,h,n=32,b=False,color='#193344'):
+ for sz in range(n,13,-1):
+  f=ft(sz,b);ls=wrap(draw,s,f,w);step=int(sz*1.30)
+  if step*len(ls)<=h:break
+ else:raise ValueError(s)
+ for i,l in enumerate(ls):draw.text((x,y+i*step),l,font=f,fill=color)
+ return y+step*len(ls)
+def graphic(day,code,t,scope,gid,hazard,risk,action):
+ im=Image.new('RGB',(1200,1050),'#f2f5f6');d=ImageDraw.Draw(im);d.rectangle((0,0,1200,124),fill='#203a4a');im.paste(logo,(32,12));d.text((290,25),'SEGURIDAD · KCJ CONNECT',font=ft(36,True),fill='white');d.text((292,77),f'{day}  |  {code}  |  Bloque {gid+1:02}',font=ft(24),fill='#deebee')
+ y=textfit(d,t,36,152,1128,135,45,True);y=max(278,y+18);im.paste(mascot,(40,y+8));
+ for idx,(label,s,bg,fg) in enumerate([('1   PELIGRO',hazard,'#f8e8c9','#785111'),('2   RIESGO / CONSECUENCIA',risk,'#f1dede','#813b43'),('3   DECISIÓN SEGURA',action,'#dcece3','#265c42')]):
+  yy=y+idx*182;d.rounded_rectangle((402,yy,1164,yy+157),radius=15,fill=bg);d.text((425,yy+13),label,font=ft(23,True),fill=fg);textfit(d,s,425,yy+49,715,96,31,True)
+  if idx<2:d.polygon([(771,yy+163),(791,yy+163),(781,yy+177)],fill='#526e7b')
+ fy=max(y+550,900);textfit(d,'Ámbito: '+scope,37,fy,1125,70,23);d.text((37,1013),'Diagrama didáctico del caso · personaje corporativo original · revisión técnica pendiente',font=ft(18),fill='#52606a');im.save(O/f'{day}.webp',quality=83,method=3)
+def question(st,correct,wrong1,wrong2,ex):
+ opts=[correct,wrong1,wrong2];assert len(set(opts))==3; rng.shuffle(opts);return dict(statement=st,options=opts,correct=opts.index(correct),explanation=ex)
+rows=[]; vis={}
+for i,(gid,x) in enumerate(ordered):
+ t,story,hazard,risk,action,w1,w2,reason=x;theme,scope,law,ref,principle,*_=groups[gid];day=(date(2026,11,26)+timedelta(days=i)).isoformat();code='CHS-'+day.replace('-','');
+ if t=='Lluvia repentina durante el servicio':story='Durante un traslado autorizado dentro de Operaciones Mina, '+story[0].lower()+story[1:]
+ content=f'IDENTIFICACIÓN: {code} · Edición educativa 01\nÁMBITO: {scope}.\n\nOBJETIVO\nReconocer {hazard[0].lower()+hazard[1:]} y elegir una decisión que controle el riesgo antes de continuar.\n\nHISTORIA DE SENSIBILIZACIÓN (caso hipotético)\n{story}\n\nDESARROLLO DEL TEMA\n{principle}\nEn este caso: {reason}\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nPeligro o condición: {hazard}.\nRiesgo y posible consecuencia: {risk}.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\n• {action}.\n• No optar por: {w1[0].lower()+w1[1:]}; tampoco por: {w2[0].lower()+w2[1:]}.\n• Si cambian las condiciones, verifica los controles y comunica el hallazgo al responsable correspondiente desde un lugar seguro.\n\nREFLEXIÓN\nAntes de tu siguiente servicio, pregúntate: ¿qué evidencia real tengo de que el peligro descrito está controlado? Aplica esta decisión: {action[0].lower()+action[1:]}. No leas ni respondas mientras conduces.'
+ refs=ref.replace('MINA ','MMG – Minera Las Bambas, Tránsito de vehículos y equipos móviles en Operaciones Mina – Manejo a la izquierda (archivo Tránsito en Mina 2025.pdf), pp. ').replace('AXO-203 A/B','AXO-203 A (Camionetas) y AXO-203 B (Transporte de Personal), copias aportadas por KCJ'); extra=''
+ if gid==33:extra='; D.L. 1278 y D.S. 014-2017-MINAM y modificatorias: https://www.gob.pe/institucion/minam/normas-legales/3695-014-2017-minam'
+ if gid==36:extra='; Ley 29783 arts. 22–23 (política SST). '+LEY
+ if gid==39:extra='; D.S. 024-2016-EM art. 76: '+MINEM
+ references=f'BASE LEGAL DEL TEMA · {legal[law]}{extra}\nREFERENCIA INTERNA / CONTRACTUAL · {refs}. Confirmar vigencia y código/revisión de documentos controlados con el área responsable.\nAplicación: {scope}. Fuentes públicas consultadas 28/11/2026. No constituye aprobación SSOMA ni reemplaza el PETS o IPERC vigente.'
+ qs=[question(f'En «{t}», ¿qué decisión corresponde antes de continuar?',action,w1,w2,reason),question(f'En «{t}», ¿qué explica mejor la medida preventiva?',reason,*alts[gid],f'{reason} El riesgo identificado es: {risk}.')]
+ row=dict(day=day,code=code,title=t,theme=theme,scope=scope,content=content,references=references,questions=qs,illustration=f'/assets/charlas/{day}.webp',status='BORRADOR_NO_APROBADO'); rows.append(row);vis[day]={'path':row['illustration'],'hash':hashlib.sha256((t+'\n'+content).encode()).hexdigest()}
+ if not (O/f"{day}.webp").exists():graphic(day,code,t,scope,gid,hazard,risk,action)
+assert len(rows)==401 and len(set(r['title'] for r in rows))==401 and len(set(r['content'] for r in rows))==401
+(R/'datos_iniciales/charlas_originales_401.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2));(R/'datos_iniciales/charlas_ilustraciones_401.json').write_text(json.dumps(vis,ensure_ascii=False,indent=2))
+with (D/'calendario_educativo_401.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['codigo','fecha','tema','titulo','ambito','contenido','imagen','preguntas','aprobacion_ssoma']);w.writerows((r['code'],r['day'],r['theme'],r['title'],r['scope'],'DESARROLLADO','DIAGRAMA TEMÁTICO',2,'PENDIENTE') for r in rows)
+with (R/'docs/material-ssoma/calendario_control_401.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['codigo','fecha','estado','contenido','imagen','preguntas','aprobacion_ssoma']);w.writerows((r['code'],r['day'],'BORRADOR_NO_APROBADO','DESARROLLADO','DIAGRAMA TEMÁTICO','2 DESARROLLADAS','PENDIENTE') for r in rows)
+esc=html.escape
+css='body{font:17px/1.65 system-ui,sans-serif;color:#203a4a;background:#eef2f4;margin:0}main{max-width:820px;margin:auto;background:white;padding:24px}img{max-width:100%;height:auto}h1{line-height:1.2}pre{white-space:pre-wrap;font:inherit}select{max-width:100%;font:inherit}section{border-top:1px solid #b8c6cc;padding:12px 0}small{color:#6b4444}details{background:#f2f5f6;padding:8px} @media print{nav,button{display:none}main{padding:0}body{background:white}}'
+def article(r,img):
+ return f'<h1>{esc(r["title"])}</h1><p>{r["day"]} · {r["code"]} · {esc(r["theme"])}</p><small>Material educativo elaborado; pendiente de revisión y aprobación de SSOMA.</small><img src="{img}" alt="Diagrama temático: peligro, riesgo y decisión segura"><pre>{esc(r["content"])}</pre><h2>Comprueba tu comprensión</h2>'+''.join('<section><strong>'+esc(q['statement'])+'</strong><ol type="A">'+''.join('<li>'+esc(o)+'</li>' for o in q['options'])+'</ol><details><summary>Respuesta y retroalimentación (vista de revisión)</summary>'+esc(q['options'][q['correct']])+' — '+esc(q['explanation'])+'</details></section>' for q in r['questions'])+'<h2>Referencias</h2><pre>'+esc(r['references'])+'</pre>'
+header='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KCJ · Charlas de seguridad</title><style>'+css+'</style><main><p><b>KCJ PERÚ S.A.C. · Banco educativo</b></p>'
+r=next(r for r in rows if r['day']=='2027-02-02'); image64='data:image/webp;base64,'+base64.b64encode((O/'2027-02-02.webp').read_bytes()).decode();(D/'MUESTRA_02FEB2027.html').write_text(header+article(r,image64)+'</main></html>')
+index=header+'<h1>401 charlas · revisión por fecha</h1><nav><label>Fecha: <select id="fecha" onchange="show()">'+''.join(f'<option value="{r["day"]}">{r["day"]} · {esc(r["title"])}</option>' for r in rows)+'</select></label></nav>'+''.join(f'<article data-day="{r["day"]}" hidden>'+article(r,'../../public'+r['illustration'])+'</article>' for r in rows)+'''<script>function show(){let v=document.getElementById('fecha').value;document.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.day!==v)}show()</script></main></html>''';(D/'REVISAR_401_CHARLAS.html').write_text(index)
+print('401 charlas / 802 preguntas / 2406 opciones / 401 gráficos')

@@ -65,7 +65,7 @@ test("Vista de dueño: filtrado en consulta SQL y separación de expediente priv
  assert.doesNotMatch(ownerPart,/custody:|senderName:|receiverName:|worker:|services:|recordedBy:|performedBy:|VIN \/ serie/);
  const content=read("components/dominio/ContenidoModulo.tsx");
  assert.match(content,/GestionPropietarios/);
- assert.match(content,/where:\{ownerId:user.ownerId/);
+ assert.match(content,/where:\s*\{\s*ownerId:\s*user\.ownerId/);
 });
 test("Primera entrada: solo propietario con temporal cambia contraseña, colaborador conserva su regla",()=>{
  const login=read("app/actions-auth.ts");

@@ -10,14 +10,17 @@ test("20 módulos, incluidos dos simulacros, tienen implementación y menú",()=
  assert.equal(slugs.length,20);
  assert.equal(new Set(slugs).size,20);
  for(const slug of slugs){
-  assert.ok(ui.includes(`case "${slug}":`),`Falta contenido de ${slug}`);
+  if(slug==="simulacros-tecsup"||slug==="simulacros-mmg"){
+   assert.match(ui,/if\s*\(modulo\s*===\s*"simulacros-tecsup"\s*\|\|\s*modulo\s*===\s*"simulacros-mmg"\)\s*return\s*<ContenidoSimulacros\s+modulo=\{modulo\}\s+user=\{user\}/);
+   assert.match(read("components/dominio/ContenidoSimulacros.tsx"),/export\s+(?:async\s+)?function\s+ContenidoSimulacros/);
+  }else assert.ok(ui.includes(`case "${slug}":`),`Falta contenido de ${slug}`);
   assert.ok(nav.includes(`"${slug}"`),`Falta enlace de ${slug}`);
  }
 });
 
 test("Aula Virtual tiene orientación visible aun sin cursos",()=>{
  const ui=read("components/dominio/ContenidoModulo.tsx");
- assert.match(ui,/courses\.length===0&&<Note>/);
+ assert.match(ui,/courses\.length\s*===\s*0\s*&&\s*<Note>/);
  assert.match(ui,/No tienes cursos publicados disponibles/);
 });
 

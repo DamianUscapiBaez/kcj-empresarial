@@ -1,5 +1,5 @@
 import {catalogoChecklist,type CatalogItem,type ResultadoItem,cantidadInventario} from './vehiculos-integrados.ts';
-export const VERSION_RUTINA=2;
+export const VERSION_RUTINA=3;
 export const CONTEXTO_RUTINA='INSPECCION_RUTINA';
 export type Ambito='INSITE'|'OFFSITE'|'MIXTO';
 export type ConfigEquipo={itemCode:string;expectedQuantity:number;actualQuantity:number;label:string};
@@ -22,14 +22,15 @@ export function catalogoRutina(tipo:string,equipment:ConfigEquipo[],ambito:Ambit
   map.set(code,{code,label,category,minimum,mandatory:mandatory||Boolean(minimum&&minimum>0)||Boolean(old?.mandatory)||Boolean(e&&e.actualQuantity>0),critical:critical||Boolean(old?.critical),quantity,reference:e?'Referencia + inventario configurado':reference});
  };
  for(const [code,label] of [['DOC_TIV','Tarjeta de identificación vehicular'],['DOC_SOAT','SOAT'],['DOC_POLIZA','Póliza de seguro'],['DOC_GPS','Certificado GPS'],['DOC_HOMOLOG','Homologación vehicular'],['DOC_ITV','Revisión técnica'],['DOC_INGRESO','Certificado de ingreso nuevo'],['DOC_MLB','Checklist MLB'],['DOC_AMARILLA','Tarjeta Amarilla'],['DOC_CONTRATO','Contrato de alquiler']])add(code,label,'Documentación',null,false,false,false,'Verificar documento y vigencia según aplicabilidad');
- add('CUÑAS','Cuñas de seguridad','Seguridad',2,true);add('CONOS','Conos de seguridad','Seguridad',2,true);add('TRIANGULOS','Triángulos','Seguridad',2,true);
+ const ref=pickup?'Anexo 203 A entregado por KCJ':'Anexo 203 B entregado por KCJ';
+ add('CUÑAS','Cuñas de seguridad','Seguridad',2,true,false,true,ref);const senales=pickup||tipo==='OMNIBUS'||ambito!=='OFFSITE';add('CONOS','Conos de seguridad','Seguridad',senales?2:null,senales,false,true,ref);add('TRIANGULOS','Triángulos','Seguridad',senales?2:null,senales,false,true,ref);
  add('EXTINTOR',`Extintor(es) ${pickup||tipo==='MICROBUS'?'6 kg':'9 kg'}: presión, precinto, tarjeta y vigencias`,'Seguridad',tipo==='OMNIBUS'?2:1,true,true);
  add('BOTIQUIN','Botiquín: contenedor y ubicación','Seguridad',1,true);
  add('ALARMA_RETROCESO','Alarma sonora de retroceso (independiente de luces)','Luces y señales',null,true,true);
  add('CINTA_ROJA','Cinta de seguridad roja','Seguridad',1);add('CINTA_AMARILLA','Cinta de seguridad amarilla','Seguridad',1);
  add('RADIO','Radio VHF / antena / micrófono','Equipamiento electrónico',off||accesoMina?1:null,off||accesoMina,false,true);
  add('PERTIGA','Pértiga iluminada / banderín','Equipamiento minero',accesoMina?1:null,accesoMina,false,true);
- add('LINTERNA','Linterna','Herramientas',1);add('REPUESTO','Ruedas de repuesto','Neumáticos',pickup?(escolta||patrulla?2:1):null,pickup,true,true);
+ add('LINTERNA','Linterna','Herramientas',1);add('REPUESTO','Ruedas de repuesto','Neumáticos',pickup?(escolta||patrulla?2:1):tipo==='OMNIBUS'?2:1,true,true,true);
  if(pickup){add('DASH_CAM','DASH CAM (no DVR)','Equipamiento electrónico',null,false,false,true);add('BARRA_ANTIVUELCO','Barra antivuelco','Carrocería',null,true,true);add('MALLA_IMPACTO','Malla protectora de impacto','Carrocería',null,true,true);}
  else {add('MARTILLO_EMERGENCIA','Martillos trizadores','Seguridad',tipo==='OMNIBUS'?4:2,true,true);add('DASH_CAM','DASH CAM (si posee)','Equipamiento electrónico',null,false,false,true);}
  if(tipo==='OMNIBUS'){add('PALETAS','Paletas roja y verde (par)','Seguridad',1);add('VARAS','Varas luminosas','Seguridad',2);}
@@ -39,6 +40,27 @@ export function catalogoRutina(tipo:string,equipment:ConfigEquipo[],ambito:Ambit
  if(general||escolta){for(const [code,label,min] of [['KIT_PANOS','Paños absorbentes',escolta?25:5],['KIT_BOLSAS','Bolsas negras',general?2:null],['KIT_BOOM','Boom absorbente',escolta?2:1],['PALA','Pala',1],['PICO','Pico',1]] as const)add(code,label,'Kit de emergencias',min,false,false,true);}
  if(escolta)for(const [code,label,min] of [['KIT_VARAS','Varas luminosas',2],['KIT_LUCES','Luces de emergencia',1],['KIT_PALETAS','Paletas Pare / Siga (par)',1],['KIT_GUANTES','Guantes de cuero (pares)',2],['KIT_BOTAS','Botas de jebe (pares)',2],['KIT_RESPIRADORES','Caja de respiradores',1],['KIT_CONTENEDOR','Contenedor provisional de hidrocarburos',1]] as const)add(code,label,'Kit escolta OFFSITE',min);
  for(const [code,label,category] of [['TAPASOLES','Tapasoles','Habitáculo'],['TRABA_TUERCAS','Traba tuercas por rueda','Neumáticos'],['NEUM_CONFIG','Configuración real: ejes, posiciones, marca, medida, DOT, cocada y PSI por rueda (incluye repuestos)','Neumáticos'],['LIMPIEZA_EXTRA','Trapeador, ambientador, silicona y otros','Limpieza'],['EXTRAS','Otros accesorios o insumos efectivamente presentes','Complementarios']])add(code,label,category,null,code==='NEUM_CONFIG',code==='NEUM_CONFIG');
+ // Requisitos restantes del Anexo 203 A/B entregado: verificar revisión vigente antes de habilitar.
+ add('LUCES_CORTAS_AUTO','Luces bajas: activación automática y mando independiente','Luces y señales',null,true,true,false,ref);
+ add('CABECERAS','Cabeceras y anclajes por asiento','Habitáculo',null,true,true,false,ref);
+ add('TAPASOLES','Viseras / tapasoles operativos','Habitáculo',null,true,false,false,ref);
+ add('CABLE_REMOLQUE','Cable, estrobo o eslinga de remolque','Seguridad',1,true,false,true,ref);
+ add('CABLE_PASACORRIENTE','Cable de batería aislado; verificar especificación del anexo','Herramientas',1,true,false,true,ref);
+ add('CIRCULINA','Baliza ámbar/amarilla; ubicación y funcionamiento','Equipamiento minero',tipo==='OMNIBUS'?2:1,true,false,true,ref);
+ add('REFLECTIVOS',pickup?'Reflectivos DOT: 5 por lado y 2 posteriores superiores':'Reflectivos DOT laterales y posteriores según carrocería','Luces y señales',pickup?12:null,true,false,true,ref);
+ add('PLACAS_AUXILIARES','Placas auxiliares laterales y posterior','Carrocería',null,true,false,false,ref);
+ add('IDENTIFICACION_INTERNA','Código interno visible según estándar','Equipamiento minero',null,!pickup||ambito!=='OFFSITE',false,false,ref);
+ add('LOGO_EMPRESA','Identificación y logotipo de empresa','Carrocería',null,!pickup||ambito!=='OFFSITE',false,false,ref);
+ add('GPS','GPS operativo y validación de proveedor homologado','Equipamiento electrónico',1,true,false,true,ref);
+ add('NEBLINEROS','Neblineros frontales ámbar/amarillo','Luces y señales',2,true,false,true,ref);
+ add('LUZ_PIRATA','Faro(s) pirata independiente(s) de retroceso','Luces y señales',pickup||tipo==='MICROBUS'?1:2,true,false,true,ref);
+ add('ANTIGUEDAD_KM','Antigüedad y kilometraje: verificar aptitud para tramitar pase; no equivale a baja automática','Documentación',null,false,false,false,ref);
+ add('AIRE_ACONDICIONADO',pickup?'Aire acondicionado operativo':'Aire acondicionado en cabina y salón','Habitáculo',null,true,false,false,ref);
+ add('BANDERIN','Banderín minero: características y fijación según ámbito','Equipamiento minero',accesoMina?1:null,accesoMina,false,true,ref);
+ add('TRABA_TUERCAS','Traba tuercas según pernos de cada rueda','Neumáticos',null,true,true,false,ref);
+ if(pickup)add('CERT_NCAP','Certificación Latin NCAP o equivalente: verificar documento','Documentación',null,true,false,false,ref);
+ if(tipo==='MICROBUS')add('JAULA_INTERNA','Jaula interna homologada (microbús hasta 16 asientos; verificar capacidad y documento)','Carrocería',null,false,true,false,ref);
+ if(tipo==='OMNIBUS')add('JAULA_FARADAY','Carrocería de fábrica / protección de jaula Faraday: revisión técnica documental','Carrocería',null,true,false,false,ref);
  for(const e of equipment){if(!map.has(e.itemCode)&&e.itemCode!=='CHALECOS'&&!(pickup&&e.itemCode==='DVR'))add(e.itemCode,e.label,'Inventario registrado',e.expectedQuantity,false,false,true);}
  return [...map.values()];
 }

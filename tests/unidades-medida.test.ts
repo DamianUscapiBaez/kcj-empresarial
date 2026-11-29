@@ -28,7 +28,7 @@ test("El servidor acepta únicamente códigos del catálogo, no texto arbitrario
 test("Pantalla y acción del inventario comparten el catálogo oficial",()=>{
   const ui=source("components/dominio/ContenidoModulo.tsx");
   const actions=source("app/actions-operativas.ts");
-  assert.match(ui,/field\("unit","Unidad de medida","select",true,UNIDADES_MEDIDA_KCJ\.map/);
+  assert.match(ui,/field\("unit",\s*"Unidad de medida",\s*"select",\s*true,\s*UNIDADES_MEDIDA_KCJ\.map/);
   assert.match(actions,/unit:validarUnidadMedidaKCJ\(field\(form,"unit",1,30\)\)/);
 });
 

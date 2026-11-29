@@ -1,0 +1,350 @@
+[
+  {
+    "day": "2026-11-28",
+    "title": "La primera decisión antes de mover la unidad",
+    "content": "Código referencial: KCJ-SEG-20261128\n\nOBJETIVO\nReconocer una condición insegura antes de comenzar el servicio.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nA las 04:00, el conductor de una camioneta observa una luz de advertencia en el tablero. Tiene pasajeros esperando y piensa que quizá se apague al avanzar. Si comienza el servicio, pierde la oportunidad de verificar el origen de la alerta con la unidad detenida. El tiempo que ahorre no compensa una posible falla en plena vía.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nEl peligro es una condición técnica no identificada. El riesgo consiste en operar con un sistema de seguridad afectado; puede derivar en pérdida de control, detención inesperada o lesiones. El preoperacional es una comprobación física, no un trámite para marcar conforme. Una alarma que desaparece no demuestra por sí sola que el problema esté resuelto.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nEstaciona en un lugar autorizado; aplica el control de estacionamiento. Consulta el manual y comunica la alerta a Operaciones/Mantenimiento. Describe lo observado sin diagnosticar si no tienes competencia. No inicies el servicio si existe una falla crítica o no se ha autorizado la liberación. Registra el hallazgo real y sus evidencias.\n\nREFLEXIÓN\nEl horario de salida puede cambiar; una condición crítica no se corrige por llegar a tiempo.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, incisos a) y g): condiciones técnicas y mantenimiento seguro. Art. 95: evaluación de peligros al inicio de la tarea.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nIPERC/PETS de inspección preoperacional y liberación de unidades. AXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué debes hacer si no identificas una advertencia crítica antes de salir?",
+        "options": [
+          "Iniciar lentamente para comprobarla",
+          "Detener el inicio y solicitar evaluación",
+          "Borrar la alerta y registrar conforme"
+        ],
+        "correct": 1,
+        "explanation": "Una evaluación técnica permite identificar el peligro antes de exponer a los pasajeros."
+      },
+      {
+        "statement": "¿Qué acredita un preoperacional?",
+        "options": [
+          "La reserva de un servicio",
+          "La revisión de condiciones observadas",
+          "La reparación de todas las fallas"
+        ],
+        "correct": 1,
+        "explanation": "La inspección documenta lo observado; no sustituye la reparación ni la autorización técnica."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-11-29",
+    "title": "Manejo por la izquierda: el cambio de hábito",
+    "content": "Código referencial: KCJ-SEG-20261129\n\nOBJETIVO\nDistinguir una transición de sentido y seguir la señalización autorizada.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nUna camioneta ingresa a un sector minero después de recorrer una vía pública. Su conductor lleva años circulando por la derecha. Al aproximarse a una intersección, su reacción automática es mirar primero hacia el lado al que está acostumbrado. Un compañero le recuerda que dentro del sector la señalización define la circulación por la izquierda.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nEl peligro es el encuentro de trayectorias de vehículos con sentidos de circulación distintos. El riesgo aumenta cuando se actúa por hábito y no por la señalización real. Una invasión de carril puede provocar una colisión frontal, especialmente en vías compartidas con equipos de gran tamaño.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nAntes de ingresar, identifica la señalización, las transiciones autorizadas y las reglas de prioridad del sector. Reduce la velocidad según condiciones y límites establecidos. No improvises un cruce ni asumas que toda la mina tiene la misma configuración. Si hay señales contradictorias, detente en lugar seguro y consulta por el canal autorizado.\n\nREFLEXIÓN\nLa experiencia fuera de mina no reemplaza la atención a las reglas de circulación del área.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417: reglamento interno de transporte y riesgos de las vías, inciso d).\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nReferencia complementaria para tránsito en vía pública: D.S. 016-2009-MTC y modificatorias. https://www.mtc.gob.pe/cnsv/normas-legales.html\nREFERENCIA INTERNA / CONTRACTUAL\nReglamento interno de tránsito de Las Bambas: verificar tramo, señalización, transición y versión. El manejo izquierdo no se atribuye al reglamento nacional.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué define el sentido de circulación en el sector?",
+        "options": [
+          "La costumbre del conductor",
+          "La posición del volante",
+          "La señalización y procedimiento autorizado"
+        ],
+        "correct": 2,
+        "explanation": "Las transiciones y reglas locales deben comprobarse; el hábito no es una autorización."
+      },
+      {
+        "statement": "¿Qué hacer si no reconoces una transición?",
+        "options": [
+          "Confirmar la ruta desde un lugar seguro",
+          "Seguir a cualquier vehículo sin verificar",
+          "Cruzar al carril contrario de inmediato"
+        ],
+        "correct": 0,
+        "explanation": "La duda debe resolverse sin introducir una maniobra imprevista."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-11-30",
+    "title": "Somnolencia antes del primer traslado",
+    "content": "Código referencial: KCJ-SEG-20261130\n\nOBJETIVO\nIdentificar señales tempranas de fatiga y reportarlas antes de conducir.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nAl despertar para la guardia nocturna, un conductor recuerda que durmió poco por ruido durante el día. Mientras prepara su documentación, bosteza repetidamente y le cuesta concentrarse. No quiere perjudicar a sus compañeros y considera que un café resolverá todo.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa falta de sueño deteriora la vigilancia, la memoria de trabajo y la reacción. El peligro es conducir con capacidad de atención reducida; el riesgo incluye salidas de vía y colisiones. La cafeína no sustituye un descanso suficiente ni elimina el riesgo de microsueños.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nComunica el estado real en el control de fatiga y somnolencia; no falsees respuestas. Si no estás en condiciones, coordina con Operaciones el reemplazo o evaluación conforme al procedimiento. Si los síntomas aparecen durante el viaje, busca un punto seguro autorizado, detén el vehículo y solicita instrucciones. No intentes compensar el cansancio aumentando velocidad o música.\n\nREFLEXIÓN\nReconocer que hoy no puedes conducir es una decisión profesional que protege a todo el equipo.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, inciso c): condiciones físicas y mentales y horarios para prevenir fatiga y sueño.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nProcedimiento de fatiga y somnolencia de Las Bambas y control KCJ.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Cuál es una respuesta adecuada ante signos de somnolencia?",
+        "options": [
+          "Tomar café y ocultarlos",
+          "Informar y no conducir hasta evaluar la condición",
+          "Esperar a que un pasajero note la situación"
+        ],
+        "correct": 1,
+        "explanation": "La condición debe gestionarse antes de exponer a los pasajeros."
+      },
+      {
+        "statement": "¿Qué función cumple el café?",
+        "options": [
+          "Sustituye el sueño durante la guardia",
+          "Certifica aptitud para conducir",
+          "No reemplaza el descanso ni la evaluación"
+        ],
+        "correct": 2,
+        "explanation": "Los estimulantes no eliminan la necesidad de descanso ni de controlar el riesgo."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-01",
+    "title": "Retroceso con visibilidad incompleta",
+    "content": "Código referencial: KCJ-SEG-20261201\n\nOBJETIVO\nDecidir cuándo suspender una maniobra de retroceso.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nUn microbús termina el desembarque. Detrás se ubica una camioneta y algunos pasajeros caminan hacia el comedor. La cámara muestra parte del espacio, pero no alcanza a cubrir un lateral. El conductor tiene prisa porque otro vehículo espera ingresar.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa trayectoria de retroceso tiene zonas ciegas. Los peatones pueden entrar en ellas en segundos; la alarma o cámara son ayudas, no garantías de espacio libre. El riesgo es atropello, atrapamiento o impacto contra otra unidad.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nComprueba el entorno con la unidad detenida, utiliza espejos y ayudas disponibles y cumple el procedimiento de maniobra. Si se requiere guía, coordina con personal autorizado desde una posición segura. No permitas personas entre vehículos en movimiento. Si pierdes contacto con la guía o aparece un peatón, detén la maniobra y vuelve a verificar.\n\nREFLEXIÓN\nUna maniobra que no puede verificarse no debe continuar.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, incisos a), d) y e): seguridad del vehículo, vía y dispositivos. Art. 95: evaluación del riesgo.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nReferencia complementaria para tránsito en vía pública: D.S. 016-2009-MTC y modificatorias. https://www.mtc.gob.pe/cnsv/normas-legales.html\nREFERENCIA INTERNA / CONTRACTUAL\nPETS de maniobras, control de interacción peatón-vehículo. AXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar. Secciones de alarma de retroceso.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Cuándo debe detenerse el retroceso?",
+        "options": [
+          "Cuando se pierde visibilidad o contacto requerido con la guía",
+          "Solo al escuchar un impacto",
+          "Únicamente cuando se activa una alarma"
+        ],
+        "correct": 0,
+        "explanation": "La pérdida de control visual obliga a suspender y verificar la trayectoria."
+      },
+      {
+        "statement": "¿La cámara elimina todas las zonas ciegas?",
+        "options": [
+          "Sí, si es nueva",
+          "Sí, si la maniobra es lenta",
+          "No, es una ayuda complementaria"
+        ],
+        "correct": 2,
+        "explanation": "Es necesario comprobar el entorno y mantener control de la maniobra."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-02",
+    "title": "Cinturón de seguridad antes de partir",
+    "content": "Código referencial: KCJ-SEG-20261202\n\nOBJETIVO\nVerificar la protección efectiva de todos los ocupantes.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nUn minibús recoge a trabajadores al término de una guardia. Dos pasajeros se acomodan en la parte posterior mientras el conductor escucha que todos quieren llegar pronto al campamento. Uno informa que su hebilla no engancha. Podría cambiarse de asiento, pero la unidad está casi llena.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLos ocupantes sin sujeción quedan expuestos a desplazamientos bruscos incluso durante frenadas a baja velocidad. El cinturón debe ser funcional y ajustado; un asiento ocupado con un sistema defectuoso no equivale a una plaza segura.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nAntes de partir, verifica que cada pasajero ocupe un asiento autorizado con cinturón funcional y lo use correctamente. Si una hebilla falla, no uses esa plaza: informa la novedad y coordina una alternativa sin exceder la capacidad autorizada. No permitas objetos sueltos que puedan golpear a los ocupantes. En caso de duda, solicita evaluación técnica.\n\nREFLEXIÓN\nUn minuto de comprobación evita una exposición que no se puede corregir durante una colisión.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, inciso f): cinturones en asientos delanteros y posteriores de vehículos livianos; inciso e): dispositivos de seguridad.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nReferencia complementaria para tránsito en vía pública: D.S. 016-2009-MTC y modificatorias. https://www.mtc.gob.pe/cnsv/normas-legales.html\nREFERENCIA INTERNA / CONTRACTUAL\nAXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar. Sección 15: cinturones de seguridad en ambas categorías.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué hacer con un asiento cuyo cinturón no engancha?",
+        "options": [
+          "Permitir su uso para un trayecto corto",
+          "Inhabilitar la plaza y coordinar una alternativa segura",
+          "Pedir al pasajero que sostenga el cinturón"
+        ],
+        "correct": 1,
+        "explanation": "La plaza requiere un sistema de retención funcional."
+      },
+      {
+        "statement": "¿Cuándo se verifica el uso de cinturones?",
+        "options": [
+          "Antes del movimiento",
+          "Después de llegar al destino",
+          "Solo si hay una inspección externa"
+        ],
+        "correct": 0,
+        "explanation": "El control debe existir antes de la exposición al movimiento."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-03",
+    "title": "Tormenta eléctrica: no improvisar una salida",
+    "content": "Código referencial: KCJ-SEG-20261203\n\nOBJETIVO\nActuar según la alerta y las instrucciones de emergencia vigentes.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nEn un traslado nocturno llega un aviso de tormenta eléctrica. Un compañero propone bajar para fotografiar una condición en la parte trasera de la unidad. Afuera se observan descargas a distancia; el conductor recuerda que las instrucciones de emergencia prevalecen sobre una evidencia administrativa.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa descarga atmosférica y sus efectos pueden causar lesiones graves. La exposición depende del entorno y de la protección disponible. No todos los vehículos ni estructuras ofrecen el mismo nivel de protección; la apariencia de una cabina no acredita su aptitud.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nConsulta la alerta oficial por los medios autorizados y sigue el procedimiento de tormentas eléctricas de la operación. Ante alerta roja, no desciendas del vehículo si corresponde permanecer en él según el procedimiento y se encuentra en una condición de refugio autorizada. No salgas a tomar fotografías o hacer pausas activas. Si el refugio no es apto o aparece otro peligro, solicita instrucciones de emergencia y sigue el protocolo de evacuación.\n\nREFLEXIÓN\nLa evidencia de seguridad nunca justifica exponerse a un peligro mayor.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 382, inciso e): protección, detección, alerta y refugios contra tormentas eléctricas.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nProcedimiento vigente de tormentas eléctricas Las Bambas: niveles de alerta y refugios autorizados; no inferir reglas específicas de colores de la norma nacional.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué documento define la conducta específica ante la alerta?",
+        "options": [
+          "Una recomendación informal de otro pasajero",
+          "El procedimiento de emergencia vigente y las instrucciones autorizadas",
+          "Una imagen enviada por mensajería"
+        ],
+        "correct": 1,
+        "explanation": "Las reglas de refugio, alerta y evacuación dependen del procedimiento de la operación."
+      },
+      {
+        "statement": "¿Debes salir únicamente para conseguir una foto durante alerta roja?",
+        "options": [
+          "Sí, si tardas poco",
+          "Sí, si usas casco",
+          "No; prioriza el protocolo y la protección"
+        ],
+        "correct": 2,
+        "explanation": "La necesidad de registrar una evidencia no autoriza una exposición insegura."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-04",
+    "title": "La cocada no se verifica a simple vista",
+    "content": "Código referencial: KCJ-SEG-20261204\n\nOBJETIVO\nReconocer la importancia de mediciones y criterios aplicables de neumáticos.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nDurante una inspección de rutina, Operaciones encuentra que el neumático posterior parece aceptable desde lejos. Al revisar los surcos se observa desgaste irregular en uno de los hombros. La marca y medida coinciden con la ficha, pero ello no permite concluir que esté en condición segura.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa pérdida de adherencia, un daño estructural o una presión inadecuada pueden producir deslizamientos, reventones o inestabilidad. La profundidad de los surcos debe medirse y compararse con la especificación aplicable, no con una estimación visual.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nEstaciona de forma segura. Verifica posición, marca, medida, condición, presión y cocada con los instrumentos adecuados y conforme al procedimiento. Considera el estado del repuesto, la temporada y los límites del fabricante y del estándar aplicable. Reporta cualquier corte, deformación o desgaste fuera de criterio; no liberes una unidad con falla crítica.\n\nREFLEXIÓN\nUna rueda en buen estado protege la capacidad de frenar y conservar la trayectoria.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, incisos a) y g): condiciones del vehículo y mantenimiento.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nAXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar. Sección de neumáticos: las copias indican 4 mm en temporada seca y 6 mm en lluvias. Confirmar aplicabilidad y temporada.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué comprueba la conformidad de cocada?",
+        "options": [
+          "La marca del neumático",
+          "El aspecto brillante de la banda",
+          "La medición y comparación con el límite aplicable"
+        ],
+        "correct": 2,
+        "explanation": "Se necesita un valor medido y un criterio vigente, no una apreciación."
+      },
+      {
+        "statement": "¿Qué hacer ante deformación visible?",
+        "options": [
+          "Informar y solicitar evaluación antes de operar",
+          "Aumentar la presión sin evaluación",
+          "Rotar la rueda y continuar automáticamente"
+        ],
+        "correct": 0,
+        "explanation": "El daño puede comprometer la estructura y requiere evaluación técnica."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-05",
+    "title": "Pausa activa: recuperar sin exponerse",
+    "content": "Código referencial: KCJ-SEG-20261205\n\nOBJETIVO\nRealizar una pausa segura sin convertirla en ejercicio intenso.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nEn una guardia de noche el conductor dispone de un momento de espera en un punto autorizado. Recuerda el pedido de pausas activas y piensa grabar una serie de planchas junto al vehículo. Sin embargo, las maniobras de otros vehículos y el cansancio acumulado hacen que esa actividad sea inadecuada.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa permanencia prolongada sentado genera molestias y rigidez. La pausa activa busca movilidad ligera y recuperación, no agotamiento ni exposición a tránsito, caídas o tormentas. Tampoco reemplaza el descanso requerido para combatir la somnolencia.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nEstaciona de manera segura, confirma que está permitido salir y que no existe alerta que lo prohíba. Realiza movimientos suaves y controlados dentro de los límites de tu condición física y del procedimiento. Suspende ante dolor, mareo o riesgo externo. Si no es posible realizarla, registra el motivo; no inventes una evidencia.\n\nREFLEXIÓN\nLa pausa debe ayudarte a continuar en mejores condiciones, no aumentar el cansancio.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, inciso c): prevención de fatiga y sueño; art. 95: evaluación del entorno antes de una tarea.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nProcedimiento KCJ de pausas activas y control de fatiga Las Bambas. Pausas no sustituyen descanso; verificar condiciones de alerta y lugar.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Cuál es la finalidad de una pausa activa?",
+        "options": [
+          "Hacer ejercicio hasta fatigarse",
+          "Recuperar movilidad de manera segura",
+          "Cumplir una foto sin importar el entorno"
+        ],
+        "correct": 1,
+        "explanation": "La recuperación leve es compatible con el control de riesgos."
+      },
+      {
+        "statement": "¿Qué hacer si una alerta impide descender?",
+        "options": [
+          "Salir rápidamente para grabar",
+          "Marcar la pausa sin realizarla",
+          "Mantener la protección y registrar el motivo"
+        ],
+        "correct": 2,
+        "explanation": "La seguridad ante la alerta prevalece sobre el registro de la actividad."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-06",
+    "title": "Distancia de seguridad con lluvia",
+    "content": "Código referencial: KCJ-SEG-20261206\n\nOBJETIVO\nAdaptar la conducción a una superficie de menor adherencia.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nUn ómnibus circula bajo llovizna. El vehículo de adelante reduce la velocidad cerca de una curva; el conductor mantiene el mismo espacio que acostumbra en una vía seca. Al observar agua acumulada comprende que podría necesitar más distancia para detenerse.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa humedad disminuye la adherencia y puede aumentar la distancia de frenado. Un vehículo pesado o con pasajeros necesita conservar margen ante cambios de velocidad, obstáculos o visibilidad limitada. El riesgo es alcanzar al vehículo precedente o perder estabilidad.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nReduce progresivamente la velocidad dentro de los límites autorizados, incrementa la distancia de seguimiento conforme a condiciones y procedimiento, evita maniobras bruscas y vigila la visibilidad. No adelantes si no existen condiciones seguras y autorización. Si la lluvia impide controlar la marcha, detente en un lugar autorizado y comunica la situación.\n\nREFLEXIÓN\nUn margen adicional permite responder antes de que una emergencia obligue a frenar de golpe.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, incisos a) y d): velocidad y características riesgosas de vías.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nReferencia complementaria para tránsito en vía pública: D.S. 016-2009-MTC y modificatorias. https://www.mtc.gob.pe/cnsv/normas-legales.html\nREFERENCIA INTERNA / CONTRACTUAL\nReglamento interno de tránsito Las Bambas, procedimiento de conducción con lluvia y visibilidad reducida.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Qué ajuste es apropiado con lluvia?",
+        "options": [
+          "Aumentar distancia y adecuar velocidad",
+          "Mantener siempre el mismo espacio",
+          "Acercarse para ver mejor"
+        ],
+        "correct": 0,
+        "explanation": "Menor adherencia exige margen de reacción y frenado."
+      },
+      {
+        "statement": "¿Qué hacer si la visibilidad ya no permite una marcha segura?",
+        "options": [
+          "Usar luces y acelerar",
+          "Detenerse en un lugar seguro y comunicar",
+          "Continuar siguiendo solo las luces del vehículo anterior"
+        ],
+        "correct": 1,
+        "explanation": "La visibilidad insuficiente requiere eliminar o controlar la exposición."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-07",
+    "title": "No normalizar la alarma de retroceso",
+    "content": "Código referencial: KCJ-SEG-20261207\n\nOBJETIVO\nDiferenciar una ayuda luminosa de una advertencia audible.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nEn una camioneta recién recibida se comprueba que las luces blancas posteriores encienden al seleccionar retroceso. Sin embargo, no se escucha la alarma sonora. Un compañero afirma que ambas funciones son equivalentes porque anuncian la maniobra.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLas luces y la alarma tienen funciones diferentes: una advertencia visual puede no ser percibida por una persona que mira en otra dirección. En una zona con peatones, la ausencia de aviso sonoro puede incrementar la exposición a atropello. Ninguna ayuda reemplaza comprobar la trayectoria.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nRealiza la comprobación segura con el personal autorizado y sin que nadie permanezca detrás de la unidad. Registra luces y alarma como ítems independientes. Si falta una función exigida por el estándar aplicable, registra el hallazgo, comunica a Operaciones y Mantenimiento y no declares conforme la unidad hasta que exista evaluación y liberación correspondiente.\n\nREFLEXIÓN\nUn equipo aparentemente completo puede tener una protección esencial fuera de servicio.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 417, incisos e) y g): dispositivos de seguridad y mantenimiento.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nAXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar. Alarma de retroceso: apartado 7 de AXO-203 A y apartado 5 de AXO-203 B; diferenciar de luces de retroceso.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Cómo deben verificarse luces y alarma?",
+        "options": [
+          "Como un único ítem indistinto",
+          "Solo con una fotografía de las luces",
+          "Por separado, comprobando sus funciones"
+        ],
+        "correct": 2,
+        "explanation": "Las funciones son distintas y su cumplimiento no se acredita mutuamente."
+      },
+      {
+        "statement": "¿Qué hacer cuando falta una protección requerida?",
+        "options": [
+          "Registrar el hallazgo y solicitar evaluación",
+          "Anotar conforme porque las luces funcionan",
+          "Desconectar también las luces"
+        ],
+        "correct": 0,
+        "explanation": "El hallazgo debe documentarse y resolverse sin eliminar controles."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-08",
+    "title": "Reportar un incidente sin daño visible",
+    "content": "Código referencial: KCJ-SEG-20261208\n\nOBJETIVO\nDistinguir ausencia de daño de ausencia de riesgo.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nUn conductor frena al ver que otro vehículo invade parcialmente su carril en una zona autorizada de circulación. No hay contacto ni lesionados. Al llegar al destino duda en reportar porque piensa que solo se informan accidentes con daños.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nEl hecho de no existir daño no elimina la exposición. Un incidente o condición insegura permite identificar causas, barreras fallidas y posibles acciones preventivas. Ignorar señales tempranas facilita que una situación semejante se repita con consecuencias mayores.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nUna vez detenido en un lugar seguro, comunica lo sucedido mediante el canal establecido. Registra hora, ubicación, condiciones y hechos observados; no atribuyas culpa ni inventes datos. Conserva evidencias permitidas, colabora con la revisión y respeta las acciones definidas por SSOMA. Nunca manipules el teléfono mientras conduces para reportar.\n\nREFLEXIÓN\nReportar oportunamente convierte una experiencia de riesgo en una oportunidad de prevención.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 95: identificación de peligros y determinación de controles.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nProcedimiento KCJ y Las Bambas para reporte de incidentes y condiciones inseguras; revisar canal y plazo aplicables.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿Se reporta un incidente si no hubo daños?",
+        "options": [
+          "No, solo los accidentes con lesiones",
+          "Sí, de acuerdo con el procedimiento aplicable",
+          "Solo si el otro conductor lo solicita"
+        ],
+        "correct": 1,
+        "explanation": "El reporte permite investigar y controlar riesgos aunque no haya daños."
+      },
+      {
+        "statement": "¿Qué debe contener el reporte?",
+        "options": [
+          "Hechos observados y datos verificables",
+          "Una acusación sin evidencia",
+          "Una descripción inventada para cerrar el caso"
+        ],
+        "correct": 0,
+        "explanation": "La información objetiva permite revisar lo ocurrido sin distorsionarlo."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  },
+  {
+    "day": "2026-12-09",
+    "title": "Cambio de unidad durante el servicio",
+    "content": "Código referencial: KCJ-SEG-20261209\n\nOBJETIVO\nReconocer que una nueva unidad requiere verificar sus propias condiciones.\n\nHISTORIA DE SENSIBILIZACIÓN (situación hipotética)\nA mitad de un servicio se dispone que un conductor entregue la camioneta asignada y continúe en otra. El itinerario y los pasajeros son los mismos. Al recibir las llaves advierte que no conoce la ubicación del extintor, la condición de los neumáticos ni la forma de activar algunas ayudas de seguridad.\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nLa continuidad del servicio no garantiza equivalencia de equipos. Un cambio de unidad puede introducir peligros nuevos, como controles desconocidos, accesorios faltantes o documentación incompatible con el ingreso requerido. El registro de la unidad anterior no acredita las condiciones de la entrante.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\nCoordina el cambio autorizado por Operaciones; identifica ambas placas y registra los odómetros con sus evidencias según el procedimiento. Verifica los controles preoperacionales correspondientes a la unidad entrante y comunica diferencias. No asumas la custodia sin dejar constancia de quién entrega y recibe. Si un requisito crítico no está disponible, no reinicies la operación sin evaluación.\n\nREFLEXIÓN\nEl servicio continúa, pero cada vehículo necesita su propia verificación.",
+    "references": "BASE LEGAL DEL TEMA\nD.S. 024-2016-EM, modificado por D.S. 023-2017-EM y D.S. 034-2023-EM (edición MINEM 2026, texto actualizado al 30/05/2024). Art. 95: control al inicio de tarea; art. 417, incisos a) y g): condiciones de la unidad y mantenimiento.\nFuente oficial: https://www.gob.pe/institucion/minem/informes-publicaciones/5631689-reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ed-2024\nLey 29783, art. 79: deberes preventivos de los trabajadores. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/462576-29783\nREFERENCIA INTERNA / CONTRACTUAL\nPETS de preoperacional y procedimiento KCJ de transferencia de custodia y cambio de unidad. AXO-203 A (camionetas) y AXO-203 B (transporte de personal), copias proporcionadas por KCJ; vigencia y revisión contractual por confirmar.\nPendiente de confirmar código, revisión y aplicabilidad de IPERC/PETS y documentos internos antes de aprobación. No constituye aprobación SSOMA.",
+    "questions": [
+      {
+        "statement": "¿El preoperacional de la unidad saliente acredita la entrante?",
+        "options": [
+          "Sí, porque es el mismo conductor",
+          "No, la entrante requiere su propia revisión",
+          "Sí, si ambas son de la misma marca"
+        ],
+        "correct": 1,
+        "explanation": "Las condiciones y el inventario pertenecen a cada unidad."
+      },
+      {
+        "statement": "¿Qué información debe conservarse en el cambio?",
+        "options": [
+          "Solo el nombre del cliente",
+          "Solo la hora de llegada",
+          "Identidad de ambas unidades, hora y evidencias pertinentes"
+        ],
+        "correct": 2,
+        "explanation": "La trazabilidad permite reconstruir la transferencia y las condiciones observadas."
+      }
+    ],
+    "status": "BORRADOR_NO_APROBADO"
+  }
+]

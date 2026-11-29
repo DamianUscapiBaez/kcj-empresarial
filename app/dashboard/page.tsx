@@ -1,5 +1,6 @@
 import {rolesActivos,tieneRol} from "@/lib/permisos-kcj";
 import Link from "next/link";
+import {canReadPersonalTalk} from "@/lib/charlas-seguridad";
 import {prisma} from "@/lib/prisma";
 import {modules,canAccess,type ModuleSlug} from "@/lib/modulos";
 import {navigationForRole,labelsNavegacion} from "@/lib/navegacion-kcj";
@@ -74,6 +75,7 @@ export default async function Dashboard(){
     <div className="shrink-0 rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-xs text-slate-200"><span className="block text-[10px] uppercase tracking-widest text-slate-400">Fecha de consulta</span><span className="mt-1 block font-semibold capitalize">{date}</span></div>
    </div>
   </section>
+  {canReadPersonalTalk(user.workerId,rolesParaPanel(user,panel))&&<Link href="/dashboard/charlas-seguridad/mi-charla" className="kcj-focus block rounded-2xl border border-kcj-border p-5 shadow-pane"><h2 className="font-bold">Mi charla de seguridad del día</h2><p className="text-sm">Leer, responder y consultar mis resultados.</p></Link>}
   {showStats&&failedMetrics>0&&<section role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900"><p className="font-bold">Algunos indicadores no pudieron cargarse.</p><p className="mt-1">La navegación permanece disponible. Esto no significa que los registros estén vacíos: TI debe revisar la conexión, las migraciones y los registros del servidor.</p></section>}
   {showStats&&<section aria-label="Indicadores generales" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
    {counts.map((item,i)=><article key={item.l} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-pane transition hover:-translate-y-0.5 hover:border-slate-300">

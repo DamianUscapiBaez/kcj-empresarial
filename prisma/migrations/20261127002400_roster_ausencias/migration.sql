@@ -1,0 +1,12 @@
+-- Nuevos estados de planificación; no modifica registros históricos.
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'VACACIONES';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'PERMISO';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'LICENCIA';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'DESCANSO_MEDICO';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'FALTA';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'SUSPENSION';
+ALTER TYPE "RosterKind" ADD VALUE IF NOT EXISTS 'FERIADO';
+ALTER TABLE "Roster" ADD COLUMN "reason" TEXT, ADD COLUMN "absenceReference" TEXT, ADD COLUMN "reviewedByHR" TEXT, ADD COLUMN "reviewedAtHR" TIMESTAMP(3);
+ALTER TYPE "RosterStatus" ADD VALUE IF NOT EXISTS 'SUPERADO';
+ALTER TABLE "Roster" ADD COLUMN "replacesRosterId" TEXT;
+CREATE INDEX "Roster_replacesRosterId_idx" ON "Roster"("replacesRosterId");

@@ -34,7 +34,7 @@ export async function dailyPauseReport(day:string):Promise<{day:string;rows:Dail
  ]);
  const rows=drivers.map(worker=>{
   const ownRoster=rosters.filter(r=>r.workerId===worker.id);
-  const guard=ownRoster.filter(r=>r.kind==="GUARDIA");const rest=ownRoster.filter(r=>r.kind==="DESCANSO");
+  const guard=ownRoster.filter(r=>r.kind==="GUARDIA");const rest=ownRoster.filter(r=>r.kind!=="GUARDIA");
   const conflict=guard.some(g=>rest.some(r=>g.startsAt<r.endsAt&&r.startsAt<g.endsAt));
   const situation=rosterSituation(ownRoster.map(r=>r.kind),conflict);
   const own=pauses.filter(p=>p.workerId===worker.id);

@@ -60,5 +60,5 @@ test("Inspecciones críticas abren caso SSOMA sin simular conformidad",()=>{
 test("Evidencias nuevas verifican propiedad de sesión",()=>{
  assert.match(src("lib/evidencias.ts"),/asset\.uploadedBy!==actorId/);
  assert.match(src("app/actions-aula.ts"),/requireEvidenceOwned\(evidence,\"CONNECT\",u.id\)/);
- assert.match(src("app/actions-vehiculos.ts"),/requireEvidenceOwned\(evidenceKey,\"FLOTA\",user.id\)/);
+ assert.match(src("app/actions-vehiculos.ts"),/requireEvidenceOwned\(evidenceKey,\s*"FLOTA",\s*user\.id\)/);
 });

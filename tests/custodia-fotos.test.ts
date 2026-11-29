@@ -45,7 +45,7 @@ test("la estructura enlaza imágenes a ítems antes de la firma, con rutas priva
  assert.match(schema,/model CustodyItemPhoto/);assert.match(schema,/contentVersion Int @default\(1\)/);
  assert.match(schema,/evidenceKey String @unique/);
  assert.match(action,/contentVersion:3/);assert.match(action,/leerFotosRecepcion/);assert.match(action,/validarActivosFotos/);
- assert.match(firma,/items:\{include:\{photos:true\}\}/);
+ assert.match(firma,/items:\s*\{\s*include:\s*\{\s*photos:\s*true\s*\}\s*\}/);
  assert.match(route,/currentUser\(\)/);assert.match(route,/Custodia|CUSTODIA/);assert.match(route,/expiresIn:60/);
 });
 

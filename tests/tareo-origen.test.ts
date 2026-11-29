@@ -56,5 +56,5 @@ test("Área se guarda como fotografía histórica sin modificar registros anteri
  assert.match(schema,/areaAtEntry String\?/);
  assert.match(migration,/ALTER TABLE "Timesheet" ADD COLUMN "areaAtEntry" TEXT/);
  assert.doesNotMatch(migration,/DROP TABLE|DELETE FROM|TRUNCATE/i);
- assert.match(view,/x.areaAtEntry\?\?x.worker.area/);
+ assert.match(view,/x\.areaAtEntry\s*\?\?\s*x\.worker\.area/);
 });

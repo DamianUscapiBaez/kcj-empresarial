@@ -29,7 +29,7 @@ test("estructura requiere una firma por lado, evidencia privada, restricción te
  const component=readFileSync(new URL("../components/dominio/FirmaCustodiaAmpliada.tsx",import.meta.url),"utf8");
  assert.match(schema,/@@unique\(\[custodyEventId,side\]\)/);
  assert.match(server,/requireEvidenceOwned/);
- assert.match(server,/latest\?\.id!==event\.id/);
+ assert.match(server,/latest\?\.id\s*!==\s*event\.id/);
  assert.match(server,/CAPTURA_FIRMA_MANUSCRITA/);
  assert.match(component,/ResizeObserver/);
  assert.match(component,/touchAction:"none"/);

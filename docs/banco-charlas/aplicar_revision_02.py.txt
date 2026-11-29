@@ -1,0 +1,34 @@
+from pathlib import Path
+import json, hashlib, shutil, random
+from PIL import Image,ImageDraw,ImageFont
+R=Path(__file__).resolve().parents[2]; D=R/'docs/banco-charlas'; A=R/'public/assets'; J=R/'datos_iniciales'; O=A/'charlas'; OLD=O/'edicion01'; OLD.mkdir(exist_ok=True)
+rows=json.loads((J/'charlas_originales_401.json').read_text()); vis=json.loads((J/'charlas_ilustraciones_401.json').read_text()); previous=[]; oldvis={}
+font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; bold=font.replace('.ttf','-Bold.ttf')
+def ft(n,b=False):return ImageFont.truetype(bold if b else font,n)
+def put(d,s,x,y,w,h,n,b=False,color='#203a4a'):
+ for size in range(n,12,-1):
+  f=ft(size,b); lines=[]; cur=''
+  for word in s.split():
+   t=(cur+' '+word).strip()
+   if cur and d.textlength(t,font=f)>w:lines.append(cur);cur=word
+   else:cur=t
+  lines.append(cur); step=int(size*1.25)
+  if len(lines)*step<=h:break
+ else:raise ValueError(s)
+ for i,l in enumerate(lines):d.text((x,y+i*step),l,font=f,fill=color)
+ return y+step*len(lines)
+mascot=Image.open(A/'personaje-kcj-seguridad.png').convert('RGB');mascot.thumbnail((330,610));logo=Image.open(A/'kcj-logo-original.jpg').convert('RGB');logo.thumbnail((235,95))
+def graphic(r,hazard,risk,action):
+ im=Image.new('RGB',(1200,1050),'#f2f5f6');d=ImageDraw.Draw(im);d.rectangle((0,0,1200,124),fill='#203a4a');im.paste(logo,(32,12));d.text((290,35),'SEGURIDAD · KCJ CONNECT',font=ft(38,True),fill='white');y=max(270,put(d,r['title'],36,150,1128,115,43,True)+15);im.paste(mascot,(40,y));
+ for i,(label,s,bg) in enumerate([('PELIGRO',hazard,'#f8e8c9'),('POSIBLE CONSECUENCIA',risk,'#f1dede'),('DECISIÓN SEGURA',action,'#dcece3')]):
+  yy=y+i*190;d.rounded_rectangle((402,yy,1164,yy+170),radius=15,fill=bg);d.text((425,yy+13),label,font=ft(23,True),fill='#203a4a');put(d,s,425,yy+49,715,112,29,True)
+ put(d,'La seguridad empieza con tus decisiones.',36,928,1128,80,29,True);im.save(O/f"{r['day']}.webp",quality=83,method=3)
+for line in (D/'conciencia-al-volante.tsv').read_text().splitlines():
+ d,t,story,obj,dev,hazard,risk,action,q1,a1,b1,c1,q2,a2,b2,c2,refl=line.split('|');r=next(x for x in rows if x['day']==d);previous.append(dict(r)); oldvis[d]=dict(vis[d],path=f'/assets/charlas/edicion01/{d}.webp');shutil.copy2(O/f'{d}.webp',OLD/f'{d}.webp')
+ controls=action.replace('; ','\n• ')
+ content=f"IDENTIFICACIÓN: {r['code']} · Edición educativa 02\nÁMBITO: {r['scope']}.\n\nOBJETIVO\n{obj}\n\nHISTORIA DE SENSIBILIZACIÓN (caso hipotético)\n{story}\n\nDESARROLLO DEL TEMA\n{dev}\n\nPELIGRO, RIESGO Y CONSECUENCIAS\nPeligro: {hazard}.\nRiesgo y consecuencia: {risk}.\n\nMEDIDAS DE CONTROL Y PREVENCIÓN\n• {controls}\n\nREFLEXIÓN\n{refl}"
+ def q(st,a,b,c,ex):
+  opts=[a,b,c];random.Random(d+st).shuffle(opts);return dict(statement=st,options=opts,correct=opts.index(a),explanation=ex)
+ r.update(title=t,content=content,questions=[q(q1,a1,b1,c1,action),q(q2,a2,b2,c2,dev)],theme='Conciencia al volante' if d!='2026-11-29' else 'Visibilidad y puntos ciegos');graphic(r,hazard,risk,action);vis[d]['hash']=hashlib.sha256((t+'\n'+content).encode()).hexdigest()
+for p,x in [(J/'charlas_originales_401.json',rows),(J/'charlas_ilustraciones_401.json',vis),(J/'charlas_edicion01_revisadas.json',previous),(J/'charlas_ilustraciones_edicion01.json',oldvis)]:p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+print('Revisión individual: ',len(previous))

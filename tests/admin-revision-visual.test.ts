@@ -24,7 +24,7 @@ test("ADMIN: tablas vacías no instruyen usar formularios no autorizados",()=>{
  }
 });
 test("ADMIN: no se expone desactivación de la cuenta propia",()=>{
- assert.match(content,/x\.id===user\.id\?<span/);
+ assert.match(content,/x\.id\s*===\s*user\.id\s*\?\s*<span/);
  assert.match(content,/Tu cuenta · protegida/);
 });
 test("ADMIN: comunicación diferencia publicación y destinatarios",()=>{
@@ -58,8 +58,10 @@ test("ADMIN: formulario de personal ocupa toda la anchura en su padrón",()=>{
 test("ADMIN: el logo original y los permisos de procesos se conservan",()=>{
  assert.match(read("app/login/page.tsx"),/<KcjLogo/);
  assert.match(read("components/ui/KcjLogo.tsx"),/kcj-logo-original\.jpg/);
- assert.match(content,/tieneRol\(user,"SALUD"\)&&<RecordForm/);
- assert.match(content,/tieneRol\(user,"OPERACIONES","JEFE_OPERACIONES"\)&&<RecordForm title="Programar guardia/);
+ assert.match(content,/tieneRol\(user,\s*"SALUD"\)\s*&&\s*<RecordForm/);
+ assert.match(content,/canPlan=tieneRol\(user,"OPERACIONES","JEFE_OPERACIONES"\)/);
+ assert.match(content,/\(canPlan\|\|canHR\)&&<RecordForm title="Programar guardia/);
+ assert.match(read("app/actions-operativas.ts"),/if\(!requiereRRHH\(kind\)\)await requireRole\("OPERACIONES","JEFE_OPERACIONES"\)/);
 });
 test("Diagnóstico de esquema considera todas las migraciones, sin consultar ni modificar la base real",()=>{
  const diag=read("scripts/diagnostico-estructura.mjs");
