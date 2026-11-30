@@ -19,7 +19,7 @@ export const modules = [
  {slug:"comunicaciones",title:"Comunicaciones",description:"Avisos y confirmaciones"},
  {slug:"reportes",title:"Reportes y estadísticas",description:"Indicadores y auditoría"},
  {slug:"custodia",title:"Entrega y recepción",description:"Actas y custodia"},
- {slug:"almacen",title:"Almacén y herramientas",description:"Inventarios y movimientos"}
+ {slug:"almacen",title:"Almacén e inventario",description:"Inventarios y movimientos"}
 ] as const;
 export type ModuleSlug=typeof modules[number]["slug"];
 export function isModuleSlug(x:string):x is ModuleSlug{return modules.some(m=>m.slug===x);}
@@ -35,6 +35,6 @@ const roles: Record<ModuleSlug,readonly Role[]> = {
  rrhh:["ADMIN","RRHH","GERENCIA"],salud:["ADMIN","SALUD"],propietarios:["ADMIN","OPERACIONES","JEFE_OPERACIONES","PROPIETARIO"],
  comunicaciones:["COLABORADOR","ADMIN","GERENCIA","OPERACIONES","JEFE_OPERACIONES","SSOMA","CONDUCTOR","RRHH","SALUD","MANTENIMIENTO","HOMOLOGACION","INSTRUCTOR","ALMACEN"],
  reportes:["ADMIN","GERENCIA","JEFE_OPERACIONES","SSOMA","RRHH"], custodia:["ADMIN","OPERACIONES","JEFE_OPERACIONES","MANTENIMIENTO","SSOMA"],
- almacen:["ADMIN","ALMACEN","OPERACIONES","JEFE_OPERACIONES","RRHH","MANTENIMIENTO","GERENCIA","SSOMA"]
+ almacen:["ADMIN","ALMACEN","OPERACIONES","JEFE_OPERACIONES","RRHH","MANTENIMIENTO","GERENCIA","SSOMA","SALUD","COLABORADOR"]
 };
 export function canAccess(role:Role|Role[],slug:ModuleSlug):boolean{return (Array.isArray(role)?role:[role]).some(r=>roles[slug].includes(r));}

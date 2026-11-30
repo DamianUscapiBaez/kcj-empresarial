@@ -6,7 +6,7 @@ type CuentaConRoles={role:Role;grants?:{role:Role;revokedAt?:Date|null}[]};
 export function rolesHabilitados(user:CuentaConRoles):Role[]{
  return [...new Set([user.role,...(user.grants??[]).filter(g=>!g.revokedAt).map(g=>g.role)])];
 }
-export const TITULOS_AREA:Partial<Record<Role,string>>={GERENCIA:"Gerencia",RRHH:"Recursos Humanos",OPERACIONES:"Operaciones",JEFE_OPERACIONES:"Jefatura de Operaciones",SSOMA:"SSOMA",MANTENIMIENTO:"Mantenimiento",SALUD:"Salud Ocupacional",INSTRUCTOR:"Capacitación",ALMACEN:"Almacén y herramientas",HOMOLOGACION:"Homologación del personal",COLABORADOR:"Administrativo",PROPIETARIO:"Proveedor vehicular"};
+export const TITULOS_AREA:Partial<Record<Role,string>>={GERENCIA:"Gerencia",RRHH:"Recursos Humanos",OPERACIONES:"Operaciones",JEFE_OPERACIONES:"Jefatura de Operaciones",SSOMA:"SSOMA",MANTENIMIENTO:"Mantenimiento",SALUD:"Salud Ocupacional",INSTRUCTOR:"Capacitación",ALMACEN:"Almacén e inventario",HOMOLOGACION:"Homologación del personal",COLABORADOR:"Administrativo",PROPIETARIO:"Proveedor vehicular"};
 export function nombrePanel(panel:PanelKCJ):string{
  if(panel==="administrativo")return "Administrativo";
  if(panel==="conductor")return "Conductor · KCJ CONNECT";

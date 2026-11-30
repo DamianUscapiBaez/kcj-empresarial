@@ -47,17 +47,15 @@ export async function completarFichaVehiculo(form: FormData): Promise<void> {
   const user = await requireRole("ADMIN", "OPERACIONES", "JEFE_OPERACIONES");
   const vehicleId = field(form, "vehicleId");
   const color = identificacionOpcional(optionalField(form, "color", 50)),
-    vin = optionalField(form, "vin", 50),
-    engineNumber = optionalField(form, "engineNumber", 50),
     mineCode = optionalField(form, "mineCode", 50);
   await prisma.$transaction(async (tx) => {
     const before = await tx.vehicle.findUniqueOrThrow({
       where: { id: vehicleId },
-      select: { color: true, vin: true, engineNumber: true, mineCode: true },
+      select: { color: true, mineCode: true },
     });
     await tx.vehicle.update({
       where: { id: vehicleId },
-      data: { color, vin, engineNumber, mineCode },
+      data: { color, mineCode },
     });
     await tx.auditLog.create({
       data: {
@@ -65,7 +63,7 @@ export async function completarFichaVehiculo(form: FormData): Promise<void> {
         entity: "Vehicle",
         entityId: vehicleId,
         action: "COMPLETAR_FICHA_VEHICULAR",
-        payload: { before, after: { color, vin, engineNumber, mineCode } },
+        payload: { before, after: { color, mineCode } },
       },
     });
   });

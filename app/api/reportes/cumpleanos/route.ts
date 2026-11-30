@@ -1,0 +1,9 @@
+import {NextResponse} from 'next/server';
+import {requireRole} from '@/lib/auth';
+import {listadoCumpleanos} from '@/lib/consulta-cumpleanos';
+import {hoyPeru} from '@/lib/cumpleanos-kcj';
+import {inventoryXlsx} from '@/lib/xlsx-inventario';
+import {generateInventoryPdf} from '@/lib/pdf-pausas';
+import {prisma} from '@/lib/prisma';
+export const runtime='nodejs';
+export async function GET(req:Request){const u=await requireRole('ADMIN','RRHH','GERENCIA');const q=new URL(req.url).searchParams,year=Number(q.get('year')??hoyPeru().slice(0,4)),mes=q.get('mes')??'',search=q.get('q')??'',format=q.get('format')??'xlsx';if(!Number.isInteger(year)||year<1900||year>2100||(mes&&!/^(0[1-9]|1[0-2])$/.test(mes))||!['xlsx','pdf'].includes(format))return NextResponse.json({error:'Filtro inválido'},{status:400});const rows=(await listadoCumpleanos(year)).filter(r=>(!mes||r.fecha?.slice(5,7)===mes)&&(!search||`${r.name} ${r.area} ${r.secondaryArea??''}`.toLocaleLowerCase('es-PE').includes(search.toLocaleLowerCase('es-PE'))));const sheets=[{name:`Cumpleaños ${year}`,rows:[['Día y mes','Colaborador','Área principal','Segunda área','ROSTER publicado'],...rows.map(r=>[r.fecha?r.fecha.slice(8,10)+'/'+r.fecha.slice(5,7):'Sin registrar',r.name,r.area,r.secondaryArea??'',r.fecha?r.estado:'—'])]}];const data=format==='pdf'?await generateInventoryPdf(sheets,u.displayName,'CUMPLEAÑOS DE COLABORADORES'):inventoryXlsx(sheets);await prisma.auditLog.create({data:{userId:u.id,entity:'Report',entityId:'cumpleanos',action:'EXPORTAR_CUMPLEANOS',payload:{year,mes,format,rows:rows.length}}});return new NextResponse(new Uint8Array(data),{headers:{'Content-Type':format==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':`attachment; filename="KCJ_cumpleanos_${year}.${format}"`,'Cache-Control':'no-store'}});}

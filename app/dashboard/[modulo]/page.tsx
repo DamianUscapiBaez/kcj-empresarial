@@ -33,6 +33,7 @@ export default async function ModulePage({params,searchParams}:{params:Promise<{
   {((modulo==="ssoma"&&rolesParaPanel(user,panel).includes("SSOMA"))||(modulo==="connect"&&panel!=="conductor"&&rolesParaPanel(user,panel).includes("CONDUCTOR")))&&<Link href="/dashboard/charlas-seguridad" className="inline-block rounded-xl border border-kcj-border px-4 py-3 font-bold">Charlas de seguridad</Link>}
   {(["flota","operaciones"].includes(modulo)&&rolesParaPanel(user,panel).some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES"].includes(r)))&&<Link href="/dashboard/inspeccion-rutina" className="btn inline-block">Checklist digital de rutina</Link>}
   {(["roster","operaciones"].includes(modulo)&&rolesParaPanel(user,panel).some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES","RRHH"].includes(r)))&&<Link href="/dashboard/calendario-roster" className="btn-secondary inline-block">Abrir calendario ROSTER</Link>}
+  {modulo==="rrhh"&&<Link href="/dashboard/cumpleanos" className="btn-secondary inline-block">Cumpleaños de colaboradores</Link>}
   <ContenidoModulo modulo={modulo} user={panel.startsWith("area:")?{...user,role:rolesParaPanel(user,panel)[0],grants:[]}:panel==="conductor"?{...user,role:"CONDUCTOR",grants:[]}:(user.role==="CONDUCTOR"||user.role==="PROPIETARIO")?{...user,role:rolesParaPanel(user,panel)[0],grants:user.grants.filter(g=>g.role!=="CONDUCTOR"&&g.role!=="PROPIETARIO")}: {...user,grants:user.grants.filter(g=>g.role!=="CONDUCTOR"&&g.role!=="PROPIETARIO")}}/>
  </>;
 }

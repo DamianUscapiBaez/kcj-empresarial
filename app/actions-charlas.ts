@@ -4,10 +4,10 @@ import {revalidatePath} from "next/cache";
 import {requireRole} from "@/lib/auth";
 import {prisma} from "@/lib/prisma";
 import {requireTalkParticipant} from "@/lib/acceso-charlas";
-import {classifyTalkParticipation} from "@/lib/charlas-seguridad";
+import {registrarRespuestaCharla} from "@/lib/respuesta-charlas";
 import {field,instant} from "@/lib/form";
 import {requireEvidenceOwned} from "@/lib/evidencias";
-import {validTalkDay,peruDay,questionsFrom,gradeTalk,sameTalkContent,checkDraftVersion,checkTalkPublicationRange,isTalkVisible} from "@/lib/charlas-seguridad";
+import {validTalkDay,peruDay,questionsFrom,sameTalkContent,checkDraftVersion,checkTalkPublicationRange} from "@/lib/charlas-seguridad";
 const route='/dashboard/charlas-seguridad';
 export async function guardarCharla(form:FormData){
  const u=await requireRole('SSOMA'); const day=field(form,'day',10,10);
@@ -42,20 +42,7 @@ export async function responderCharla(form:FormData){
  const u=await requireTalkParticipant();const workerId=u.workerId;if(!workerId)throw new Error('Sin ficha de colaborador.');const id=field(form,'id');const version=Number(field(form,'version'));
  if(form.get('confirmed')!=='on')throw new Error('Confirme la lectura individual.');
  const answers=[Number(field(form,'q0')),Number(field(form,'q1'))];const now=new Date();
- await prisma.$transaction(async tx=>{
-  const row=await tx.safetyTalk.findUniqueOrThrow({where:{id}});
-  if(!isTalkVisible(row,now)||row.day!==peruDay(now)||row.version!==version)throw new Error('Charla no vigente o no publicada.');
-  const worker=await tx.worker.findUniqueOrThrow({where:{id:workerId},select:{active:true,area:true}});
-  if(!worker.active)throw new Error('Colaborador no activo.');
-  const prior=await tx.safetyTalkReading.findUnique({where:{talkId_workerId:{talkId:id,workerId}}});if(prior)return;
-  const start=new Date(peruDay(now)+'T00:00:00-05:00'),end=new Date(start.getTime()+86400000);
-  const rosters=await tx.roster.findMany({where:{workerId,status:'PUBLICADO',startsAt:{lt:end},endsAt:{gt:start}},select:{id:true,kind:true,startsAt:true,endsAt:true},orderBy:{startsAt:'desc'}});
-  const timesheets=await tx.timesheet.findMany({where:{workerId,status:'VALIDADO',hours:{gt:0},startsAt:{lte:now},endsAt:{gt:now}},select:{id:true,startsAt:true,endsAt:true},orderBy:{startsAt:'desc'}});
-  const context=classifyTalkParticipation(now,rosters,timesheets);
-  const score=gradeTalk(questionsFrom(row.questions),answers);
-  const reading=await tx.safetyTalkReading.create({data:{talkId:id,workerId,...context,areaAtReading:worker.area,userId:u.id,version,answers,score,submittedAt:now}});
-  await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalkReading',entityId:reading.id,action:'LECTURA_INDIVIDUAL',payload:{talkId:id,workerId,...context,areaAtReading:worker.area,version,score}}});
- },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});revalidatePath(route);revalidatePath(route+'/mi-charla');
+ await registrarRespuestaCharla({userId:u.id,workerId,id,version,answers,now});revalidatePath(route);revalidatePath(route+'/mi-charla');
 }
 
 /** Operaciones autoriza la publicación únicamente después de aprobación SSOMA. */

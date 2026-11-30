@@ -1,3 +1,6 @@
+import {prisma} from '@/lib/prisma';
+import {cumpleHoy,hoyPeru} from '@/lib/cumpleanos-kcj';
+import {errorEstructuraPrisma} from '@/lib/colaboradores-compat';
 import {canReadPersonalTalk} from '@/lib/charlas-seguridad';
 import {consultaMonitoreo} from '@/lib/acceso-charlas';
 import {ThemeToggle} from "@/components/ui/ThemeToggle";
@@ -15,14 +18,17 @@ import {MobileNavigation} from "@/components/ui/MobileNavigation";
 import {UIIcon} from "@/components/ui/ModuleIcon";
 
 type Sections = ReturnType<typeof navigationForRole>;
-function Navigation({sections,showRutina,showCharlas,showRoster,showMiCharla}:{sections:Sections;showRutina:boolean;showCharlas:boolean;showRoster:boolean;showMiCharla:boolean}){
+function Navigation({sections,showRutina,showCharlas,showRoster,showMiCharla,showMisAsignaciones,showCumpleanos,showMiCalendario}:{sections:Sections;showRutina:boolean;showCharlas:boolean;showRoster:boolean;showMiCharla:boolean;showMisAsignaciones:boolean;showCumpleanos:boolean;showMiCalendario:boolean}){
  return <nav aria-label="Navegación de procesos KCJ" className="space-y-2">
   <Link href="/dashboard" className="kcj-focus flex items-center gap-3 rounded-xl border border-kcj-border bg-white/70 px-3 py-3 text-sm font-semibold text-kcj-charcoal transition hover:bg-white/90">
    <UIIcon name="dashboard" size={19}/><span className="flex-1">Panel general</span><UIIcon name="arrow" size={14} className="text-kcj-muted"/>
   </Link>
   <Link href="/dashboard/nuestra-empresa" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Nuestra Empresa</Link>
+  {showCumpleanos&&<Link href="/dashboard/cumpleanos" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Cumpleaños de colaboradores</Link>}
+  {showMiCalendario&&<Link href="/dashboard/mis-guardias" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Mi calendario</Link>}
   {showRoster&&<Link href="/dashboard/calendario-roster" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Calendario ROSTER</Link>}
   {showRutina&&<Link href="/dashboard/inspeccion-rutina" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Checklist digital de rutina</Link>}
+  {showMisAsignaciones&&<Link href="/dashboard/mis-asignaciones" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Mis asignaciones de inventario</Link>}
   {showMiCharla&&<Link href="/dashboard/charlas-seguridad/mi-charla" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Mi charla de seguridad</Link>}
   {showCharlas&&<Link href="/dashboard/charlas-seguridad" className="kcj-focus block rounded-xl border border-kcj-border px-3 py-3 text-sm font-bold">Gestión de charlas de seguridad</Link>}
   {sections.map((section,index)=><NavigationGroup key={section.title} title={section.title}
@@ -45,6 +51,9 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
  const showRutina=currentRoles.some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES"].includes(r));
  const showCharlas=currentRoles.some(r=>["SSOMA","OPERACIONES","JEFE_OPERACIONES","GERENCIA","ADMIN"].includes(r))||await consultaMonitoreo(currentRoles,user.workerId);
  const showMiCharla=canReadPersonalTalk(user.workerId,currentRoles);
+ const showMiCalendario=!!user.workerId&&currentRoles.some(r=>r!=='PROPIETARIO');
+ const showCumpleanos=currentRoles.some(r=>['ADMIN','RRHH','GERENCIA'].includes(r));
+ let saludo=false;if(showMiCalendario){try{const own=await prisma.worker.findUnique({where:{id:user.workerId!},select:{birthDate:true}});saludo=cumpleHoy(own?.birthDate??null,hoyPeru());}catch(e){if(!errorEstructuraPrisma(e))console.error('[KCJ] Consulta de cumpleaños no disponible');}}
  const initials=user.displayName.trim().split(/\s+/).map(w=>w.charAt(0)).slice(0,2).join("").toUpperCase();
  return <div className="kcj-shell min-h-screen xl:grid xl:grid-cols-[260px_minmax(0,1fr)]">
   <aside className="hidden xl:sticky xl:top-0 xl:flex xl:h-screen xl:flex-col xl:overflow-y-auto border-r border-kcj-border bg-kcj-sidebar text-kcj-charcoal">
@@ -53,7 +62,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
     <p className="mt-4 text-[15px] font-black tracking-[.09em] text-kcj-charcoal">KCJ CONTROL</p>
     <p className="mt-1 text-[11px] tracking-wide text-[#596774]">{panel==="conductor"?"PANEL CONDUCTOR · KCJ CONNECT":`PANEL ${nombrePanel(panel).toUpperCase()}`}</p>
    </div>
-   <div className="flex-1 px-3 py-5"><Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla}/>{dual&&<Link href="/seleccionar-panel" className="kcj-focus mt-5 flex items-center justify-center rounded-xl border border-kcj-border bg-white px-4 py-3 text-sm font-bold text-kcj-charcoal hover:border-kcj-red">Cambiar de área / panel</Link>}</div>
+   <div className="flex-1 px-3 py-5"><Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla} showMisAsignaciones={!!user.workerId&&currentRoles.some(r=>r!=="PROPIETARIO")} showCumpleanos={showCumpleanos} showMiCalendario={showMiCalendario}/>{dual&&<Link href="/seleccionar-panel" className="kcj-focus mt-5 flex items-center justify-center rounded-xl border border-kcj-border bg-white px-4 py-3 text-sm font-bold text-kcj-charcoal hover:border-kcj-red">Cambiar de área / panel</Link>}</div>
    <div className="border-t border-kcj-border px-5 py-4">
     <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-700"/><p className="text-xs font-medium text-[#46545F]">Entorno de trabajo KCJ</p></div>
     <p className="mt-2 text-[11px] text-[#596774]">Acceso y funciones según permisos</p>
@@ -77,7 +86,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
       {dual&&<Link href="/seleccionar-panel" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar área</Link>}
       <Link href="/cambiar-clave" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar mi contraseña</Link><div className="hidden xl:block"><SignOut/></div>
       <MobileNavigation>
-       <Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla}/>
+       <Navigation sections={sections} showRutina={showRutina} showCharlas={showCharlas} showRoster={showRoster} showMiCharla={showMiCharla} showMisAsignaciones={!!user.workerId&&currentRoles.some(r=>r!=="PROPIETARIO")} showCumpleanos={showCumpleanos} showMiCalendario={showMiCalendario}/>
        {dual&&<Link href="/seleccionar-panel" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-semibold text-kcj-charcoal">Cambiar de área / panel</Link>}
        <Link href="/cambiar-clave" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-medium text-kcj-charcoal">Cambiar mi contraseña</Link>
        <Link href="/dashboard/acerca-del-sistema" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-medium text-kcj-charcoal">Acerca del sistema</Link>
@@ -86,7 +95,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
      </div>
     </div>
    </header>
-   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-4 px-3 pb-10 pt-4 sm:space-y-6 sm:px-6 sm:pt-7 xl:px-8">{children}</main>
+   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-4 px-3 pb-10 pt-4 sm:space-y-6 sm:px-6 sm:pt-7 xl:px-8">{saludo&&<section className="card border-kcj-border" role="status"><h2 className="font-bold text-lg">🎂 ¡Feliz cumpleaños, {user.displayName}!</h2><p>KCJ PERÚ S.A.C. te desea salud, felicidad y éxitos junto a tus seres queridos.</p></section>}{children}</main>
    <footer className="border-t border-kcj-border bg-white/70 px-4 py-3 text-center text-xs text-slate-500">KCJ CONTROL · Uso interno autorizado · KCJ PERÚ S.A.C. · <Link href="/dashboard/acerca-del-sistema" className="font-semibold underline underline-offset-2 hover:text-kcj-red">Acerca del sistema</Link></footer>
   </div>
  </div>;

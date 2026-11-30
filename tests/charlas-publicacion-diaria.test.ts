@@ -16,5 +16,5 @@ test('Cron autenticado, publicación transaccional idempotente y fallback de lec
 });
 test('Panel SSOMA muestra banco completo, permite retirar y registrar revisión real',()=>{
  const page=readFileSync('app/dashboard/charlas-seguridad/page.tsx','utf8');assert.match(page,/Banco completo de charlas diarias · 401 fechas/);assert.match(page,/banco\.filter\(t=>t.day.startsWith\(month\)\)/);assert.match(page,/CalendarioCompleto calendar=\{calendar\}/);assert.match(page,/!talk.withdrawnAt&&<form action=\{retirarCharla\}/);
- const actions=readFileSync('app/actions-charlas.ts','utf8');assert.match(actions,/row.approvedAt\|\|row.withdrawnAt\|\|row.version!==version/);assert.match(actions,/isTalkVisible\(row,now\)/);
+ const actions=readFileSync('app/actions-charlas.ts','utf8');assert.match(actions,/row.approvedAt\|\|row.withdrawnAt\|\|row.version!==version/);assert.match(readFileSync('lib/respuesta-charlas.ts','utf8'),/isTalkVisible\(row,now\)/);
 });

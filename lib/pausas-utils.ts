@@ -11,13 +11,15 @@ export function todayInLima(now=new Date()):string{
  const get=(key:string)=>parts.find(x=>x.type===key)?.value??"";
  return `${get("year")}-${get("month")}-${get("day")}`;
 }
-export type Situation="TRABAJANDO"|"DESCANSANDO"|"SIN_PROGRAMACION"|"CRUCE_ROSTER"|"TRABAJO_Y_DESCANSO";
+export type Situation="TRABAJANDO"|"DESCANSANDO"|"SIN_PROGRAMACION"|"CRUCE_ROSTER"|"TRABAJO_Y_DESCANSO"|"TRASLADO";
 export function rosterSituation(kinds:string[],actualOverlap=false):Situation{
  const guard=kinds.includes("GUARDIA"),rest=kinds.some(k=>["DESCANSO","VACACIONES","PERMISO","LICENCIA","DESCANSO_MEDICO","FALTA","SUSPENSION","FERIADO"].includes(k));
+ if(kinds.includes("TRASLADO"))return guard&&actualOverlap?"CRUCE_ROSTER":guard?"TRABAJANDO":"TRASLADO";
  if(guard&&rest)return actualOverlap?"CRUCE_ROSTER":"TRABAJO_Y_DESCANSO";
  return guard?"TRABAJANDO":rest?"DESCANSANDO":"SIN_PROGRAMACION";
 }
 export function pauseState(situation:Situation,records:{status:string}[]):string{
+ if(situation==="TRASLADO")return "REVISAR_ROSTER";
  if(situation==="DESCANSANDO")return records.length?"REVISAR_ROSTER":"NO_APLICA";
  if(records.some(p=>p.status==="FINALIZADA"))return "REGISTRADA";
  if(records.some(p=>p.status==="EN_CURSO"))return "EN_CURSO";

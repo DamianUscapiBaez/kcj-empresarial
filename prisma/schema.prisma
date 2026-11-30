@@ -47,6 +47,7 @@ enum RosterStatus {
 enum RosterKind {
   GUARDIA
   DESCANSO
+  TRASLADO
   VACACIONES
   PERMISO
   LICENCIA
@@ -87,6 +88,7 @@ model Worker {
   licenseIssuedAt DateTime?
   licenseExpires DateTime?
   phone String?
+  birthDate DateTime? @db.Date
   entryDate DateTime?
   createdAt DateTime @default(now())
   user User?
@@ -101,6 +103,7 @@ model Worker {
   safetyCases SafetyCase[]
   pauses ActivePause[]
   practiceAttempts PracticeAttempt[]
+  inventoryAssignments InventoryAssignment[]
   relevosTitular RosterCoverage[] @relation("CoverageTitular")
   relevosCubre RosterCoverage[] @relation("CoverageCubre")
   @@index([area,active])
@@ -205,6 +208,7 @@ model Vehicle {
   custody CustodyEvent[]
   services Service[]
   cases SafetyCase[]
+  inventoryAssignments InventoryAssignment[]
   inspections Inspection[]
   pauses ActivePause[]
   @@index([ownerId])
@@ -340,6 +344,10 @@ model Roster {
   worker Worker @relation(fields:[workerId],references:[id])
   kind RosterKind
   shift String? // DIA / NOCHE / MIXTO, definido por Operaciones; null histórico
+  plannedCivilDay String? // fecha civil de la proyección KCJ
+  cycleDay Int? // ordinal de trabajo o descanso
+  descentOnLastWorkDay Boolean @default(false)
+  ascentOnLastRestDay Boolean @default(false) // traslado previsto dentro del último descanso
   reason String?
   absenceReference String? // referencia administrativa, no diagnóstico médico
   replacesRosterId String? // versión anterior; se conserva en historial
@@ -603,7 +611,21 @@ model InventoryItem {
   name String
   unit String
   quantity Int @default(0)
+  area String?
+  catalogKey String?
+  category String?
+  brand String?
+  model String?
+  location String?
+  condition String?
+  minimum Int @default(0)
+  notes String?
+  expiresAt DateTime?
+  createdAt DateTime?
   moves StockMovement[]
+  assignments InventoryAssignment[]
+  @@unique([area,catalogKey])
+  @@index([area])
 }
 
 model StockMovement {
@@ -614,6 +636,34 @@ model StockMovement {
   reason String
   actorId String
   createdAt DateTime @default(now())
+  kind String?
+  areaAtMovement String?
+  balanceAfter Int?
+  assignmentId String?
+  assignmentQuantity Int?
+  transferId String?
+  @@index([itemId,createdAt])
+}
+
+model InventoryAssignment {
+  id String @id @default(cuid())
+  itemId String
+  item InventoryItem @relation(fields:[itemId],references:[id],onDelete:Restrict)
+  workerId String?
+  worker Worker? @relation(fields:[workerId],references:[id],onDelete:Restrict)
+  vehicleId String?
+  vehicle Vehicle? @relation(fields:[vehicleId],references:[id],onDelete:Restrict)
+  recipient String
+  area String
+  quantity Int
+  remaining Int
+  condition String
+  reason String
+  actorId String
+  createdAt DateTime @default(now())
+  @@index([itemId])
+  @@index([workerId])
+  @@index([vehicleId])
 }
 
 // Actas de custodia: salida y devolución independientes con inventarios históricos.
@@ -834,7 +884,7 @@ model SafetyTalk {
   approvedBy String?
   approvedAt DateTime?
   approvalEvidence String?
-  publicationMode String? // MANUAL / AUTOMATICA, habilitada por Operaciones
+  publicationMode String? // MANUAL / AUTOMATICA (Operaciones) / AUTOMATICA_BANCO (difusión educativa)
   publicationAuthorizedAt DateTime?
   publicationAuthorizedBy String?
   withdrawnAt DateTime?

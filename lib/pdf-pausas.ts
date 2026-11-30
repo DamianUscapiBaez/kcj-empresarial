@@ -88,3 +88,14 @@ export async function generateDailyPausePdf(report:Report,author:string):Promise
  const numbered=pageContents.map((str,i)=>str+drawText(RIGHT-78,40,`Página ${i+1} de ${count}`,6.2));
  return assemblePdf(numbered,logo,{w:1559,h:688});
 }
+
+/** Reporte de inventario: todos los campos, registros completos y páginas numeradas.
+ * Formato por ficha para evitar columnas ilegibles en documentos extensos. */
+export async function generateInventoryPdf(sections:{name:string;rows:(string|number)[][]}[],author:string,title="ALMACÉN E INVENTARIO"):Promise<Buffer>{
+ const logo=await readFile(join(process.cwd(),'public','assets','kcj-logo-original.jpg'));
+ const pages:string[]=[];let cmd='',y=0;const begin=(name:string)=>{cmd=rect(0,A4_H-5,A4_W,5,'0.65 0.10 0.19');cmd+=`q 120 0 0 53 ${L} ${A4_H-78} cm /Logo Do Q\n`;cmd+=drawText(330,A4_H-43,'KCJ PERÚ S.A.C.',12,true);cmd+=drawText(L,A4_H-103,title,13,true);cmd+=drawText(L,A4_H-124,name,10,true);y=A4_H-148;};
+ const finish=()=>{cmd+=rect(L,58,RIGHT-L,0.8,'0.78 0.81 0.84');cmd+=drawText(L,45,`Emitido: ${localDateTime(new Date())} | Responsable: ${author.slice(0,62)}`,7);pages.push(cmd);};
+ for(const section of sections){begin(section.name);const [headers=[],...rows]=section.rows;let idx=0;for(const row of rows){idx++;const lines=row.flatMap((v,i)=>breakText(`${headers[i]??''}: ${v}`,75));if(y<90){finish();begin(section.name+' (continuación)');}cmd+=drawText(L,y,`Registro ${idx}`,9,true);y-=13;for(const line of lines){if(y<76){finish();begin(section.name+' (continuación)');cmd+=drawText(L,y,`Registro ${idx} (continuación)`,9,true);y-=13;}cmd+=drawText(L+6,y,line,9);y-=12;}y-=5;cmd+=rect(L,y,RIGHT-L,0.4,'0.82 0.84 0.86');y-=11;}if(!rows.length)cmd+=drawText(L,y,'Sin registros para el alcance seleccionado.',9);finish();}
+ begin('Conformidad del reporte');cmd+=drawText(L,y,'Elaborado por: ___________________________________',10);cmd+=drawText(L,y-45,'Revisado por: _____________________________________',10);cmd+=drawText(L,y-90,'Conformidad: _____________________________________',10);finish();
+ return assemblePdf(pages.map((p,i)=>p+drawText(RIGHT-85,31,`Página ${i+1} de ${pages.length}`,7)),logo,{w:1559,h:688});
+}

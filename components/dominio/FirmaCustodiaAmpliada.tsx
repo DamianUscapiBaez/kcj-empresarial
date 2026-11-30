@@ -114,7 +114,7 @@ export function FirmaCustodiaAmpliada({eventId,side,signerName}:Props){
   {open&&<div className="signature-dialog fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/80 p-2 sm:p-6" role="dialog" aria-modal="true" aria-label={`Firma ampliada de ${signerName}`}>
    <div className="flex h-[min(96dvh,820px)] w-full max-w-6xl flex-col gap-3 overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl sm:p-6">
     <header className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-black sm:text-2xl">Firma ampliada · {label}</h2><p className="text-xs text-slate-700 sm:text-sm">{signerName} · Revisa el acta antes de firmar. Puedes girar el celular horizontalmente para tener más espacio.</p></div><button type="button" disabled={saving} onClick={()=>setOpen(false)} className="btn-secondary shrink-0" aria-label="Cerrar sin guardar">Cerrar</button></header>
-    <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-xl border-2 border-slate-400 bg-white" style={{minHeight:"220px"}}>
+    <div className="kcj-signature-paper relative min-h-[220px] flex-1 overflow-hidden rounded-xl border-2 border-slate-400 bg-white" style={{minHeight:"220px"}}>
      <canvas ref={canvasRef} aria-label="Área grande para dibujar la firma" role="img" className="absolute inset-0 h-full w-full cursor-crosshair" style={{touchAction:"none"}} onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end}/>
      {!hasInk&&<p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-slate-400">Firme aquí con el dedo, lápiz táctil o mouse</p>}
     </div>

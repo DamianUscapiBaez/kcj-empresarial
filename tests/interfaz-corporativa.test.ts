@@ -15,11 +15,11 @@ test('La interfaz usa el logo KCJ original sin sustituirlo por un logo nuevo',()
  assert.match(createHash('sha256').update(logo).digest('hex'),/^[a-f0-9]{64}$/);
 });
 
-test('Se aplica identidad grafito, rojo y blanco y se retira el azul dorado generico',()=>{
+test('Se aplica identidad grafito, rojo y plomo y se retira el azul dorado generico',()=>{
  const palette=source('tailwind.config.ts');
  assert.match(palette,/#A6263A/);
- assert.match(palette,/#2A323A/);
- assert.match(palette,/#F3F5F7/);
+ assert.match(palette,/#29333D/);
+ assert.match(palette,/#C4C9CF/);
  assert.doesNotMatch(palette,/#D69C3A/);
 });
 

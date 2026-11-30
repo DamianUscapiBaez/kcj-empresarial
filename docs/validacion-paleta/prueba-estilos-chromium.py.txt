@@ -1,0 +1,27 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import re
+root=Path.cwd()  # Ejecutar desde la raíz del proyecto
+css=(root/'app/globals.css').read_text()
+# Fixture: only new token stylesheet and minimal HTML, no compiled Tailwind or real app.
+css=css[css.index('/* Paleta corporativa central.'):]
+fixture='''<main class="card" id="panel"><p id="muted" class="text-slate-600">Texto auxiliar</p><p id="foot" class="bg-[#F8F9FA] text-kcj-muted">Pie del formulario</p><p id="note" class="bg-blue-50 border-blue-200 text-blue-950">Información</p><p id="warn" class="bg-amber-50 text-amber-950">Advertencia</p><p id="green" class="bg-emerald-100 text-emerald-950">Guardia</p><p id="travel" class="bg-cyan-100 text-cyan-950">Traslado</p><p id="active" class="bg-kcj-redSoft text-kcj-red">Menú activo</p><button id="action" class="btn">Registrar</button><input id="input" class="input" placeholder="Ingrese un valor"><select id="disabled" disabled class="input"><option>Sin opciones</option></select><div id="logo" class="bg-white kcj-logo-paper">KCJ</div><div id="signature" class="bg-white kcj-signature-paper"><p id="hint" class="text-slate-400">Firma</p></div><a id="hover" class="bg-white hover:bg-kcj-redSoft hover:text-kcj-red">Menú</a></main>'''
+def rgb(hex):return 'rgb('+', '.join(str(int(hex[i:i+2],16)) for i in (1,3,5))+')'
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+ page=browser.new_page()
+ for mode,os in [('light','light'),('dark','light'),('system','light'),('system','dark'),('light','dark'),('dark','dark')]:
+  page.emulate_media(color_scheme=os)
+  page.set_content(f'<html data-theme="{mode}"><head><style>{css}</style></head><body>{fixture}</body></html>')
+  dark=mode=='dark' or mode=='system' and os=='dark'
+  def check(id,prop,token=None,expected=None):
+   actual=page.locator('#'+id).evaluate('(el,prop)=>getComputedStyle(el)[prop]',prop)
+   if token:expected=page.evaluate('(t)=>getComputedStyle(document.documentElement).getPropertyValue("--kcj-"+t).trim()',token)
+   assert actual==rgb(expected),(mode,os,id,prop,actual,expected)
+  assert page.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--kcj-page").trim()')==('#171D24' if dark else '#F3F5F7')
+  for id,prop,token in [('panel','backgroundColor','surface'),('muted','color','muted'),('foot','backgroundColor','subtle'),('foot','color','muted'),('note','backgroundColor','blue-bg'),('note','color','blue-fg'),('warn','backgroundColor','amber-bg'),('warn','color','amber-fg'),('green','backgroundColor','emerald-bg'),('travel','backgroundColor','cyan-bg'),('active','color','accent'),('active','backgroundColor','accent-bg'),('input','borderColor','control-line'),('disabled','backgroundColor','disabled'),('action','backgroundColor','action')]:check(id,prop,token)
+  check('action','color',expected='#FFFFFF');check('logo','backgroundColor',expected='#FFFFFF');check('signature','backgroundColor',expected='#FFFFFF');check('hint','color',expected='#526174')
+  page.locator('#hover').hover();check('hover','backgroundColor','accent-bg');check('hover','color','accent')
+  page.emulate_media(media='print',color_scheme=os);assert page.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--kcj-page").trim()')=='#F3F5F7';page.emulate_media(media='screen',color_scheme=os)
+  print(f'OK modo={mode}, sistema={os}: 21 comprobaciones de color y modo impresión')
+ browser.close()

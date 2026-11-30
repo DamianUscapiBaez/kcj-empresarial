@@ -10,11 +10,30 @@ export function mesActualPeru(now=new Date()){return new Intl.DateTimeFormat('en
 /** Navegación por meses sin sumar días aproximados. */
 export function desplazarMes(mes:string,paso:number){mesPeru(mes);if(!Number.isInteger(paso)||Math.abs(paso)>1200)throw new Error('Desplazamiento inválido');const [y,m]=mes.split('-').map(Number);return new Date(Date.UTC(y,m-1+paso,1)).toISOString().slice(0,7);}
 export function csvRosterCell(value:unknown){const raw=String(value??'');const safe=/^[\s]*[=+\-@\t\r]/.test(raw)?"'"+raw:raw;return '"'+safe.replaceAll('"','""')+'"';}
-export const TIPOS_ROSTER=[{value:'GUARDIA',label:'Guardia'},{value:'DESCANSO',label:'Descanso (D)'},{value:'VACACIONES',label:'Vacaciones (VAC)'},{value:'PERMISO',label:'Permiso (PER)'},{value:'LICENCIA',label:'Licencia (LIC)'},{value:'DESCANSO_MEDICO',label:'Descanso médico (DM)'},{value:'FALTA',label:'Falta (F)'},{value:'SUSPENSION',label:'Suspensión (SUS)'},{value:'FERIADO',label:'Feriado no laborado (FER)'}] as const;
+export const TIPOS_ROSTER=[{value:'GUARDIA',label:'Guardia'},{value:'DESCANSO',label:'Descanso (D)'},{value:'TRASLADO',label:'Día de traslado (T)'},{value:'VACACIONES',label:'Vacaciones (VAC)'},{value:'PERMISO',label:'Permiso (PER)'},{value:'LICENCIA',label:'Licencia (LIC)'},{value:'DESCANSO_MEDICO',label:'Descanso médico (DM)'},{value:'FALTA',label:'Falta (F)'},{value:'SUSPENSION',label:'Suspensión (SUS)'},{value:'FERIADO',label:'Feriado no laborado (FER)'}] as const;
 export type TipoRoster=typeof TIPOS_ROSTER[number]['value'];
 export function tipoRoster(raw:string):TipoRoster {const v=TIPOS_ROSTER.find(x=>x.value===raw);if(!v)throw new Error('Tipo de jornada no válido');return v.value;}
-export function requiereRRHH(kind:string){return !['GUARDIA','DESCANSO'].includes(kind);}
-export function turnoRoster(kind:TipoRoster,shift:string|null){if(kind==='GUARDIA'){if(!shift||!['DIA','NOCHE','MIXTO'].includes(shift))throw new Error('Selecciona turno día, noche o mixto.');return shift;}if(shift)throw new Error('No se asigna turno a descanso o ausencia.');return null;}
+export function requiereRRHH(kind:string){return !['GUARDIA','DESCANSO','TRASLADO'].includes(kind);}
+export function turnoRoster(kind:TipoRoster,shift:string|null){if(kind==='GUARDIA'){if(!shift||!['DIA','NOCHE','MIXTO'].includes(shift))throw new Error('Selecciona turno día, noche o mixto.');return shift;}if(shift)throw new Error('No se asigna turno a descanso, traslado o ausencia.');return null;}
 /** 12D/12N son códigos del ROSTER, no acreditan horas efectivamente trabajadas. */
-export function etiquetaRoster(kind:string,status:string,shift?:string|null){const codes:Record<string,string>={DESCANSO:'D',VACACIONES:'VAC',PERMISO:'PER',LICENCIA:'LIC',DESCANSO_MEDICO:'DM',FALTA:'F',SUSPENSION:'SUS',FERIADO:'FER'};return `${kind==='GUARDIA'?(shift==='DIA'?'12D':shift==='NOCHE'?'12N':shift==='MIXTO'?'GM':'G'):codes[kind]??'?'}${status==='BORRADOR'?' · B':''}`;}
+export function etiquetaRoster(kind:string,status:string,shift?:string|null){const codes:Record<string,string>={DESCANSO:'D',TRASLADO:'T',VACACIONES:'VAC',PERMISO:'PER',LICENCIA:'LIC',DESCANSO_MEDICO:'DM',FALTA:'F',SUSPENSION:'SUS',FERIADO:'FER'};return `${kind==='GUARDIA'?(shift==='DIA'?'12D':shift==='NOCHE'?'12N':shift==='MIXTO'?'GM':'G'):codes[kind]??'?'}${status==='BORRADOR'?' · B':''}`;}
 export function validarPublicacionAusencia(kind:string,reviewedAt:Date|null){if(requiereRRHH(kind)&&!reviewedAt)throw new Error('RR. HH. debe validar la ausencia antes de publicar.');}
+/** Edición operativa de días futuros; no transforma ausencias administrativas. */
+export function validarCambioDiaRoster(row:{kind:string;status:string;version:number;startsAt:Date},expectedVersion:number,kind:TipoRoster,startsAt:Date,endsAt:Date,now:Date){
+ if(!Number.isInteger(expectedVersion)||row.version!==expectedVersion)throw new Error('La programación cambió. Actualiza el calendario antes de editar.');
+ if(!['BORRADOR','PUBLICADO'].includes(row.status)||requiereRRHH(row.kind)||requiereRRHH(kind))throw new Error('Solo se modifican días de trabajo, descanso o traslado; las ausencias tienen su propio flujo.');
+ if(row.startsAt<=now||startsAt<=now||endsAt<=startsAt)throw new Error('Solo se modifica programación futura con un intervalo válido.');
+}
+/** Los intervalos enviados al formulario se expresan siempre en hora de Perú. */
+export function rosterHoraLocal(iso:string){return new Date(new Date(iso).getTime()-5*3600000).toISOString().slice(0,16);}
+
+/** Etiqueta civil de la programación; no confundir jornada nocturna con dos días trabajados. */
+export function descripcionDiaRoster(r:{kind:string;status:string;shift?:string|null;plannedCivilDay?:string|null;cycleDay?:number|null;descentOnLastWorkDay?:boolean;ascentOnLastRestDay?:boolean}){
+ const base=etiquetaRoster(r.kind,r.status,r.shift);
+ if(!r.plannedCivilDay)return r.kind==='GUARDIA'?`Trabajo ${base}`:TIPOS_ROSTER.find(x=>x.value===r.kind)?.label??base;
+ const draft=r.status==='BORRADOR'?' · Borrador':'';
+ if(r.kind==='TRASLADO')return 'Subida'+draft;
+ if(r.kind==='DESCANSO')return `Descanso ${r.cycleDay??''}`.trim()+(r.ascentOnLastRestDay?' + Subida':'')+draft;
+ if(r.kind==='GUARDIA')return `Trabajo ${r.cycleDay??''} · ${r.shift==='NOCHE'?'Noche':'Día'}${r.descentOnLastWorkDay?' + Bajada':''}${draft}`;
+ return base;
+}

@@ -35,3 +35,14 @@ export async function publicarCharlaDelDia(now=new Date()){
  }
  throw new Error('No se pudo publicar la charla.');
 }
+
+/** La consulta no debe caer solo por un fallo de escritura de la publicación.
+ * El cron mantiene el error real y las lecturas siguen exigiendo una charla persistida.
+ */
+export async function intentarPublicacionDesdePantalla(now:Date,source:'personal'|'gestion'|'reporte'){
+ try{return await publicarCharlaDelDia(now);}
+ catch(error){
+  console.error('[KCJ] Fallo de publicación diaria desde pantalla',{day:peruDay(now),source,name:error instanceof Error?error.name:'Error desconocido',code:error instanceof Prisma.PrismaClientKnownRequestError?error.code:undefined});
+  return {status:'ERROR_PUBLICACION',day:peruDay(now)} as const;
+ }
+}

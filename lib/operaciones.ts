@@ -18,7 +18,7 @@ export async function comprobarAsignacion(workerId:string,vehicleId:string,start
  if(mineRequired&&!mineScope?.trim())bad.push("Servicio minero sin mina/alcance definido");
  const duty=rosters.find(r=>r.kind==="GUARDIA"&&r.startsAt<=startsAt&&r.endsAt>=endsAt);
  bad.push(...eligibilityDriver({active:worker.active,licenseExpires:worker.licenseExpires,fitness:worker.fitness?.status??null,fitnessExpires:worker.fitness?.validUntil??null,requiredClearancesValid:!mineRequired||driverMine,dutyKind:duty?.kind as DutyKind|undefined??null},endsAt));
- if(rosters.some(r=>r.kind!=="GUARDIA"))bad.push("Trabajador en descanso o ausencia publicada");
+ if(rosters.some(r=>r.kind!=="GUARDIA"))bad.push("Trabajador en descanso, traslado o ausencia publicada");
  if(driverServices.some(s=>overlaps({startsAt,endsAt},s)))bad.push("Conductor asignado a otro servicio");
  if(vehicleServices.some(s=>overlaps({startsAt,endsAt},s)))bad.push("Unidad asignada a otro servicio");
  return bad;

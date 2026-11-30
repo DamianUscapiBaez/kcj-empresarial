@@ -13,8 +13,8 @@ function contrast(a:string,b:string){
  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
 }
 test("Menú lateral claro muestra texto legible con contraste mínimo 4.5:1",()=>{
- assert.ok(contrast("#33404A","#EAF0F3")>=4.5);
- assert.ok(contrast("#596774","#EAF0F3")>=4.5);
+ assert.ok(contrast("#33404A","#CED3D9")>=4.5);
+ assert.ok(contrast("#35424F","#CED3D9")>=4.5);
  const layout=read("app/dashboard/layout.tsx");
  assert.match(layout,/bg-kcj-sidebar text-kcj-charcoal/);
  assert.doesNotMatch(layout,/bg-kcj-sidebar text-white/);
@@ -32,7 +32,7 @@ test("Texto de botones principales es legible",()=>{
 });
 test("Paleta gris rojo sin alterar esquema ni acciones",()=>{
  const c=read("tailwind.config.ts");
- for(const v of ["#A6263A","#EAF0F3","#F3F5F7","#DAE1E7"])assert.ok(c.includes(v));
+ for(const v of ["#A6263A","#CED3D9","#C4C9CF","#AAB3BD"])assert.ok(c.includes(v));
  assert.match(read("app/login/page.tsx"),/form action=\{login\}/);
  assert.match(read("components/ui/fields.tsx"),/form action=\{action\}/);
 });

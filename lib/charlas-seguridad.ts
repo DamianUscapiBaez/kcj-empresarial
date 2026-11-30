@@ -48,8 +48,9 @@ export function classifyTalkParticipation(now:Date,rosters:readonly TalkRosterEv
  const active=rosters.filter(r=>r.startsAt<=now&&r.endsAt>now);
  const guardia=active.find(r=>r.kind==='GUARDIA');const absence=active.find(r=>r.kind!=='GUARDIA');
  const tareo=timesheets.find(t=>t.startsAt<=now&&t.endsAt>now);
- if(absence&&(guardia||tareo))return {participation:'SIN_JORNADA_VERIFICADA' as const,rosterId:null,timesheetId:null};
+ if(active.some(r=>r.kind==='TRASLADO')||absence&&(guardia||tareo))return {participation:'SIN_JORNADA_VERIFICADA' as const,rosterId:null,timesheetId:null};
  if(guardia||tareo)return {participation:'OBLIGATORIA' as const,rosterId:guardia?.id??null,timesheetId:tareo?.id??null};
+ if(rosters.some(r=>r.kind==='TRASLADO')&&!guardia&&!tareo)return {participation:'SIN_JORNADA_VERIFICADA' as const,rosterId:null,timesheetId:null};
  if(rosters.length)return {participation:'VOLUNTARIA' as const,rosterId:absence?.id??null,timesheetId:null};
  return {participation:'SIN_JORNADA_VERIFICADA' as const,rosterId:null,timesheetId:null};
 }
@@ -61,7 +62,7 @@ export function dailyTalkDuty(rosters:readonly TalkRosterEvidence[],timesheets:r
  const periods=[...rosters.filter(r=>r.kind==='GUARDIA'),...timesheets];
  const absences=rosters.filter(r=>r.kind!=='GUARDIA');
  if(periods.some(p=>absences.some(a=>a.startsAt<p.endsAt&&a.endsAt>p.startsAt)))return 'SIN_JORNADA_VERIFICADA';
- return periods.length?'OBLIGATORIA':absences.length?'VOLUNTARIA':'SIN_JORNADA_VERIFICADA';
+ return periods.length?'OBLIGATORIA':rosters.some(r=>r.kind==='TRASLADO')?'SIN_JORNADA_VERIFICADA':absences.length?'VOLUNTARIA':'SIN_JORNADA_VERIFICADA';
 }
 export function dailyTalkStatus(input:{now:Date;day:string;rosters:readonly TalkRosterEvidence[];timesheets:readonly TalkTimesheetEvidence[];reading?:{score:number;participation:string};published:boolean;showAbsences:boolean}){
  const {now,day,rosters,timesheets,reading,published,showAbsences}=input;

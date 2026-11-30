@@ -1,0 +1,2 @@
+XLSX: se generó una muestra ficticia de dos hojas usando inventoryXlsx. ZIP sin CRC incorrecto; apertura con openpyxl, valores numéricos correctos, texto que empieza por = conserva tipo texto; autofiltro y congelación A2 verificados.
+PDF: se ejecutó generateInventoryPdf con TypeScript transpilado en Node, sustituyendo solo el marcador server-only. pdfinfo: tres páginas A4. pdftotext confirmó razón social, títulos, datos de muestra, autor, numeración y firmas. Se renderizó y visualizó la página de existencias. No se ejecutó el endpoint ni se consultó PostgreSQL.

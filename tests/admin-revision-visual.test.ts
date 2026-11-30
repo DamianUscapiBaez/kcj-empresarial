@@ -34,7 +34,7 @@ test("ADMIN: comunicación diferencia publicación y destinatarios",()=>{
 });
 test("ADMIN: Flota, Almacén, Personal y Aula explican sus acciones",()=>{
  for(const title of ["Registrar unidad","Registrar artículo","Crear curso"]){
-  assert.ok(content.includes(`submit="${title}"`),title);
+  assert.ok((content+read("components/dominio/InventarioPanel.tsx")).includes(`submit="${title}"`),title);
  }
  assert.match(read("components/dominio/FormulariosColaborador.tsx"),/Registrar colaborador/);
  assert.match(read("app/dashboard/ficha-vehicular/[id]/page.tsx"),/Agregar nueva versión de documento vehicular/);
@@ -60,7 +60,8 @@ test("ADMIN: el logo original y los permisos de procesos se conservan",()=>{
  assert.match(read("components/ui/KcjLogo.tsx"),/kcj-logo-original\.jpg/);
  assert.match(content,/tieneRol\(user,\s*"SALUD"\)\s*&&\s*<RecordForm/);
  assert.match(content,/canPlan=tieneRol\(user,"OPERACIONES","JEFE_OPERACIONES"\)/);
- assert.match(content,/\(canPlan\|\|canHR\)&&<RecordForm title="Programar guardia/);
+ assert.match(content,/\(canPlan\|\|canHR\)&&<RecordForm title=\{canPlan\?"Programar guardia/);
+ assert.match(content,/Registrar ausencia administrativa \(RR\. HH\.\)/);
  assert.match(read("app/actions-operativas.ts"),/if\(!requiereRRHH\(kind\)\)await requireRole\("OPERACIONES","JEFE_OPERACIONES"\)/);
 });
 test("Diagnóstico de esquema considera todas las migraciones, sin consultar ni modificar la base real",()=>{

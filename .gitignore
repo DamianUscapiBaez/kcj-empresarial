@@ -10,3 +10,6 @@ coverage
 
 # Resguardos temporales de reparación de PostgreSQL. No versionar ni compartir.
 respaldos_kcj_privados/
+
+# Migraciones de Prisma
+prisma/migrations/

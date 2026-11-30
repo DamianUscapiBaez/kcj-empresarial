@@ -1,0 +1,9 @@
+LOCKFILE DESACTUALIZADO:
+Versión raíz: package.json 1.0.16-estabilizacion-27nov, lock 1.0.0-piloto
+next: solicitado 15.5.29, lock 15.5.7
+next: versión instalada declarada en lock no coincide con la versión exacta solicitada
+react: solicitado 19.2.9, lock 19.2.0
+react: versión instalada declarada en lock no coincide con la versión exacta solicitada
+react-dom: solicitado 19.2.9, lock 19.2.0
+react-dom: versión instalada declarada en lock no coincide con la versión exacta solicitada
+TI: regenerar en rama de ensayo: npm install --package-lock-only --ignore-scripts --no-audit --no-fund; repetir este diagnóstico y ejecutar npm ci. No degradar las versiones ni editar hashes manualmente.

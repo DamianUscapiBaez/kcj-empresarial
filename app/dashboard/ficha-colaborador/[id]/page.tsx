@@ -1,3 +1,4 @@
+import {actualizarNacimiento} from "@/app/actions-cumpleanos";
 import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
 import {prisma} from "@/lib/prisma";
@@ -48,6 +49,9 @@ export default async function FichaColaborador({params}:{params:Promise<{id:stri
  // La ficha no expone contraseñas, diagnósticos, historias médicas ni documentos privados.
  // Los demás módulos siguen administrando sus propios datos, sin copiar la ficha personal.
  const permisos=rolesParaPanel(user,panel);
+ const verNacimiento=permisos.some(r=>r==='ADMIN'||r==='RRHH');
+ let nacimiento:Date|null=null;let nacimientoDisponible=true;
+ if(verNacimiento){try{nacimiento=(await prisma.worker.findUnique({where:{id},select:{birthDate:true}}))?.birthDate??null;}catch(e){if(!errorEstructuraPrisma(e))throw e;nacimientoDisponible=false;}}
  const verHomologacion=canAccess(permisos,"homologacion");
  const verRoster=canAccess(permisos,"roster");
  const [cuenta,certificaciones,guardias]=await Promise.all([
@@ -67,6 +71,7 @@ export default async function FichaColaborador({params}:{params:Promise<{id:stri
    <h1 className="text-2xl font-black text-kcj-charcoal">{colaborador.name}</h1>
    <p className="text-sm text-slate-600">DNI {colaborador.document} · {colaborador.area}</p>
   </header>
+  {verNacimiento&&<section className="card space-y-3"><h2 className="font-bold">Fecha de nacimiento</h2>{nacimientoDisponible?<form action={actualizarNacimiento} className="grid gap-3 sm:grid-cols-2"><input type="hidden" name="id" value={id}/><label>Fecha de nacimiento<input className="input" type="date" name="birthDate" defaultValue={nacimiento?.toISOString().slice(0,10)??''}/></label><label>Motivo de actualización<input className="input" name="reason" minLength={5} required/></label><button className="btn">Guardar fecha de nacimiento</button></form>:<p>Fecha de nacimiento no disponible: migración pendiente.</p>}</section>}
   <section className="card space-y-3">
    <h2 className="text-lg font-black text-kcj-charcoal">Datos laborales</h2>
    <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -6,7 +6,7 @@ import {rolesParaPanel} from "@/lib/paneles-kcj";
 import {dailyPauseReport} from "@/lib/consulta-pausas";
 import {durationMinutes,localDateTime,todayInLima,parseDayInLima} from "@/lib/pausas-utils";
 
-const labels:Record<string,string>={TRABAJANDO:"Trabajando",DESCANSANDO:"Descanso",SIN_PROGRAMACION:"Sin programación",CRUCE_ROSTER:"Revisar ROSTER",TRABAJO_Y_DESCANSO:"Trabajo y descanso",REGISTRADA:"Con pausa finalizada",EN_CURSO:"Pausa en curso",NO_REALIZADA:"No realizada",SIN_REGISTRO:"Sin registro",NO_APLICA:"No aplica",REVISAR_ROSTER:"Revisar guardia"};
+const labels:Record<string,string>={TRABAJANDO:"Trabajando",TRASLADO:"Traslado · verificar jornada",DESCANSANDO:"Descanso",SIN_PROGRAMACION:"Sin programación",CRUCE_ROSTER:"Revisar ROSTER",TRABAJO_Y_DESCANSO:"Trabajo y descanso",REGISTRADA:"Con pausa finalizada",EN_CURSO:"Pausa en curso",NO_REALIZADA:"No realizada",SIN_REGISTRO:"Sin registro",NO_APLICA:"No aplica",REVISAR_ROSTER:"Revisar guardia"};
 export default async function PausasActivas({searchParams}:{searchParams:Promise<{fecha?:string}>}){
  const user=await requireUser();
  const panel=await panelActual(user);

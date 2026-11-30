@@ -1,6 +1,6 @@
 // Reglas puras reutilizables; no dependencias de Next.js ni de Prisma.
 export type Fitness = "APTO"|"RESTRINGIDO"|"NO_APTO"|"PENDIENTE";
-export type DutyKind = "GUARDIA"|"DESCANSO";
+export type DutyKind = "GUARDIA"|"DESCANSO"|"TRASLADO";
 export interface Interval { startsAt:Date; endsAt:Date }
 export interface VehicleEligibility { active:boolean; documents:{kind:string;expiresAt:Date|null;verifiedAt:Date|null}[]; hasOpenWorkOrder:boolean; hasCriticalSafetyCase:boolean; withThirdParty:boolean; custodyUnderReview?:boolean; mineRequired:boolean; mineCardExpiresAt:Date|null; until:Date; }
 export interface DriverEligibility { active:boolean; licenseExpires:Date|null; fitness:Fitness|null; fitnessExpires:Date|null; requiredClearancesValid:boolean; dutyKind:DutyKind|null; }

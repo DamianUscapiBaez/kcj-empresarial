@@ -12,9 +12,9 @@ test('Operaciones controla homologación y flota sin inventar un departamento se
 });
 test('Almacén permite operaciones y consulta para RRHH y Gerencia',()=>{
  const routes=read('lib/modulos.ts');
- assert.match(routes,/almacen:\["ADMIN","ALMACEN","OPERACIONES","JEFE_OPERACIONES","RRHH","MANTENIMIENTO","GERENCIA","SSOMA"\]/);
- const actions=read('app/actions-operativas.ts');
- assert.match(actions,/moverInventario[\s\S]*?requireRole\("ALMACEN","OPERACIONES","JEFE_OPERACIONES"\)/);
+ assert.match(routes,/almacen:\["ADMIN","ALMACEN","OPERACIONES","JEFE_OPERACIONES","RRHH","MANTENIMIENTO","GERENCIA","SSOMA","SALUD","COLABORADOR"\]/);
+ const actions=read('app/actions-inventario.ts');
+ assert.match(actions,/moverArticulo[\s\S]*?exigirAreaInventario\(ctx.scope,item.area\)/);
 });
 test('Los flujos CI no requieren package-lock inexistente para cachear npm',()=>{
  for(const f of ['.github/workflows/validacion.yml','.github/workflows/seed-inicial.yml','.github/workflows/produccion-migraciones.yml'])assert.doesNotMatch(read(f),/cache: npm/);

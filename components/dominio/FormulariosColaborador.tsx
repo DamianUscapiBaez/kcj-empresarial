@@ -26,6 +26,7 @@ export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{
    <label className={label}>Primera área de trabajo (principal) *<AreaSelect name="area" areas={areas} value={principal} onChange={v=>{setPrincipal(v);if(v===secundaria)setSecundaria("");}}/></label>
    <label className={label}>Segunda área de trabajo (opcional)<AreaSelect name="secondaryArea" areas={areas} value={secundaria} onChange={setSecundaria} optional excluded={principal}/></label>
    <label className={label}>Celular de contacto (opcional)<input className={input} name="phone" type="tel" autoComplete="tel" placeholder="Ej.: 987 654 321"/></label>
+   <label className={label}>Fecha de nacimiento (opcional)<input className={input} name="birthDate" type="date" autoComplete="bday"/></label>
    <label className={label}>Número de licencia (opcional para todos)<input className={input} name="license" placeholder="Número registrado en el brevete"/></label>
    <label className={label}>Categoría de licencia<select name="licenseCategory" className={input} defaultValue=""><option value="">Sin licencia registrada</option>{["A-I","A-IIa","A-IIb","A-IIIa","A-IIIb","A-IIIc","B-I","B-IIa","B-IIb","B-IIc"].map(c=><option key={c} value={c}>{c}</option>)}</select></label>
    <label className={label}>Emisión de licencia<input className={input} type="date" name="licenseIssuedAt"/></label>

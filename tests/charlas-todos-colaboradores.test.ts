@@ -34,9 +34,11 @@ test('Cumplimiento obligatorio separado de lecturas voluntarias; calificación c
 });
 test('Servidor conserva identidad única, publicación válida, trazabilidad y separación de asistencia',()=>{
  const s=readFileSync('app/actions-charlas.ts','utf8').split('export async function responderCharla')[1].split('export async function publicarCharla')[0];
- for(const needle of ['requireTalkParticipant','workerId=u.workerId','isTalkVisible(row,now)','row.version!==version','talkId_workerId','classifyTalkParticipation','LECTURA_INDIVIDUAL','Serializable'])assert.ok(s.includes(needle),needle);
- assert.doesNotMatch(s,/requireRole\('CONDUCTOR'\)|timesheet\.create|roster\.create|safetyBriefing\.create/);
+ const service=readFileSync('lib/respuesta-charlas.ts','utf8');
+ for(const needle of ['requireTalkParticipant','workerId=u.workerId','registrarRespuestaCharla({userId:u.id,workerId'])assert.ok(s.includes(needle),needle);
+ for(const needle of ['isTalkVisible(row,now)','row.version!==version','talkId_workerId','classifyTalkParticipation','LECTURA_INDIVIDUAL','Serializable'])assert.ok(service.includes(needle),needle);
+ assert.doesNotMatch(s+service,/requireRole\('CONDUCTOR'\)|timesheet\.create|roster\.create|safetyBriefing\.create/);
  const sql=readFileSync('prisma/migrations/20261128002700_charlas_todos_colaboradores/migration.sql','utf8');assert.match(sql,/DROP NOT NULL/);assert.match(sql,/DEFAULT 'HISTORICA_GUARDIA'/);assert.doesNotMatch(sql,/DROP TABLE|DROP COLUMN|DELETE FROM|TRUNCATE/i);
- const personal=readFileSync('app/dashboard/charlas-seguridad/mi-charla/page.tsx','utf8');assert.match(personal,/canReadPersonalTalk\(workerId,roles\)/);assert.match(personal,/isTalkVisible\(row,now\)/);assert.match(personal,/publicarCharlaDelDia\(now\)/);
+ const personal=readFileSync('app/dashboard/charlas-seguridad/mi-charla/page.tsx','utf8');assert.match(personal,/canReadPersonalTalk\(workerId,roles\)/);assert.match(personal,/isTalkVisible\(row,now\)/);assert.match(personal,/intentarPublicacionDesdePantalla\(now,\x27personal\x27\)/);
  const report=readFileSync('app/dashboard/charlas-seguridad/reporte/page.tsx','utf8');assert.match(report,/Control maestro de todos los colaboradores/);assert.doesNotMatch(report,/const drivers=/);
 });

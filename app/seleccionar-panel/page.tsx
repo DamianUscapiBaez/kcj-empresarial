@@ -29,7 +29,7 @@ export default async function SeleccionarPanel(){
       <button type="submit" className="kcj-focus flex h-full min-h-[150px] w-full flex-col items-start rounded-2xl border-2 border-kcj-border bg-white p-6 text-left shadow-pane transition hover:border-kcj-red hover:bg-kcj-redSoft/30">
        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-kcj-redSoft text-kcj-red"><UIIcon name={p==="conductor"?"bus":"dashboard"} size={25}/></span>
        <span className="mt-4 text-lg font-extrabold text-kcj-charcoal">{i+1}. {nombrePanel(p)}</span>
-       <span className="mt-1 text-sm text-slate-600">Funciones exclusivas de esta área autorizada</span>
+       <span className="mt-1 text-sm text-slate-600">{p==="area:PROPIETARIO"?"Propietario vehicular · Consulta exclusiva de mis unidades":p==="conductor"?"KCJ CONNECT · Mis servicios y actividades":"Funciones exclusivas de esta área autorizada"}</span>
        {actual===p&&<span className="mt-3 text-xs font-bold text-kcj-red">Panel actual</span>}
       </button>
      </form>)}

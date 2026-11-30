@@ -12,7 +12,7 @@ export default async function CalendarioRoster({searchParams}:{searchParams:Prom
  const meses=Array.from({length:periodo},(_,i)=>desplazarMes(mes,i));
  const {inicio}=limites,fin=mesPeru(meses.at(-1)!).fin;
  const [registros,servicios,tareos,relevos]=await Promise.all([
-  prisma.roster.findMany({where:{status:{not:"SUPERADO"},startsAt:{lt:fin},endsAt:{gt:inicio}},select:{id:true,workerId:true,kind:true,status:true,shift:true,startsAt:true,endsAt:true,version:true,publishedAt:true,reviewedAtHR:true},orderBy:{startsAt:'asc'}}),
+  prisma.roster.findMany({where:{status:{not:"SUPERADO"},startsAt:{lt:fin},endsAt:{gt:inicio}},select:{id:true,workerId:true,kind:true,status:true,shift:true,startsAt:true,endsAt:true,version:true,publishedAt:true,reviewedAtHR:true,plannedCivilDay:true,cycleDay:true,descentOnLastWorkDay:true,ascentOnLastRestDay:true},orderBy:{startsAt:'asc'}}),
   prisma.service.findMany({where:{status:{not:'CANCELADO'},startsAt:{lt:fin},endsAt:{gt:inicio}},select:{id:true,workerId:true,code:true,customer:true,route:true,supervisor:true,startsAt:true,endsAt:true,status:true,vehicle:{select:{plate:true,code:true}}},orderBy:{startsAt:'asc'}}),
   prisma.timesheet.findMany({where:{status:'VALIDADO',startsAt:{lt:fin},endsAt:{gt:inicio}},select:{id:true,workerId:true,hours:true,startsAt:true,endsAt:true,source:true}}),
   prisma.rosterCoverage.findMany({where:{startsAt:{lt:fin},endsAt:{gt:inicio}},include:{titular:{select:{name:true}},cubre:{select:{name:true}}},orderBy:{startsAt:'asc'}})

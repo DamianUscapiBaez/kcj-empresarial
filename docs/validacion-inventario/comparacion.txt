@@ -1,0 +1,20 @@
+Base: KCJ_EMPRESARIAL_TI_PLOMO_GRAFITO.zip
+Archivos previos modificados: 16
+app/actions-operativas.ts
+app/dashboard/layout.tsx
+components/dominio/ContenidoModulo.tsx
+components/ui/fields.tsx
+lib/esquema-requerido-kcj.ts
+lib/guia-modulos.ts
+lib/modulos.ts
+lib/paneles-kcj.ts
+lib/pdf-pausas.ts
+prisma/schema.prisma
+scripts/prueba-integracion-postgres.ts
+tests/admin-revision-visual.test.ts
+tests/estructura.test.ts
+tests/navegacion-propuesta-b.test.ts
+tests/organizacion-kcj.test.ts
+tests/unidades-medida.test.ts
+Archivos eliminados: 0
+Migraciones anteriores y banco de charlas: idénticos byte por byte.
