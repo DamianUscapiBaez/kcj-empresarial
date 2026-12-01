@@ -24,7 +24,7 @@ test('Resumen del régimen coincide con la proyección real 14x7 y el cruce de a
 test('Rutas y secciones: calendario principal, formulario único sin perder rectificación histórica',()=>{
  const route=read('app/dashboard/[modulo]/page.tsx'),calendar=read('app/dashboard/calendario-roster/page.tsx'),view=read('components/dominio/CalendarioRosterVista.tsx'),content=read('components/dominio/ContenidoModulo.tsx');
  assert.match(route,/if\(modulo==="roster"\).*redirect\(`\/dashboard\/calendario-roster/);assert.ok(route.indexOf('if(!canAccess')<route.indexOf('if(modulo==="roster")'));
- assert.match(calendar,/rolesSesion\(user\)/);assert.match(calendar,/permisosRoster\(roles\)/);assert.match(calendar,/<ContenidoModulo modulo="roster" user=\{usuarioPanel\}/);
+ assert.match(calendar,/rolesSesion\(user\)/);assert.match(calendar,/permisosRoster\(roles\)/);assert.match(calendar,/await ContenidoModulo\(\{modulo:"roster",user:usuarioPanel\}\)/);
  assert.ok(view.indexOf('{meses.map(m=>')<view.indexOf('<RosterProyectarCiclo'));assert.match(view,/id="relevos-roster"/);assert.match(view,/id="reportes-roster"/);assert.match(view,/<RosterEditarDia/);
  assert.doesNotMatch(content.split('case "roster":')[1].split('case "operaciones":')[0],/Abrir calendario ROSTER/);assert.match(content,/list.some\(x=>x.status==="BORRADOR"\)/);
 });

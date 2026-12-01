@@ -47,7 +47,7 @@ export async function completarFichaVehiculo(form: FormData): Promise<void> {
   const user = await requireRole("ADMIN", "OPERACIONES", "JEFE_OPERACIONES");
   const vehicleId = field(form, "vehicleId");
   const color = identificacionOpcional(optionalField(form, "color", 50)),
-    mineCode = optionalField(form, "mineCode", 50);
+    mineCode = identificacionOpcional(optionalField(form, "mineCode", 50));
   await prisma.$transaction(async (tx) => {
     const before = await tx.vehicle.findUniqueOrThrow({
       where: { id: vehicleId },

@@ -6,7 +6,7 @@ import {crearAccesoPropietario,restablecerAccesoPropietario} from "@/app/actions
 import {RecordForm} from "@/components/ui/fields";
 import {actualizarPropietario,vincularUnidadPropietario,desvincularUnidadPropietario} from "@/app/actions-operativas";
 
-type Unidad={id:string;plate:string;code:string;type:string};
+type Unidad={id:string;plate:string;mineCode:string|null;type:string};
 type Owner={id:string;document:string;name:string;contact:string|null;vehicles:Unidad[];users:{id:string;role:string;active:boolean;login:string}[]};
 const inicial:EstadoAccesoPropietario={ok:false,message:"",login:"",temporaryPassword:""};
 function ControlAcceso({propietario,existe}:{propietario:Owner;existe:boolean}){
@@ -33,7 +33,7 @@ function ControlAcceso({propietario,existe}:{propietario:Owner;existe:boolean}){
 export function GestionPropietarios({owners,freeVehicles,admin}:{owners:Owner[];freeVehicles:Unidad[];admin:boolean}){
  const [current,setCurrent]=useState(owners[0]?.id??"");
  const elegido=owners.find(o=>o.id===current);
- const disponibles=freeVehicles.map(v=>({value:v.id,label:`${v.plate} · ${v.code} (${v.type})`}));
+ const disponibles=freeVehicles.map(v=>({value:v.id,label:`${[v.plate,v.mineCode].filter(Boolean).join(" · ")} (${v.type})`}));
  return <section className="space-y-4">
   <div className="card space-y-3"><h2 className="kcj-card-heading">Buscar y administrar un propietario</h2><p className="text-sm text-slate-600">Selecciona al dueño y administra su ficha, vehículos y acceso desde este mismo lugar. No crees otro registro si ya existe.</p>
    <label className="block space-y-1 text-sm font-semibold">Propietario<select className="input" value={current} onChange={e=>setCurrent(e.target.value)}><option value="">Seleccionar propietario</option>{owners.map(o=><option key={o.id} value={o.id}>{o.name} · {o.document}</option>)}</select></label>
@@ -43,7 +43,7 @@ export function GestionPropietarios({owners,freeVehicles,admin}:{owners:Owner[];
    <RecordForm title="Corregir datos del propietario" submit="Guardar cambios" action={actualizarPropietario} fields={[{name:"ownerId",label:"Propietario",type:"hidden",value:elegido.id},{name:"name",uniforme:true,label:"Nombre o razón social",value:elegido.name,required:true},{name:"contact",label:"Contacto (opcional)",required:false,value:elegido.contact??""},{name:"reason",label:"Motivo de la corrección",type:"textarea",required:true}]}/>
    {admin&&<ControlAcceso propietario={elegido} existe={elegido.users.length>0}/>}
    {!admin&&<p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm">La creación y recuperación de contraseñas corresponde al Administrador del sistema. Operaciones gestiona las unidades y los datos de la ficha.</p>}
-   <div className="card space-y-3"><h3 className="font-bold">Unidades vinculadas</h3>{elegido.vehicles.length?elegido.vehicles.map(v=><div key={v.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-sm"><div><Link href={`/dashboard/ficha-vehicular/${v.id}`} className="font-bold text-kcj-red underline">{v.plate} · {v.code}</Link><p className="text-slate-600">{v.type}</p></div><form action={desvincularUnidadPropietario} className="flex flex-wrap items-center gap-2"><input type="hidden" name="ownerId" value={elegido.id}/><input type="hidden" name="vehicleId" value={v.id}/><input aria-label="Motivo de desvinculación" name="reason" className="input max-w-[220px]" placeholder="Motivo obligatorio" minLength={5} required/><button className="btn-secondary" type="submit">Desvincular</button></form></div>):<p className="text-sm text-slate-600">Todavía no tiene vehículos vinculados.</p>}</div>
+   <div className="card space-y-3"><h3 className="font-bold">Unidades vinculadas</h3>{elegido.vehicles.length?elegido.vehicles.map(v=><div key={v.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-sm"><div><Link href={`/dashboard/ficha-vehicular/${v.id}`} className="font-bold text-kcj-red underline">{v.plate}{v.mineCode?` · ${v.mineCode}`:""}</Link><p className="text-slate-600">{v.type}</p></div><form action={desvincularUnidadPropietario} className="flex flex-wrap items-center gap-2"><input type="hidden" name="ownerId" value={elegido.id}/><input type="hidden" name="vehicleId" value={v.id}/><input aria-label="Motivo de desvinculación" name="reason" className="input max-w-[220px]" placeholder="Motivo obligatorio" minLength={5} required/><button className="btn-secondary" type="submit">Desvincular</button></form></div>):<p className="text-sm text-slate-600">Todavía no tiene vehículos vinculados.</p>}</div>
    <RecordForm title="Vincular una unidad existente" submit="Vincular unidad" action={vincularUnidadPropietario} fields={[{name:"ownerId",label:"Propietario",type:"hidden",value:elegido.id},{name:"vehicleId",label:"Unidad disponible",type:"select",options:disponibles,required:true},{name:"reason",label:"Motivo o documento que sustenta el vínculo",type:"textarea",required:true}]}/>
   </div>:<p className="rounded-lg border border-kcj-border bg-white p-5 text-sm">Registra o selecciona un propietario para administrar sus unidades y accesos.</p>}
  </section>;

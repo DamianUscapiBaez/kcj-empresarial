@@ -26,7 +26,7 @@ export async function login(form:FormData){
  const disponibles=panelesDisponibles(u);
  redirect(u.role==="PROPIETARIO"&&u.mustChangePassword?"/cambiar-clave":disponibles.length>1?"/seleccionar-panel":destinoPanel(disponibles[0]??"administrativo"));
 }
-export async function logout(){const raw=(await cookies()).get(COOKIE)?.value;if(raw)await prisma.session.updateMany({where:{tokenHash:tokenHash(raw)},data:{revokedAt:new Date()}});const jar=await cookies();jar.delete(COOKIE);jar.delete(COOKIE_PANEL);redirect("/login");}
+export async function logout(){const raw=(await cookies()).get(COOKIE)?.value;if(raw){const hash=tokenHash(raw);await prisma.session.updateMany({where:{tokenHash:hash},data:{revokedAt:new Date()}});try{await prisma.kcjPushDevice.updateMany({where:{sessionHash:hash},data:{active:false}});}catch{console.warn("[KCJ] Dispositivo push no actualizado; sesión revocada");}}const jar=await cookies();jar.delete(COOKIE);jar.delete(COOKIE_PANEL);redirect("/login");}
 export async function changePassword(form:FormData){
  const user=await (async()=>{const {currentUser}=await import("@/lib/auth");return currentUser(true)})();
  if(!user)redirect("/login");

@@ -129,6 +129,8 @@ model User {
   audit AuditLog[]
   createdAt DateTime @default(now())
   primaryAdminProtection PrimaryAdminProtection?
+  pushDevices KcjPushDevice[]
+  notices KcjNotice[]
 }
 
 model PrimaryAdminProtection {
@@ -984,4 +986,46 @@ model RosterCoverage {
  @@index([serviceId,status])
  @@index([titularId,startsAt])
  @@index([cubreId,startsAt])
+}
+
+// Centro de notificaciones: no representa lectura de charlas ni asistencia.
+model KcjPushDevice {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  deliveries KcjPushDelivery[]
+  endpoint String @unique
+  sessionHash String
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId,active])
+}
+model KcjNotice {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  deliveries KcjPushDelivery[]
+  eventKey String
+  category String
+  senderId String?
+  talkId String?
+  rosterId String?
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  readAt DateTime?
+  @@unique([userId,eventKey])
+  @@index([userId,createdAt])
+  @@index([expiresAt])
+}
+model KcjPushDelivery {
+  id String @id @default(cuid())
+  noticeId String
+  deviceId String
+  notice KcjNotice @relation(fields:[noticeId],references:[id],onDelete:Restrict)
+  device KcjPushDevice @relation(fields:[deviceId],references:[id],onDelete:Restrict)
+  state String
+  httpStatus Int?
+  attemptedAt DateTime @default(now())
+  @@unique([noticeId,deviceId])
 }

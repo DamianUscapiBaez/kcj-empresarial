@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {clavePlaca,placaRegistro} from '../lib/placa-vehicular.ts';
+const read=(p:string)=>readFileSync(p,'utf8');
+for(const input of ['ABC-123','ABC123','abc-123','ABC 123','  aBc - 123  ','ABC\t123'])test(`Placa equivalente ${JSON.stringify(input)}`,()=>{assert.equal(clavePlaca(input),'ABC123');assert.equal(placaRegistro(input),'ABC-123');});
+test('No convierte símbolos o letras no ASCII en placas válidas',()=>{for(const v of ['ABC/123','ABC_123','ÁBC123','ABC','ABCß12'])assert.throws(()=>placaRegistro(v));});
+test('Índice sin filtro de activo y migración sin modificar filas',()=>{const sql=read('prisma/migrations/20261201003300_placa_unica_normalizada/migration.sql');assert.match(sql,/GROUP BY kcj_clave_placa\("plate"\) HAVING count\(\*\) > 1/);assert.match(sql,/CREATE UNIQUE INDEX "Vehicle_plate_normalizada_key" ON "Vehicle" \(kcj_clave_placa\("plate"\)\)/);assert.doesNotMatch(sql,/DELETE FROM|UPDATE "Vehicle"|WHERE "active"/i);assert.ok(sql.indexOf('RAISE EXCEPTION')<sql.indexOf('CREATE UNIQUE INDEX'));});
+test('Alta exige índice válido, consulta todas las placas y audita en una transacción',()=>{const s=read('app/actions-operativas.ts').split('export async function crearVehiculo(')[1].split('export async function ')[0];assert.match(s,/requireRole\("ADMIN","OPERACIONES","JEFE_OPERACIONES"\)/);assert.match(s,/indisvalid AND i.indisunique/);assert.match(s,/kcj_clave_placa\("plate"\)=\$\{clavePlaca\(plate\)\}/);assert.match(s,/tx\.vehicle\.create/);assert.match(s,/tx\.auditLog\.create/);assert.match(s,/prisma\.\$transaction/);assert.doesNotMatch(s,/field\(form,"code"/);});
+test('Flota aísla fallos de restricciones sin presumir disponibilidad',()=>{const s=read('components/dominio/ContenidoModulo.tsx').split('case "flota":')[1].split('case "mantenimiento":')[0];assert.match(s,/Promise\.allSettled/);assert.match(s,/base\.status==='rejected'/);assert.match(s,/No verificada — no autoriza asignación/);assert.match(s,/!ownerError&&tieneRol/);assert.match(s,/AltaVehiculoForm/);});

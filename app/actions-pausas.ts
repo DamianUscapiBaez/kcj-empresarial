@@ -18,12 +18,12 @@ export async function registrarPausaActiva(form:FormData):Promise<void>{
  if(!guard)throw new Error("No hay guardia publicada vigente. Comuníquese con Operaciones");
  const asset=await prisma.evidenceAsset.findUnique({where:{key:evidenceKey}});
  if(!asset||asset.uploadedBy!==user.id||!asset.verifiedAt||asset.purpose!=="CONNECT"||!asset.contentType.startsWith("image/"))throw new Error("Fotografía no verificada o no autorizada");
- const service=await prisma.service.findFirst({where:{workerId:user.workerId,startsAt:{lte:now},endsAt:{gte:now},status:{in:["ASIGNADO","EN_CURSO"]}},include:{vehicle:{select:{code:true,plate:true}}},orderBy:{startsAt:"desc"}});
+ const service=await prisma.service.findFirst({where:{workerId:user.workerId,startsAt:{lte:now},endsAt:{gte:now},status:{in:["ASIGNADO","EN_CURSO"]}},include:{vehicle:{select:{mineCode:true,plate:true}}},orderBy:{startsAt:"desc"}});
  await prisma.$transaction(async tx=>{
   const exists=await tx.activePause.findUnique({where:{clientEventId}});
   if(exists){if(exists.workerId!==user.workerId)throw new Error("Evento en conflicto");return;}
   const item=await tx.activePause.create({data:{clientEventId,workerId:user.workerId!,workerName:user.worker!.name,
-   serviceId:service?.id,serviceCode:service?.code,vehicleId:service?.vehicleId,unitCode:service?.vehicle?.code,plate:service?.vehicle?.plate,
+   serviceId:service?.id,serviceCode:service?.code,vehicleId:service?.vehicleId,unitCode:service?.vehicle?.mineCode,plate:service?.vehicle?.plate,
    evidenceKey,status:"EN_CURSO",plannedMinutes:5,startedAt:now,dueAt:new Date(now.getTime()+5*60_000),registeredBy:user.id}});
   await tx.auditLog.create({data:{userId:user.id,entity:"ActivePause",entityId:item.id,action:"INICIAR_PAUSA",payload:{workerId:user.workerId,serviceId:service?.id??null,evidenceKey,scheduledMinutes:5}}});
  });
@@ -56,11 +56,11 @@ export async function informarPausaNoRealizada(form:FormData):Promise<void>{
  if(!guard)throw new Error("Sin guardia publicada vigente; no corresponde registrar incumplimiento durante descanso");
  const existing=await prisma.activePause.findUnique({where:{clientEventId}});
  if(existing){if(existing.workerId!==user.workerId)throw new Error("Identificador ajeno");return;}
- const service=await prisma.service.findFirst({where:{workerId:user.workerId,startsAt:{lte:now},endsAt:{gte:now},status:{in:["ASIGNADO","EN_CURSO"]}},include:{vehicle:{select:{code:true,plate:true}}},orderBy:{startsAt:"desc"}});
+ const service=await prisma.service.findFirst({where:{workerId:user.workerId,startsAt:{lte:now},endsAt:{gte:now},status:{in:["ASIGNADO","EN_CURSO"]}},include:{vehicle:{select:{mineCode:true,plate:true}}},orderBy:{startsAt:"desc"}});
  await prisma.$transaction(async tx=>{
   const item=await tx.activePause.create({data:{workerId:user.workerId!,workerName:user.worker!.name,clientEventId,registeredBy:user.id,
    status:"NO_REALIZADA",plannedMinutes:5,missedReason:reason,serviceId:service?.id,vehicleId:service?.vehicleId,
-   serviceCode:service?.code,unitCode:service?.vehicle?.code,plate:service?.vehicle?.plate}});
+   serviceCode:service?.code,unitCode:service?.vehicle?.mineCode,plate:service?.vehicle?.plate}});
   await tx.auditLog.create({data:{userId:user.id,entity:"ActivePause",entityId:item.id,action:"MOTIVO_NO_PAUSA",payload:{reason,workerId:user.workerId}}});
  });
  revalidatePath("/dashboard/connect");revalidatePath("/dashboard/pausas-activas");

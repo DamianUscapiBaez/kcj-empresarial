@@ -35,10 +35,10 @@ export default async function CustodiaUnidad({params}:{params:Promise<{vehicleId
  const canDeliver=canRecord&&!inThirdParty&&!pendingReview&&vehicle.equipment.length>0;
  const canReceive=canRecord&&inThirdParty&&latest.items.length>0;
  return <div className="space-y-6">
-  <nav className="text-sm text-slate-700"><Link href="/dashboard/custodia" className="text-kcj-red font-semibold hover:underline">Entrega y recepción</Link> / {vehicle.code} · {vehicle.plate}</nav>
+  <nav className="text-sm text-slate-700"><Link href="/dashboard/custodia" className="text-kcj-red font-semibold hover:underline">Entrega y recepción</Link> / {vehicle.plate}{vehicle.mineCode?` · ${vehicle.mineCode}`:""}</nav>
   <header className="card space-y-2">
    <p className="kcj-eyebrow">KCJ CONTROL · Actas individuales</p>
-   <h1 className="text-2xl font-black text-kcj-charcoal">{vehicle.code} · {vehicle.plate}</h1>
+   <h1 className="text-2xl font-black text-kcj-charcoal">{vehicle.plate}{vehicle.mineCode?` · ${vehicle.mineCode}`:""}</h1>
    <p className="text-sm text-slate-700">Tipo: <strong>{vehicle.type}</strong> · Componentes inventariados en esta unidad: <strong>{vehicle.equipment.length}</strong></p>
    <p className="text-sm text-slate-700">Estado de custodia: <strong>{inThirdParty?"Entregada a tercero":pendingReview?"Recibida, en revisión":latest?.kind==="RECEPCION"?"Recepción con conformidades registradas":"Sin entrega previa"}</strong>.</p>
    <p className="text-xs text-slate-600">El inventario se basa en ESTA unidad, no en un listado genérico para camionetas, microbuses, minibuses u ómnibus. Las actas anteriores permanecen inalteradas.</p>

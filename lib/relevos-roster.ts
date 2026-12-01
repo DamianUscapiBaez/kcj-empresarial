@@ -83,3 +83,12 @@ export function resumenRegimenKCJ(desde:string,trabajo:number,descanso:number){
  const dia=(n:number)=>fechaPeruDia(new Date(base.getTime()+n*86400000).toISOString());
  return {subida:dia(0),inicioTrabajo:dia(1),bajada:dia(trabajo),inicioDescanso:dia(trabajo+1),siguienteSubida:dia(trabajo+descanso),siguienteTrabajo:dia(trabajo+descanso+1),ciclo:trabajo+descanso};
 }
+
+/** Proyección inclusiva por fechas civiles de Perú (máximo operativo vigente: 366 días). */
+export function diasHastaRoster(desde:string,hasta:string){
+ const civil=(v:string)=>{const t=new Date(v+'T00:00:00-05:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(t.getTime())||fechaPeruDia(t.toISOString())!==v)throw new Error('Selecciona fechas válidas.');return t.getTime();};
+ const dias=(civil(hasta)-civil(desde))/86400000+1;
+ if(!Number.isInteger(dias)||dias<1||dias>366)throw new Error('Selecciona una fecha final igual o posterior al inicio, hasta 366 días inclusive.');return dias;
+}
+/** Intervalos referenciales para compatibilidad con el ROSTER vigente, no horario de servicio ni tareo. */
+export const HORARIO_REFERENCIAL_ROSTER={horaDia:'06:00',horaNoche:'18:00',duracion:12} as const;

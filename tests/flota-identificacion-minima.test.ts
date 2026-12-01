@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=(p:string)=>readFileSync(p,'utf8');
 test('Alta y ficha vehicular sin VIN ni número de motor',()=>{
- const alta=read('components/dominio/ContenidoModulo.tsx');
+ const alta=read('components/dominio/AltaVehiculoForm.tsx');
  const ficha=read('app/dashboard/ficha-vehicular/[id]/page.tsx');
- assert.doesNotMatch(alta,/field\("(?:vin|engineNumber)"/);
+ assert.doesNotMatch(alta,/name="(?:vin|engineNumber|code)"/);
  assert.doesNotMatch(ficha,/vehicle\.(?:vin|engineNumber)|name:"(?:vin|engineNumber)"/);
- for(const field of ['code','plate','type','mineCode','ownerId']) assert.ok(alta.includes(`field("${field}"`));
+ for(const field of ['plate','type','mineCode','ownerId']) assert.ok(alta.includes(`name="${field}"`));
 });
 test('Alta y edición no escriben ni borran identificadores técnicos históricos',()=>{
  const alta=read('app/actions-operativas.ts').split('export async function crearVehiculo(')[1].split('export async function ')[0];

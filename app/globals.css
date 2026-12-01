@@ -445,3 +445,14 @@ body { background-color: var(--kcj-page); color: var(--kcj-text); }
 .kcj-colab-panel { background:var(--kcj-subtle); color:var(--kcj-text); border-color:var(--kcj-control-line); }
 .kcj-colab-footer { background:var(--kcj-subtle); color:var(--kcj-text); }
 .kcj-colab-warning { color:var(--kcj-amber-fg); background:var(--kcj-amber-bg); border-radius:6px; padding:.5rem; }
+
+/* ROSTER: nombre siempre visible, contraste de ambos temas y selección táctil. */
+.kcj-roster-scroll { position:relative; isolation:isolate; }
+.kcj-roster-grid { border-collapse:separate; border-spacing:0; }
+.kcj-roster-grid .kcj-roster-name { position:sticky; left:0; z-index:3; min-width:160px; width:220px; max-width:220px; white-space:normal; overflow-wrap:anywhere; background:var(--kcj-surface); color:var(--kcj-text); border-right:2px solid var(--kcj-control-line); }
+.kcj-roster-grid thead .kcj-roster-name,.kcj-roster-grid .kcj-roster-date { background:var(--kcj-hero); color:#E3E7EC; }
+.kcj-roster-worker-list { max-height:15rem; overflow:auto; border:1px solid var(--kcj-control-line); border-radius:8px; background:var(--kcj-surface); color:var(--kcj-text); }
+.kcj-roster-worker-list label+label { border-top:1px solid var(--kcj-line); }
+.kcj-roster-worker-list input { flex-shrink:0; accent-color:var(--kcj-action); }
+@media(max-width:640px){.kcj-roster-grid .kcj-roster-name{min-width:120px;width:140px;max-width:140px;}}
+@media print{.kcj-roster-grid .kcj-roster-name{position:static;}}

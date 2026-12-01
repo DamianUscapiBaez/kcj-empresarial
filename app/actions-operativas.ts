@@ -12,6 +12,7 @@ import {validInterval,overlaps,hoursBetween,mayCloseSafetyCase} from "@/lib/domi
 import {comprobarAsignacion} from "@/lib/operaciones";
 import {passwordHash,passwordMatches} from "@/lib/crypto";
 import {validarClaveAsignada,validarRestablecimientoAdmin,MIN_LONGITUD_CLAVE,MAX_LONGITUD_CLAVE} from "@/lib/politica-contrasenas";
+import {placaRegistro,clavePlaca} from "@/lib/placa-vehicular";
 import {validarTipoUnidadKCJ} from "@/lib/tipos-unidad";
 import {severidadSSOMA,rolAltaColaborador,validarAltaConAcceso,enteroOperativo} from "@/lib/validaciones-prepiloto";
 import {validarAreasTrabajo,nombreNuevaArea} from "@/lib/areas-trabajo";
@@ -24,6 +25,8 @@ import {validarOrigenTareo,validarVinculoServicioTareo,motivoRegistroInterno} fr
 import {validarHomologacionPersonal,validarPaseMineroVehicular,documentoGeneralValido} from "@/lib/requisitos-mineros-kcj";
 import {Prisma,type Role} from "@prisma/client";
 import {panelActual} from "@/lib/panel-sesion";
+import {rolesSesion} from "@/lib/roles-sesion";
+import {codigoOperacion,mensajeOperacion,type EstadoAlta} from "@/lib/errores-operacion";
 import {autorizarOperacionServicio} from "@/lib/validaciones-prepiloto";
 import {esRolKCJ,validarCambioRolPrincipal,validarBajaAdministrativa,validarVinculosRol,validacionReactivacion,motivoAdmin} from "@/lib/superadmin-policy";
 import {ADMIN_PRINCIPAL_SINGLETON,bloquearCambioCuentaPrincipal} from "@/lib/administrador-principal";
@@ -94,9 +97,10 @@ export async function crearTrabajador(form:FormData){
  validarLicenciaColaborador(license,licenseCategory,licenseExpires,licenseIssuedAt);
  const birthDate=validarNacimiento(String(form.get("birthDate")??""));
  const crearAcceso=flag(form,"crearAcceso"),esPropietario=flag(form,"esPropietario");
- if(esPropietario&&u.role!=="ADMIN")throw new Error("Solo Centro de Control puede confirmar la titularidad vehicular.");
+ const esAdmin=(await rolesSesion(u)).includes("ADMIN");
+ if(esPropietario&&!esAdmin)throw new Error("Solo Centro de Control puede confirmar la titularidad vehicular.");
  if(esPropietario)dniCuentaInicial(document);
- validarAltaConAcceso(crearAcceso,u.role==="ADMIN");
+ validarAltaConAcceso(crearAcceso,esAdmin);
  if(crearAcceso)dniCuentaInicial(document);
  await prisma.$transaction(async tx=>{
   const catalog=await tx.workArea.findMany({where:{active:true},select:{name:true}});
@@ -121,7 +125,7 @@ export async function crearTrabajador(form:FormData){
    await tx.auditLog.create({data:{userId:u.id,entity:"User",entityId:nuevo.id,action:"ALTA_INTEGRADA_DNI",payload:{workerId:p.id,areaPrincipal:areas.area,areaSecundaria:areas.secondaryArea,rolInicial:acceso.principal,rolesAdicionales:acceso.adicionales}}});
   }
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
- change();redirect(crearAcceso?"/dashboard/personal?registro=cuenta":"/dashboard/personal?registro=ficha");
+ change();
 }
 /** Centro de Control configura los nombres de las áreas sin crear nuevos roles del sistema. */
 export async function crearAreaTrabajo(form:FormData){
@@ -222,6 +226,23 @@ export async function crearCuenta(form:FormData){
   const a=await tx.user.create({data:{login,displayName,role,passwordHash:passwordHash(password),workerId,ownerId,mustChangePassword:false}});
   await tx.auditLog.create({data:{userId:actor.id,entity:"User",entityId:a.id,action:"CREAR_CUENTA_ESPECIAL"}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
+}
+/** Alta con resultado explícito para evitar que errores previstos derriben el dashboard. */
+async function resultadoAlta(operacion:string,accion:()=>Promise<void>):Promise<EstadoAlta>{
+ try{await accion();return {ok:true,message:"Registro guardado correctamente."};}
+ catch(error:unknown){const reference=randomUUID();console.error("[KCJ_ALTA]",{operacion,reference,codigo:codigoOperacion(error)});return {ok:false,message:mensajeOperacion(error),reference};}
+}
+export async function registrarColaboradorSeguro(form:FormData):Promise<EstadoAlta>{
+ await requireRole("ADMIN","RRHH");
+ return resultadoAlta("COLABORADOR",()=>crearTrabajador(form));
+}
+export async function activarCuentaSegura(form:FormData):Promise<EstadoAlta>{
+ await requireRole("ADMIN");
+ return resultadoAlta("CUENTA_LABORAL",()=>crearCuentaDesdeFicha(form));
+}
+export async function crearCuentaSegura(form:FormData):Promise<EstadoAlta>{
+ await requireRole("ADMIN");
+ return resultadoAlta("CUENTA_ESPECIAL",()=>crearCuenta(form));
 }
 /** ADMIN establece una nueva clave para otra cuenta; no ve ni recupera la anterior. */
 export async function restablecerContrasena(form:FormData){
@@ -352,7 +373,26 @@ export async function desvincularUnidadPropietario(form:FormData){
   await tx.auditLog.create({data:{userId:u.id,entity:"Vehicle",entityId:vehicleId,action:"DESVINCULAR_PROPIETARIO",payload:{ownerId,reason}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
-export async function crearVehiculo(form:FormData){const u=await requireRole("ADMIN","OPERACIONES","JEFE_OPERACIONES");const ownerId=optionalField(form,"ownerId");const v=await prisma.vehicle.create({data:{code:uniforme(field(form,"code",2,30)),plate:uniforme(field(form,"plate",5,12)),type:validarTipoUnidadKCJ(field(form,"type",3,50)),make:uniformeOpcional(optionalField(form,"make")),model:uniformeOpcional(optionalField(form,"model")),year:form.get("year")?enteroOperativo(numberField(form,"year",1980,2100),1980,2100):null,color:uniformeOpcional(optionalField(form,"color",50)),mineCode:optionalField(form,"mineCode",50),ownerId}});await log(u.id,"Vehicle",v.id,"CREAR");change();}
+export async function crearVehiculo(form:FormData):Promise<EstadoAlta>{
+ const u=await requireRole("ADMIN","OPERACIONES","JEFE_OPERACIONES");
+ const reference=randomUUID();
+ try{
+  const plate=placaRegistro(field(form,"plate",1,40)),ownerId=optionalField(form,"ownerId");
+  const data={code:`TEC-${randomUUID().toUpperCase()}`,plate,type:validarTipoUnidadKCJ(field(form,"type",3,50)),make:uniformeOpcional(optionalField(form,"make")),model:uniformeOpcional(optionalField(form,"model")),year:optionalField(form,"year")?enteroOperativo(numberField(form,"year",1980,2100),1980,2100):null,color:uniformeOpcional(optionalField(form,"color",50)),mineCode:uniformeOpcional(optionalField(form,"mineCode",50)),ownerId};
+  await prisma.$transaction(async tx=>{
+   const indexes=await tx.$queryRaw<{ready:boolean}[]>`SELECT EXISTS (SELECT 1 FROM pg_index i WHERE i.indexrelid=to_regclass('"Vehicle_plate_normalizada_key"') AND i.indrelid=to_regclass('"Vehicle"') AND i.indisvalid AND i.indisunique) AS ready`;
+   if(!indexes[0]?.ready)throw new Error('Protección de placa única pendiente. TI debe aplicar y verificar la migración antes de registrar unidades.');
+   const existing=await tx.$queryRaw<{id:string}[]>`SELECT "id" FROM "Vehicle" WHERE kcj_clave_placa("plate")=${clavePlaca(plate)} LIMIT 1`;
+   if(existing.length)throw new Error('Ya existe una unidad con esa placa, activa o inactiva. Consulta su ficha; no registres otra.');
+   if(ownerId&&!await tx.owner.findUnique({where:{id:ownerId},select:{id:true}}))throw new Error('El propietario seleccionado no existe.');
+   const v=await tx.vehicle.create({data,select:{id:true}});
+   await tx.auditLog.create({data:{userId:u.id,entity:"Vehicle",entityId:v.id,action:"CREAR"}});
+  });
+ }catch(error){console.error('[KCJ alta vehicular]',{reference,code:codigoOperacion(error)});return {ok:false,reference,message:codigoOperacion(error)==='P2002'?'Ya existe una identificación vehicular coincidente. Consulta el padrón antes de repetir.':mensajeOperacion(error)};}
+ // Una falla de revalidación posterior no convierte un alta confirmada en un alta fallida.
+ try{change();}catch(error){console.error('[KCJ refresco vehicular]',{reference,code:codigoOperacion(error)});}
+ return {ok:true,message:'Unidad registrada correctamente. Consulta su ficha en Flota; el registro no acredita disponibilidad.'};
+}
 export async function registrarDocumento(form:FormData){
  const u=await requireRole("ADMIN","OPERACIONES","JEFE_OPERACIONES");
  const kind=field(form,"kind"),vehicleId=field(form,"vehicleId"),evidenceKey=optionalField(form,"evidenceKey",400);

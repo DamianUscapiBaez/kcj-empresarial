@@ -1,5 +1,6 @@
 "use server";
-import {randomBytes} from "node:crypto";
+import {codigoOperacion,mensajeOperacion} from "@/lib/errores-operacion";
+import {randomUUID,randomBytes} from "node:crypto";
 import {revalidatePath} from "next/cache";
 import {prisma} from "@/lib/prisma";
 import {requireRole} from "@/lib/auth";
@@ -50,7 +51,7 @@ async function accesoSeguro(_prev:EstadoAccesoPropietario,form:FormData,modo:"CR
   },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
   revalidatePath("/dashboard/propietarios");
   return {ok:true,message:resultado.linked?"Perfil de proveedor vinculado a la cuenta laboral existente. Conserva su contraseña.":modo==="CREAR"?"Cuenta creada. Entrega la clave temporal únicamente al propietario.":"Clave restablecida. Se cerraron las sesiones anteriores.",login:resultado.login,temporaryPassword:resultado.linked?"":temporal};
- } catch(error){return fallo(error instanceof Error?error.message:"No se completó la operación. Revisa el estado del servidor.");}
+ } catch(error){const reference=randomUUID();console.error("[KCJ_ALTA_PROPIETARIO]",{modo,reference,codigo:codigoOperacion(error)});return fallo(`${mensajeOperacion(error)} Referencia para TI: ${reference}`);}
 }
 export async function crearAccesoPropietario(estado:EstadoAccesoPropietario,form:FormData){return accesoSeguro(estado,form,"CREAR");}
 export async function restablecerAccesoPropietario(estado:EstadoAccesoPropietario,form:FormData){return accesoSeguro(estado,form,"RESTABLECER");}

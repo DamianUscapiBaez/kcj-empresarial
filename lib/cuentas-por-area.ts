@@ -17,7 +17,7 @@ export function nombreNormalizado(value:string):string{
 }
 export function rolesDesdeAreas(areas:AreasColaborador):{principal:string;adicionales:string[]}{
  const administrativas=[areas.area,areas.secondaryArea].filter((x):x is string=>Boolean(x)&&x!.trim().toLocaleLowerCase("es-PE")!=="conductor");
- const inicial=administrativas.map(x=>AREA_ROL[x.trim().toLocaleLowerCase("es-PE")]??"COLABORADOR");
+ const inicial=administrativas.map(x=>Object.hasOwn(AREA_ROL,x.trim().toLocaleLowerCase("es-PE"))?AREA_ROL[x.trim().toLocaleLowerCase("es-PE")]:"COLABORADOR");
  const principal=inicial[0]??"CONDUCTOR";
  const adicionales=[...new Set([...inicial.slice(1),...(tieneAreaConductor(areas)?["CONDUCTOR"]:[])])].filter(x=>x!==principal);
  return {principal,adicionales};

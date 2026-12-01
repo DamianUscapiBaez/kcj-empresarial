@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {useAltaSegura,MensajeAlta,type AccionAlta} from "./AltaSegura";
 import type {Option} from "@/components/ui/fields";
 
 type Action=(data:FormData)=>Promise<void>;
@@ -16,9 +17,10 @@ function AreaSelect({name,areas,value,onChange,optional=false,excluded}:{name:st
 function Intro({title,subtitle}:{title:string;subtitle:string}){return <div className="border-b border-kcj-border px-5 py-5 sm:px-6"><h2 className="kcj-card-heading">{title}</h2><p className="mt-1 text-xs leading-5 text-kcj-muted">{subtitle}</p></div>}
 function Submit({text,disabled=false}:{text:string;disabled?:boolean}){return <div className="flex justify-end border-t border-kcj-border kcj-colab-footer px-5 py-4 sm:px-6"><button className="btn" disabled={disabled} type="submit">{text}</button></div>}
 
-export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{action:Action;areas:Option[];puedeCrearAcceso?:boolean}){
+export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{action:AccionAlta;areas:Option[];puedeCrearAcceso?:boolean}){
  const [principal,setPrincipal]=useState("");const [secundaria,setSecundaria]=useState("");const [crearAcceso,setCrearAcceso]=useState(false);
- return <form className="card overflow-hidden !p-0" action={action}>
+ const alta=useAltaSegura(action,()=>{setPrincipal("");setSecundaria("");setCrearAcceso(false);});
+ return <form className="card overflow-hidden !p-0" onSubmit={alta.submit}>
   <Intro title="Registrar colaborador" subtitle="Una ficha por persona. Selecciona el área de trabajo principal y, solo si corresponde, una segunda área."/>
   <div className="grid gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6">
    <label className={label}>DNI / documento *<input className={input} name="document" minLength={6} maxLength={16} required autoComplete="off"/></label>
@@ -43,7 +45,8 @@ export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{
   </div>}
   <p className="px-5 pb-4 text-xs text-kcj-muted">La licencia puede registrarse incluso si el colaborador NO es conductor; no le otorga autorización para conducir vehículos de KCJ. Si la registras, completa categoría y vencimiento.</p>
   <p className="px-5 pb-4 text-xs text-kcj-muted">Las áreas determinan el trabajo; los privilegios especiales (como ADMIN o Jefatura) se autorizan por separado en Centro de Control, no por este formulario.</p>
-  <Submit text={crearAcceso?"Registrar colaborador y crear cuenta":"Registrar colaborador"} disabled={!areas.length}/>
+  <MensajeAlta estado={alta.estado} pending={alta.pending}/>
+  <Submit text={crearAcceso?"Registrar colaborador y crear cuenta":"Registrar colaborador"} disabled={!areas.length||alta.pending}/>
  </form>;
 }
 

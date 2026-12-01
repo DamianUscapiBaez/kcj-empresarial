@@ -1,3 +1,4 @@
+import {categoriesFor} from '@/lib/notificaciones-reglas';
 import {AlertaCharlaDiaria} from '@/components/dominio/AlertaCharlaDiaria';
 import {prisma} from '@/lib/prisma';
 import {cumpleHoy,hoyPeru} from '@/lib/cumpleanos-kcj';
@@ -82,6 +83,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
      </div>
      <div className="flex min-w-0 items-center gap-2">
       <ThemeToggle scope={user.id}/>
+      {(showMiCharla||categoriesFor(currentRoles).length>0)&&<Link href="/dashboard/notificaciones" aria-label="Centro de notificaciones" className="kcj-focus shrink-0 rounded-lg border border-kcj-border p-2 text-xs font-bold" title="Notificaciones">🔔 <span className="hidden sm:inline">Avisos</span></Link>}
       <div className="hidden min-w-0 text-right 2xl:block"><p className="truncate text-sm font-semibold text-slate-800">{user.role==="ADMIN"?"Centro de Control":user.displayName}</p><p className="text-xs text-[#56636F]">{panel==="conductor"?"Panel Conductor · KCJ CONNECT":panel.startsWith("area:")?`Panel de ${nombrePanel(panel)}`:user.role==="ADMIN"?`Administración principal · ${user.displayName}`:user.role.replaceAll("_"," ")}</p></div>
       <div title={user.displayName} className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-kcj-charcoal text-xs font-bold text-white sm:grid">{initials||"KC"}</div>
       {dual&&<Link href="/seleccionar-panel" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar área</Link>}

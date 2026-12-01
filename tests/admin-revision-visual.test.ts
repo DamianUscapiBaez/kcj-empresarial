@@ -33,9 +33,11 @@ test("ADMIN: comunicación diferencia publicación y destinatarios",()=>{
  assert.match(content,/Cada nueva versión requiere una confirmación independiente/);
 });
 test("ADMIN: Flota, Almacén, Personal y Aula explican sus acciones",()=>{
- for(const title of ["Registrar unidad","Registrar artículo","Crear curso"]){
+ for(const title of ["Registrar artículo","Crear curso"]){
   assert.ok((content+read("components/dominio/InventarioPanel.tsx")).includes(`submit="${title}"`),title);
  }
+ assert.match(read("components/dominio/AltaVehiculoForm.tsx"),/>Registrar unidad<\/button>/);
+ assert.match(content,/<AltaVehiculoForm action=\{op.crearVehiculo\}/);
  assert.match(read("components/dominio/FormulariosColaborador.tsx"),/Registrar colaborador/);
  assert.match(read("app/dashboard/ficha-vehicular/[id]/page.tsx"),/Agregar nueva versión de documento vehicular/);
 });

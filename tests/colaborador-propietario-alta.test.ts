@@ -21,7 +21,7 @@ test('Propietario y conductor conservan aislamiento de panel',()=>{
 test('Conexión estática del alta, ficha, auditoría y temas',()=>{
  const read=(p:string)=>readFileSync(p,'utf8');const code=read('app/actions-operativas.ts');const ui=read('components/dominio/FormulariosColaborador.tsx');
  assert.match(ui,/name="birthDate"/);assert.match(ui,/name="esPropietario"/);assert.match(ui,/kcj-colab-footer/);
- assert.match(code,/esPropietario&&u.role!=="ADMIN"/);assert.match(code,/VINCULAR_PROPIETARIO_COLABORADOR/);assert.match(code,/REUTILIZAR_CUENTA_PROPIETARIO_LABORAL/);
+ assert.match(code,/esAdmin=\(await rolesSesion\(u\)\)\.includes\("ADMIN"\)/);assert.match(code,/esPropietario&&!esAdmin/);assert.match(code,/VINCULAR_PROPIETARIO_COLABORADOR/);assert.match(code,/REUTILIZAR_CUENTA_PROPIETARIO_LABORAL/);
  assert.match(read('app/dashboard/ficha-colaborador/[id]/page.tsx'),/action=\{vincularPropietarioDesdeColaborador\}/);
  assert.match(read('app/globals.css'),/\.kcj-colab-panel \{ background:var\(--kcj-subtle\)/);
 });

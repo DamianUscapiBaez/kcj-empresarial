@@ -29,7 +29,7 @@ export async function dailyPauseReport(day:string):Promise<{day:string;rows:Dail
  if(!ids.length)return {day,rows:[],total:0,working:0,resting:0,withPauses:0,withoutPauses:0};
  const [rosters,services,pauses]=await Promise.all([
   prisma.roster.findMany({where:{workerId:{in:ids},status:"PUBLICADO",startsAt:{lt:end},endsAt:{gt:start}},select:{workerId:true,kind:true,startsAt:true,endsAt:true}}),
-  prisma.service.findMany({where:{workerId:{in:ids},startsAt:{lt:end},endsAt:{gt:start},status:{not:"CANCELADO"}},include:{vehicle:{select:{code:true,plate:true}}},orderBy:{startsAt:"desc"}}),
+  prisma.service.findMany({where:{workerId:{in:ids},startsAt:{lt:end},endsAt:{gt:start},status:{not:"CANCELADO"}},include:{vehicle:{select:{mineCode:true,plate:true}}},orderBy:{startsAt:"desc"}}),
   prisma.activePause.findMany({where:{workerId:{in:ids},createdAt:{gte:start,lt:end}},orderBy:{createdAt:"asc"},select:{id:true,workerId:true,createdAt:true,status:true,startedAt:true,dueAt:true,completedAt:true,plannedMinutes:true,missedReason:true,evidenceKey:true,unitCode:true,plate:true,serviceCode:true}}),
  ]);
  const rows=drivers.map(worker=>{
@@ -41,7 +41,7 @@ export async function dailyPauseReport(day:string):Promise<{day:string;rows:Dail
   const svc=services.find(s=>s.workerId===worker.id);
   const latest=[...own].reverse().find(p=>!!p.serviceCode)??own[own.length-1];
   return {workerId:worker.id,document:worker.document,name:worker.name,situation,
-   unitCode:latest?.unitCode??svc?.vehicle?.code??null,plate:latest?.plate??svc?.vehicle?.plate??null,serviceCode:latest?.serviceCode??svc?.code??null,
+   unitCode:latest?.unitCode??svc?.vehicle?.mineCode??null,plate:latest?.plate??svc?.vehicle?.plate??null,serviceCode:latest?.serviceCode??svc?.code??null,
    pauses:own,state:pauseState(situation,own)} satisfies DailyPauseRow;
  });
  return {day,rows,total:rows.length,working:rows.filter(r=>["TRABAJANDO","TRABAJO_Y_DESCANSO"].includes(r.situation)).length,resting:rows.filter(r=>r.situation==="DESCANSANDO").length,withPauses:rows.filter(r=>r.pauses.some(p=>p.status==="FINALIZADA")).length,withoutPauses:rows.filter(r=>["TRABAJANDO","TRABAJO_Y_DESCANSO"].includes(r.situation)&&r.state==="SIN_REGISTRO").length};

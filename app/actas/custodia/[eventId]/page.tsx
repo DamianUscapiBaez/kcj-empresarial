@@ -17,7 +17,7 @@ export default async function ActaCustodia({params}:{params:Promise<{eventId:str
  if(!tieneRol(user,"ADMIN","OPERACIONES","JEFE_OPERACIONES","MANTENIMIENTO","SSOMA"))notFound();
  const {eventId}=await params;
  const acta=await prisma.custodyEvent.findUnique({where:{id:eventId},include:{
-  vehicle:{select:{id:true,code:true,plate:true,type:true,make:true,model:true}},
+  vehicle:{select:{id:true,mineCode:true,plate:true,type:true,make:true,model:true}},
   items:{orderBy:[{label:"asc"},{itemCode:"asc"}],include:{photos:{orderBy:{createdAt:"asc"}}}},
   signatures:true
  }});
@@ -41,7 +41,7 @@ export default async function ActaCustodia({params}:{params:Promise<{eventId:str
     <div className="text-right"><h1 className="text-xl font-black uppercase leading-7">Acta de {acta.kind==="ENTREGA"?"entrega":"recepción"}</h1><p className="text-xs">Código interno: {acta.id}</p><p className="text-sm font-semibold">{fecha(acta.at)} · Hora de Perú</p></div>
    </header>
    <p className="my-4 rounded border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-950">Acta histórica del registro digital. Las firmas manuscritas en pantalla se conservan como evidencia de aceptación presencial; no son firmas digitales certificadas y no acreditan por sí solas la identidad del firmante.</p>
-   <section className="mb-5"><h2 className="mb-2 text-base font-bold">1. Identificación de la unidad</h2><div className="grid grid-cols-2 gap-x-5 gap-y-2 text-sm"><p><b>Código:</b> {acta.vehicle.code}</p><p><b>Placa:</b> {acta.vehicle.plate}</p><p><b>Tipo:</b> {acta.vehicle.type}</p><p><b>Marca / modelo:</b> {ver([acta.vehicle.make,acta.vehicle.model].filter(Boolean).join(" "))}</p><p><b>Odómetro:</b> {acta.odometerKm===null?"No registrado":`${acta.odometerKm.toLocaleString("es-PE")} km`}</p><p><b>Combustible:</b> {acta.fuelPercent===null?"No registrado":`${acta.fuelPercent}%`}</p></div></section>
+   <section className="mb-5"><h2 className="mb-2 text-base font-bold">1. Identificación de la unidad</h2><div className="grid grid-cols-2 gap-x-5 gap-y-2 text-sm"><p><b>Código Las Bambas:</b> {acta.vehicle.mineCode??"—"}</p><p><b>Placa:</b> {acta.vehicle.plate}</p><p><b>Tipo:</b> {acta.vehicle.type}</p><p><b>Marca / modelo:</b> {ver([acta.vehicle.make,acta.vehicle.model].filter(Boolean).join(" "))}</p><p><b>Odómetro:</b> {acta.odometerKm===null?"No registrado":`${acta.odometerKm.toLocaleString("es-PE")} km`}</p><p><b>Combustible:</b> {acta.fuelPercent===null?"No registrado":`${acta.fuelPercent}%`}</p></div></section>
    <section className="mb-5"><h2 className="mb-2 text-base font-bold">2. Responsables y situación</h2><div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2"><p><b>Empresa / tercero:</b> {acta.party}</p><p><b>Lugar:</b> {ver(acta.location)}</p><p><b>Quien entrega:</b> {ver(acta.senderName)}</p><p><b>Quien recibe:</b> {ver(acta.receiverName)}</p></div><p className="mt-2 whitespace-pre-wrap text-sm"><b>Observaciones generales:</b> {acta.condition}</p>{entregada&&<p className="mt-2 text-xs text-slate-700"><b>Acta de entrega relacionada:</b> {entregada.id} · {fecha(entregada.at)}</p>}</section>
    <section className="mb-5"><h2 className="mb-2 text-base font-bold">3. Inventario del acta (instantánea histórica)</h2>
     {acta.items.length===0?<p className="rounded border border-amber-300 p-3 text-sm">Acta anterior sin inventario por componente: requiere regularización supervisada. No se atribuyen cantidades.</p>:

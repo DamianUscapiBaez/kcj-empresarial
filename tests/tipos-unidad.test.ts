@@ -23,7 +23,8 @@ test("El servidor acepta solo los cuatro valores autorizados",()=>{
 test("El alta muestra selector obligatorio y comparte el catálogo con el servidor",()=>{
   const view=source("components/dominio/ContenidoModulo.tsx");
   const action=source("app/actions-operativas.ts");
-  assert.match(view,/field\("type",\s*"Tipo de unidad",\s*"select",\s*true,\s*TIPOS_UNIDAD_KCJ\.map/);
+  assert.match(view,/types=\{TIPOS_UNIDAD_KCJ\.map/);
+  assert.match(source("components/dominio/AltaVehiculoForm.tsx"),/<select[^>]*name="type" required/);
   assert.match(action,/type:validarTipoUnidadKCJ\(field\(form,"type",3,50\)\)/);
 });
 

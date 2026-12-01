@@ -38,7 +38,7 @@ test("ADMIN: reset verifica rol, audita cambio y revoca todas las sesiones",()=>
 });
 test("ADMIN: formularios de creación y reset con confirmación",()=>{
  const ui=read("components/dominio/ContenidoModulo.tsx");
- assert.match(ui,/action=\{op\.crearCuenta\}/);
+ assert.match(ui,/action=\{op\.crearCuentaSegura\}/);assert.match(read("app/actions-operativas.ts"),/resultadoAlta\("CUENTA_ESPECIAL",\(\)=>crearCuenta\(form\)\)/);
  const create=read("components/dominio/CrearCuentaForm.tsx");
  assert.match(create,/Crear cuenta especial con contraseña asignada/);
  assert.match(create,/name="confirmPassword"/);

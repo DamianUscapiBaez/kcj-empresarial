@@ -8,7 +8,7 @@ export const dynamic="force-dynamic";
 
 const headers={"Cache-Control":"no-store"};
 const requiredTables=["Worker","WorkArea"] as const;
-const requiredColumns=["id","name","document","area","secondaryArea","active","license","licenseExpires"] as const;
+const requiredColumns=["id","name","document","area","secondaryArea","active","license","licenseExpires","phone","licenseCategory","licenseIssuedAt","birthDate"] as const;
 const expectedMigration="20261121000700_areas_principal_segunda";
 
 type TableRow={table_name:string};
@@ -29,7 +29,7 @@ export async function GET(){
    prisma.$queryRaw<ColumnRow[]>`
     SELECT column_name FROM information_schema.columns
     WHERE table_schema=current_schema() AND table_name='Worker'
-      AND column_name IN ('id','name','document','area','secondaryArea','active','license','licenseExpires')`,
+      AND column_name IN ('id','name','document','area','secondaryArea','active','license','licenseExpires','phone','licenseCategory','licenseIssuedAt','birthDate')`,
   ]);
   const foundTables=new Set(tableRows.map(x=>x.table_name));
   const foundColumns=new Set(columnRows.map(x=>x.column_name));
@@ -50,7 +50,7 @@ export async function GET(){
 
   // Prisma consulta la misma combinación que la pantalla. No se devuelven filas de trabajadores.
   const probeResults=await Promise.allSettled([
-   prisma.worker.findMany({select:{id:true,name:true,document:true,area:true,secondaryArea:true,active:true,license:true,licenseExpires:true},take:1}),
+   prisma.worker.findMany({select:{id:true,name:true,document:true,area:true,secondaryArea:true,active:true,license:true,licenseExpires:true,phone:true,licenseCategory:true,licenseIssuedAt:true,birthDate:true},take:1}),
    prisma.workArea.findMany({select:{name:true},where:{active:true},take:1}),
   ]);
   const probes=probeResults.map((result,index)=>({

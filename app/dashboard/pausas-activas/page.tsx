@@ -40,7 +40,7 @@ export default async function PausasActivas({searchParams}:{searchParams:Promise
     <h2 className="kcj-card-heading">Registro de todos los conductores — {date}</h2>
     {data.rows.length===0?<p role="status" className="text-sm text-amber-800">No se encontraron conductores en la fecha consultada. Comprueba el padrón y las guardias publicadas; esto no confirma que se hayan realizado pausas.</p>:
     <div className="overflow-x-auto"><table className="w-full min-w-[1080px] border-collapse text-left text-xs">
-     <thead><tr className="border-b-2 border-kcj-border bg-slate-50">{["Conductor / DNI","Código unidad","Placa","Servicio","ROSTER","Fecha y hora","Duración","Estado y motivo","Foto"].map(h=><th key={h} scope="col" className="px-2 py-3 font-semibold">{h}</th>)}</tr></thead>
+     <thead><tr className="border-b-2 border-kcj-border bg-slate-50">{["Conductor / DNI","Código registrado","Placa","Servicio","ROSTER","Fecha y hora","Duración","Estado y motivo","Foto"].map(h=><th key={h} scope="col" className="px-2 py-3 font-semibold">{h}</th>)}</tr></thead>
      <tbody>{data.rows.flatMap(row=>(row.pauses.length?row.pauses:[null]).map((p,i)=>{
       const state=p?.status?labels[p.status]??p.status:labels[row.state]??row.state;
       const time=p?.startedAt?localDateTime(p.startedAt):p?.status==="NO_REALIZADA"?`Motivo comunicado: ${localDateTime(p.createdAt)}`: "—";
