@@ -17,6 +17,7 @@ import {severidadSSOMA,rolAltaColaborador,validarAltaConAcceso,enteroOperativo} 
 import {validarAreasTrabajo,nombreNuevaArea} from "@/lib/areas-trabajo";
 import {tieneAreaConductor,validarRolConductorEnFicha} from "@/lib/acceso-conductor-laboral";
 import {dniCuentaInicial,rolesDesdeAreas,nombreNormalizado,nombreEsPosibleDuplicado} from "@/lib/cuentas-por-area";
+import {validarTitularidadColaborador,validarCuentaPropietarioReutilizable} from "@/lib/colaborador-propietario";
 import {permitirVinculacion} from "@/lib/propietarios-kcj";
 import {validarContactoCelular,validarLicenciaColaborador} from "@/lib/licencia-colaborador";
 import {validarOrigenTareo,validarVinculoServicioTareo,motivoRegistroInterno} from "@/lib/tareo-kcj";
@@ -28,6 +29,7 @@ import {esRolKCJ,validarCambioRolPrincipal,validarBajaAdministrativa,validarVinc
 import {ADMIN_PRINCIPAL_SINGLETON,bloquearCambioCuentaPrincipal} from "@/lib/administrador-principal";
 import {tipoRoster,turnoRoster,requiereRRHH,validarPublicacionAusencia,validarCambioDiaRoster} from "@/lib/calendario-roster";
 import {validarNacimiento} from "@/lib/cumpleanos-kcj";
+import {ROLES_PLAN_ROSTER,ROLES_VALIDAR_ROSTER,ROLES_PUBLICAR_ROSTER,ROLES_REGISTRAR_ROSTER} from "@/lib/permisos-roster";
 const change=()=>revalidatePath("/dashboard", "layout");
 /** Guardia transaccional: comprueba la protección persistida antes de cada mutación administrativa. */
 async function exigirNoProtegida(tx:Prisma.TransactionClient,targetUserId:string){
@@ -36,6 +38,52 @@ async function exigirNoProtegida(tx:Prisma.TransactionClient,targetUserId:string
 }
 
 async function log(userId:string,entity:string,entityId:string,action:string,payload?:object){await prisma.auditLog.create({data:{userId,entity,entityId,action,payload}});}
+/** Reutiliza el catálogo existente. Solo se invoca desde operaciones ADMIN confirmadas. */
+async function prepararPropietarioColaborador(tx:Prisma.TransactionClient,actorId:string,w:{id:string;document:string;name:string;phone?:string|null}){
+ const document=dniCuentaInicial(w.document);
+ const existente=await tx.owner.findUnique({where:{document}});
+ if(existente)validarTitularidadColaborador(document,w.name,existente);
+ const owner=existente??await tx.owner.create({data:{document,name:w.name,contact:w.phone??null}});
+ if(!existente)await tx.auditLog.create({data:{userId:actorId,entity:"Owner",entityId:owner.id,action:"CREAR_PROPIETARIO_DESDE_COLABORADOR",payload:{workerId:w.id}}});
+ return owner;
+}
+async function concederPerfilPropietario(tx:Prisma.TransactionClient,actorId:string,accountId:string,ownerId:string,workerId:string){
+ await exigirNoProtegida(tx,accountId);
+ const account=await tx.user.findUniqueOrThrow({where:{id:accountId},select:{active:true,workerId:true,ownerId:true}});
+ if(!account.active||account.workerId!==workerId||(account.ownerId&&account.ownerId!==ownerId))throw new Error("Cuenta incompatible con la titularidad confirmada.");
+ if(await tx.user.count({where:{ownerId,id:{not:accountId}}}))throw new Error("El propietario tiene otra cuenta. Centro de Control debe conciliarla sin borrar historial.");
+ await tx.user.update({where:{id:accountId},data:{ownerId}});
+ await tx.userRoleGrant.upsert({where:{userId_role:{userId:accountId,role:"PROPIETARIO"}},create:{userId:accountId,role:"PROPIETARIO",grantedBy:actorId},update:{revokedAt:null,grantedAt:new Date(),grantedBy:actorId}});
+ await tx.session.updateMany({where:{userId:accountId,revokedAt:null},data:{revokedAt:new Date()}});
+ await tx.auditLog.create({data:{userId:actorId,entity:"User",entityId:accountId,action:"VINCULAR_PROPIETARIO_COLABORADOR",payload:{ownerId,workerId}}});
+}
+/** Alta desde ambas entradas, sin crear una segunda cuenta de un propietario existente. */
+async function reutilizarCuentaPropietario(tx:Prisma.TransactionClient,actorId:string,ownerId:string,workerId:string,name:string,acceso:{principal:string;adicionales:string[]}){
+ const accounts=await tx.user.findMany({where:{ownerId},include:{grants:{where:{revokedAt:null},select:{role:true}}}});
+ if(!accounts.length)return false;
+ if(accounts.length!==1)throw new Error("Hay varias cuentas de propietario. Requiere conciliación antes de continuar.");
+ const account=accounts[0];
+ const owner=await tx.owner.findUniqueOrThrow({where:{id:ownerId},select:{document:true}});
+ const otraCuentaDni=await tx.user.findUnique({where:{login:owner.document},select:{id:true}});
+ if(otraCuentaDni&&otraCuentaDni.id!==account.id)throw new Error("El DNI ya tiene otra cuenta. Requiere conciliación.");
+ validarCuentaPropietarioReutilizable(account);await exigirNoProtegida(tx,account.id);
+ await tx.user.update({where:{id:account.id},data:{workerId,displayName:name,role:acceso.principal as Role}});
+ for(const rol of acceso.adicionales)await tx.userRoleGrant.upsert({where:{userId_role:{userId:account.id,role:rol as Role}},create:{userId:account.id,role:rol as Role,grantedBy:actorId},update:{revokedAt:null,grantedBy:actorId,grantedAt:new Date()}});
+ await concederPerfilPropietario(tx,actorId,account.id,ownerId,workerId);
+ await tx.auditLog.create({data:{userId:actorId,entity:"User",entityId:account.id,action:"REUTILIZAR_CUENTA_PROPIETARIO_LABORAL",payload:{workerId,ownerId}}});
+ return true;
+}
+export async function vincularPropietarioDesdeColaborador(form:FormData){
+ const actor=await requireRole("ADMIN"),id=field(form,"workerId");
+ if(!flag(form,"esPropietario"))throw new Error("Confirma que el colaborador es propietario vehicular.");
+ await prisma.$transaction(async tx=>{
+  const w=await tx.worker.findUniqueOrThrow({where:{id},select:{id:true,document:true,name:true,phone:true,active:true,user:{select:{id:true,active:true}}}});
+  if(!w.active)throw new Error("La ficha laboral está inactiva.");
+  const owner=await prepararPropietarioColaborador(tx,actor.id,w);
+  if(w.user){await concederPerfilPropietario(tx,actor.id,w.user.id,owner.id,w.id);}
+  else await tx.auditLog.create({data:{userId:actor.id,entity:"Owner",entityId:owner.id,action:"TITULARIDAD_CONFIRMADA_SIN_CUENTA",payload:{workerId:id}}});
+ },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();revalidatePath(`/dashboard/ficha-colaborador/${id}`);
+}
 /** Personal: una sola ficha laboral; una segunda área es opcional. Los permisos se asignan aparte. */
 export async function crearTrabajador(form:FormData){
  const u=await requireRole("ADMIN","RRHH");
@@ -45,7 +93,9 @@ export async function crearTrabajador(form:FormData){
  const phone=validarContactoCelular(optionalField(form,"phone",22));
  validarLicenciaColaborador(license,licenseCategory,licenseExpires,licenseIssuedAt);
  const birthDate=validarNacimiento(String(form.get("birthDate")??""));
- const crearAcceso=flag(form,"crearAcceso");
+ const crearAcceso=flag(form,"crearAcceso"),esPropietario=flag(form,"esPropietario");
+ if(esPropietario&&u.role!=="ADMIN")throw new Error("Solo Centro de Control puede confirmar la titularidad vehicular.");
+ if(esPropietario)dniCuentaInicial(document);
  validarAltaConAcceso(crearAcceso,u.role==="ADMIN");
  if(crearAcceso)dniCuentaInicial(document);
  await prisma.$transaction(async tx=>{
@@ -57,12 +107,17 @@ export async function crearTrabajador(form:FormData){
   if(semejantes.some(x=>x.document!==document&&nombreEsPosibleDuplicado(x.name,name)))throw new Error("Ya existe un colaborador con el mismo nombre y otro documento. Verifica la identidad antes de continuar para evitar duplicados.");
   const p=await tx.worker.create({data:{document,name,job:"Sin especificar",...areas,license,licenseCategory,licenseIssuedAt,licenseExpires,phone,birthDate}});
   await tx.auditLog.create({data:{userId:u.id,entity:"Worker",entityId:p.id,action:"REGISTRAR_COLABORADOR",payload:{areaPrincipal:areas.area,areaSecundaria:areas.secondaryArea}}});
+  const owner=esPropietario?await prepararPropietarioColaborador(tx,u.id,p):null;
   if(crearAcceso){
    const dni=dniCuentaInicial(document);
-   if(await tx.user.findUnique({where:{login:dni},select:{id:true}}))throw new Error("Ya existe una cuenta con ese DNI. No se creó otra cuenta.");
    const acceso=rolesDesdeAreas(areas);
+   if(owner&&await reutilizarCuentaPropietario(tx,u.id,owner.id,p.id,name,acceso))return;
+   if(await tx.user.findUnique({where:{login:dni},select:{id:true}}))throw new Error("Ya existe una cuenta con ese DNI. No se creó otra cuenta.");
+   const ownerExistente=owner??await tx.owner.findUnique({where:{document:dni},select:{id:true}});
+   if(ownerExistente&&await tx.user.count({where:{ownerId:ownerExistente.id}}))throw new Error("Existe una cuenta de propietario para este DNI. Confirma la titularidad para reutilizarla; no se creará otra cuenta.");
    const nuevo=await tx.user.create({data:{workerId:p.id,login:dni,displayName:name,role:acceso.principal as Role,passwordHash:passwordHash(dni),mustChangePassword:false}});
    for(const rol of acceso.adicionales)await tx.userRoleGrant.create({data:{userId:nuevo.id,role:rol as Role,grantedBy:u.id}});
+   if(owner)await concederPerfilPropietario(tx,u.id,nuevo.id,owner.id,p.id);
    await tx.auditLog.create({data:{userId:u.id,entity:"User",entityId:nuevo.id,action:"ALTA_INTEGRADA_DNI",payload:{workerId:p.id,areaPrincipal:areas.area,areaSecundaria:areas.secondaryArea,rolInicial:acceso.principal,rolesAdicionales:acceso.adicionales}}});
   }
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
@@ -129,14 +184,19 @@ export async function eliminarColaboradorSinHistorial(form:FormData){
 export async function crearCuentaDesdeFicha(form:FormData){
  const actor=await requireRole("ADMIN"),workerId=field(form,"workerId");
  await prisma.$transaction(async tx=>{
-  const w=await tx.worker.findUniqueOrThrow({where:{id:workerId},select:{document:true,name:true,active:true,area:true,secondaryArea:true,user:{select:{id:true}}}});
+  const w=await tx.worker.findUniqueOrThrow({where:{id:workerId},select:{id:true,document:true,name:true,phone:true,active:true,area:true,secondaryArea:true,user:{select:{id:true}}}});
   if(!w.active)throw new Error("No se puede crear acceso para una ficha laboral inactiva.");
   if(w.user)throw new Error("El colaborador ya tiene cuenta. No la dupliques.");
   const dni=dniCuentaInicial(w.document);
-  if(await tx.user.findUnique({where:{login:dni},select:{id:true}}))throw new Error("Ya existe una cuenta con este DNI.");
   const roles=rolesDesdeAreas(w);
+  const owner=flag(form,"esPropietario")?await prepararPropietarioColaborador(tx,actor.id,w):null;
+  if(owner&&await reutilizarCuentaPropietario(tx,actor.id,owner.id,workerId,w.name,roles))return;
+  if(await tx.user.findUnique({where:{login:dni},select:{id:true}}))throw new Error("Ya existe una cuenta con este DNI.");
+  const ownerExistente=owner??await tx.owner.findUnique({where:{document:dni},select:{id:true}});
+  if(ownerExistente&&await tx.user.count({where:{ownerId:ownerExistente.id}}))throw new Error("Ya existe una cuenta de propietario. Confirma titularidad para reutilizarla sin duplicar acceso.");
   const nuevo=await tx.user.create({data:{workerId,login:dni,displayName:w.name,role:roles.principal as Role,passwordHash:passwordHash(dni),mustChangePassword:false}});
   for(const r of roles.adicionales)await tx.userRoleGrant.create({data:{userId:nuevo.id,role:r as Role,grantedBy:actor.id}});
+  if(owner)await concederPerfilPropietario(tx,actor.id,nuevo.id,owner.id,workerId);
   await tx.auditLog.create({data:{userId:actor.id,entity:"User",entityId:nuevo.id,action:"ALTA_CUENTA_DNI_DESDE_FICHA",payload:{workerId,roles}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
@@ -347,9 +407,9 @@ export async function registrarAptitud(form:FormData){const u=await requireRole(
   await tx.auditLog.create({data:{userId:u.id,entity:"MedicalFitness",entityId:v.id,action:"ACTUALIZAR_APTITUD",payload:{workerId,status,validUntil:v.validUntil.toISOString(),previous:previous?{status:previous.status,validUntil:previous.validUntil.toISOString(),reviewedBy:previous.reviewedBy,reviewedAt:previous.reviewedAt.toISOString()}:null}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();}
 export async function crearRoster(form:FormData){
- const u=await requireRole("OPERACIONES","JEFE_OPERACIONES","RRHH"),workerId=field(form,"workerId");
+ const u=await requireRole(...ROLES_REGISTRAR_ROSTER),workerId=field(form,"workerId");
  const kind=tipoRoster(field(form,"kind")),shift=turnoRoster(kind,optionalField(form,"shift",20));
- if(!requiereRRHH(kind))await requireRole("OPERACIONES","JEFE_OPERACIONES");
+ if(!requiereRRHH(kind))await requireRole(...ROLES_PLAN_ROSTER);
  const startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");
  if(!validInterval({startsAt,endsAt}))throw new Error("Intervalo incorrecto");
  const reason=optionalField(form,"reason",500),absenceReference=optionalField(form,"absenceReference",160),replacesRosterId=optionalField(form,"replacesRosterId",100);
@@ -366,14 +426,14 @@ export async function crearRoster(form:FormData){
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
 export async function validarAusenciaRoster(form:FormData){
- const u=await requireRole("RRHH"),id=field(form,"id");
+ const u=await requireRole(...ROLES_VALIDAR_ROSTER),id=field(form,"id");
  await prisma.$transaction(async tx=>{const r=await tx.roster.findUniqueOrThrow({where:{id}});if(r.status!=="BORRADOR"||!requiereRRHH(r.kind)||!r.reason||!r.absenceReference)throw new Error("Solo se validan ausencias documentadas en borrador.");
  await tx.roster.update({where:{id},data:{reviewedByHR:u.id,reviewedAtHR:new Date()}});await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:id,action:"VALIDAR_AUSENCIA_RRHH",payload:{version:r.version,reference:r.absenceReference}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
 /** Corrige borradores y conserva los valores anteriores. Publicados: no alterar silenciosamente. */
 export async function editarBorradorRoster(form:FormData){
- const u=await requireRole("OPERACIONES","JEFE_OPERACIONES"),id=field(form,"id"),reason=field(form,"changeReason",10,500),startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Intervalo incorrecto");
+ const u=await requireRole(...ROLES_PLAN_ROSTER),id=field(form,"id"),reason=field(form,"changeReason",10,500),startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Intervalo incorrecto");
  await prisma.$transaction(async tx=>{const r=await tx.roster.findUniqueOrThrow({where:{id}});if(r.status!=="BORRADOR")throw new Error("Una programación publicada requiere rectificación formal.");const shift=turnoRoster(r.kind,optionalField(form,"shift",20));
  if(await tx.roster.findFirst({where:{id:{notIn:[id,...(r.replacesRosterId?[r.replacesRosterId]:[])]},workerId:r.workerId,status:{not:"SUPERADO"},startsAt:{lt:endsAt},endsAt:{gt:startsAt}}}))throw new Error("Cruce de horarios.");
  await tx.roster.update({where:{id},data:{startsAt,endsAt,shift,plannedCivilDay:null,cycleDay:null,descentOnLastWorkDay:false,ascentOnLastRestDay:false,version:{increment:1},reviewedAtHR:null,reviewedByHR:null}});
@@ -382,7 +442,7 @@ export async function editarBorradorRoster(form:FormData){
 }
 /** Modifica trabajo/descanso con control de versión; nunca modifica asistencia ni tareo. */
 export async function modificarDiaRoster(form:FormData){
- const u=await requireRole("OPERACIONES","JEFE_OPERACIONES"),id=field(form,"id"),expectedVersion=numberField(form,"expectedVersion",1),kind=tipoRoster(field(form,"kind")),shift=turnoRoster(kind,optionalField(form,"shift",20)),startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt"),reason=field(form,"changeReason",10,500);
+ const u=await requireRole(...ROLES_PLAN_ROSTER),id=field(form,"id"),expectedVersion=numberField(form,"expectedVersion",1),kind=tipoRoster(field(form,"kind")),shift=turnoRoster(kind,optionalField(form,"shift",20)),startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt"),reason=field(form,"changeReason",10,500);
  await prisma.$transaction(async tx=>{
   const r=await tx.roster.findUniqueOrThrow({where:{id}}),now=new Date();
   validarCambioDiaRoster(r,expectedVersion,kind,startsAt,endsAt,now);
@@ -400,7 +460,7 @@ export async function modificarDiaRoster(form:FormData){
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
 export async function publicarRoster(form:FormData){
- const u=await requireRole("JEFE_OPERACIONES"),id=field(form,"id");
+ const u=await requireRole(...ROLES_PUBLICAR_ROSTER),id=field(form,"id");
  await prisma.$transaction(async tx=>{
   const r=await tx.roster.findUniqueOrThrow({where:{id}});
   if(r.status!=="BORRADOR")throw new Error("El ROSTER ya fue publicado o no está en borrador");

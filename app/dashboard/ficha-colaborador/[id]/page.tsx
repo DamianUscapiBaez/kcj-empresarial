@@ -8,7 +8,7 @@ import {rolesParaPanel} from "@/lib/paneles-kcj";
 import {canAccess} from "@/lib/modulos";
 import {errorEstructuraPrisma} from "@/lib/colaboradores-compat";
 import {DataTable} from "@/components/ui/fields";
-import {actualizarDatosContactoLicencia} from "@/app/actions-operativas";
+import {vincularPropietarioDesdeColaborador,actualizarDatosContactoLicencia} from "@/app/actions-operativas";
 import {CATEGORIAS_LICENCIA_KCJ} from "@/lib/licencia-colaborador";
 
 const fmt=(date:Date|null|undefined)=>date?new Intl.DateTimeFormat("es-PE",{dateStyle:"medium",timeZone:"America/Lima"}).format(date):"—";
@@ -52,11 +52,13 @@ export default async function FichaColaborador({params}:{params:Promise<{id:stri
  const verNacimiento=permisos.some(r=>r==='ADMIN'||r==='RRHH');
  let nacimiento:Date|null=null;let nacimientoDisponible=true;
  if(verNacimiento){try{nacimiento=(await prisma.worker.findUnique({where:{id},select:{birthDate:true}}))?.birthDate??null;}catch(e){if(!errorEstructuraPrisma(e))throw e;nacimientoDisponible=false;}}
+ const verPropietario=permisos.includes("ADMIN");
+ const ownerFicha=verPropietario?await prisma.owner.findUnique({where:{document:colaborador.document},select:{id:true,name:true,_count:{select:{vehicles:true}}}}):null;
  const verHomologacion=canAccess(permisos,"homologacion");
  const verRoster=canAccess(permisos,"roster");
  const [cuenta,certificaciones,guardias]=await Promise.all([
   permisos.includes("ADMIN")
-   ?prisma.user.findUnique({where:{workerId:id},select:{login:true,active:true,role:true}})
+   ?prisma.user.findUnique({where:{workerId:id},select:{login:true,active:true,role:true,ownerId:true,grants:{where:{revokedAt:null,role:"PROPIETARIO"},select:{role:true}}}})
    :Promise.resolve(null),
   verHomologacion?prisma.clearance.findMany({where:{workerId:id,kind:{in:["CONDUCTOR_MINA","CURSO_EXTERNO"]}},select:{id:true,kind:true,scope:true,reference:true,validUntil:true,verified:true},orderBy:{createdAt:"desc"},take:30}):Promise.resolve([]),
   verRoster?prisma.roster.findMany({where:{workerId:id},select:{id:true,kind:true,startsAt:true,endsAt:true,status:true},orderBy:{startsAt:"desc"},take:20}):Promise.resolve([])
@@ -71,6 +73,11 @@ export default async function FichaColaborador({params}:{params:Promise<{id:stri
    <h1 className="text-2xl font-black text-kcj-charcoal">{colaborador.name}</h1>
    <p className="text-sm text-slate-600">DNI {colaborador.document} · {colaborador.area}</p>
   </header>
+  {verPropietario&&<section className="card space-y-3"><h2 className="font-bold">Propietario vehicular</h2>
+   {ownerFicha?<p>Ficha de propietario: {ownerFicha.name} · {ownerFicha._count.vehicles} unidades vinculadas.</p>:<p>No hay ficha de propietario con este documento.</p>}
+   {cuenta?.ownerId&&cuenta.grants.length>0&&cuenta.ownerId===ownerFicha?.id?<p>Perfil de propietario vinculado a su cuenta laboral.</p>:colaborador.active&&<form action={vincularPropietarioDesdeColaborador} className="kcj-colab-panel space-y-3 rounded-xl border p-3"><input type="hidden" name="workerId" value={id}/><label className="flex items-start gap-3"><input type="checkbox" name="esPropietario" required className="mt-1 h-4 w-4 accent-kcj-red"/>Confirmo que este colaborador es propietario vehicular.</label><p className="text-xs text-kcj-muted">{cuenta?"Se utilizará su misma cuenta; no se modificará su contraseña.":"Se registra la titularidad. Al habilitar el acceso, marca también la opción de propietario en Centro de Control."}</p><button className="btn">Confirmar titularidad y vincular</button></form>}
+   <Link href="/dashboard/propietarios" className="text-sm font-semibold underline">Consultar propietarios y unidades</Link>
+  </section>}
   {verNacimiento&&<section className="card space-y-3"><h2 className="font-bold">Fecha de nacimiento</h2>{nacimientoDisponible?<form action={actualizarNacimiento} className="grid gap-3 sm:grid-cols-2"><input type="hidden" name="id" value={id}/><label>Fecha de nacimiento<input className="input" type="date" name="birthDate" defaultValue={nacimiento?.toISOString().slice(0,10)??''}/></label><label>Motivo de actualización<input className="input" name="reason" minLength={5} required/></label><button className="btn">Guardar fecha de nacimiento</button></form>:<p>Fecha de nacimiento no disponible: migración pendiente.</p>}</section>}
   <section className="card space-y-3">
    <h2 className="text-lg font-black text-kcj-charcoal">Datos laborales</h2>

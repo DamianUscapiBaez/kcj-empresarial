@@ -1,0 +1,60 @@
+"""Ilustraciones vectoriales de situaciones concretas, sin títulos ni texto incrustado.
+Se reutiliza el personaje original únicamente como parte de las escenas. No reemplaza el banco.
+Ejecutar desde raíz con Pillow y CairoSVG. Se vincula por hash de título y contenido.
+"""
+from PIL import Image, ImageDraw
+import cairosvg, json, hashlib, io
+from pathlib import Path
+root=Path('public/assets/charlas/escenas'); root.mkdir(parents=True,exist_ok=True)
+# Recorte del personaje original, con contorno manual a partir de la imagen fuente.
+mascot=Image.open('public/assets/personaje-kcj-seguridad.png').convert('RGBA')
+coords=[(110,207),(107,200),(113,182),(120,162),(131,147),(147,137),(164,129),(181,132),(190,137),(204,146),(217,163),(225,183),(230,202),(222,210),(216,227),(220,240),(213,258),(200,270),(208,280),(218,290),(230,318),(234,343),(231,349),(236,368),(227,385),(210,388),(210,404),(211,421),(208,436),(217,448),(224,463),(220,475),(198,479),(176,475),(176,455),(175,434),(173,401),(167,401),(162,428),(161,446),(164,462),(153,474),(122,475),(117,466),(123,451),(130,436),(131,415),(133,388),(119,388),(105,380),(104,365),(108,349),(111,328),(120,300),(132,282),(143,274),(130,262),(121,250),(118,240),(122,222),(116,210)]
+mask=Image.new('L',mascot.size,0); ImageDraw.Draw(mask).polygon([(round(x*mascot.width/333),round(y*mascot.height/500)) for x,y in coords],fill=255);mascot.putalpha(mask);mascot=mascot.crop(mask.getbbox())
+C='#29414d'; S='#677e8c'; R='#b43f36'; Y='#efb955'; G='#34745b'; W='#e8edf0'
+def rect(x,y,w,h,f,rx=0,stroke='none',sw=0):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{f}" stroke="{stroke}" stroke-width="{sw}"/>'
+def circle(x,y,r,f,stroke='none',sw=0):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{f}" stroke="{stroke}" stroke-width="{sw}"/>'
+def path(d,f='none',s=C,w=4):return f'<path d="{d}" fill="{f}" stroke="{s}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+def line(x,y,X,Y,s=C,w=5):return path(f'M{x} {y} L{X} {Y}','none',s,w)
+def person(x,y,color=G):return circle(x,y,15,'#ca9472')+path(f'M{x-19} {y+61} V{y+28} Q{x} {y+11} {x+19} {y+28} V{y+61}',color,C,2)+line(x-9,y+60,x-12,y+93,C,10)+line(x+9,y+60,x+12,y+93,C,10)
+def road():return rect(0,0,960,540,'#d9e7e9')+path('M0 220 L180 55 L360 190 L510 60 L720 230 L850 90 L960 165 V330 H0Z','#9caaa8','none',0)+path('M0 285 Q200 250 410 300 T960 275 V540 H0Z','#b9b9a5','none',0)+path('M0 420 L960 275 V460 L0 540Z','#6d7c83','none',0)+path('M0 480 L960 360','none','#e8dba9',5)
+def van(x,y,k=1):
+ return f'<g transform="translate({x} {y}) scale({k})">'+path('M10 100 V42 Q10 16 40 16 H208 Q235 16 258 61 L278 86 V124 H10Z',W,C,5)+rect(25,31,55,50,'#739aa9',5)+rect(88,31,55,50,'#739aa9',5)+rect(151,31,53,50,'#739aa9',5)+path('M212 35 L246 77 H212Z','#739aa9',C,2)+rect(15,91,258,10,Y,2)+rect(257,102,19,12,'#f9e7a7',3)+rect(13,101,13,13,R,2)+circle(65,125,27,C)+circle(65,125,13,'#9caeb5')+circle(222,125,27,C)+circle(222,125,13,'#9caeb5')+'</g>'
+def pickup(x,y,k=1):
+ return f'<g transform="translate({x} {y}) scale({k})">'+path('M10 92 V58 H98 L120 18 H182 L215 64 H268 L279 99 V120 H10Z',W,C,5)+path('M128 28 H178 L201 63 H112Z','#789dab',C,2)+rect(14,80,260,10,Y,2)+circle(65,120,25,C)+circle(65,120,12,'#a5b3b8')+circle(225,120,25,C)+circle(225,120,12,'#a5b3b8')+'</g>'
+def cross(x,y,r=22):return circle(x,y,r,'#fff',R,5)+line(x-r*.65,y-r*.65,x+r*.65,y+r*.65,R,7)
+def check(x,y,r=23):return circle(x,y,r,G)+path(f'M{x-10} {y} L{x-2} {y+9} L{x+12} {y-11}','none','#fff',6)
+def gauge(x,y):
+ out=circle(x,y,110,'#edf1f2',C,9)+path(f'M{x-75} {y+35} A83 83 0 1 1 {x+75} {y+35}','none',S,14)+path(f'M{x+45} {y-68} A83 83 0 0 1 {x+75} {y+35}','none',R,15)
+ out+=line(x,y,x+58,y-45,R,10)+circle(x,y,11,C)+rect(x-7,y+34,14,31,'none',7,R,5)+circle(x,y+68,12,R)+path(f'M{x-29} {y+78} q10 -8 20 0 t20 0 t20 0','none',R,4)
+ return out
+scenes={}
+# Blind spot: graphic of heavy truck and small pickup in the blind sector, no implied numerical distance.
+scenes['2026-11-29']=(road()+path('M430 250 L940 125 V430Z','#e9b86d','none',0)+f'<g transform="translate(110 135)">'+path('M20 20 H360 L300 155 H45Z',Y,C,6)+rect(65,155,300,100,'#b68b4c',8,C,5)+rect(310,90,90,110,'#e1bc68',8,C,5)+rect(322,104,62,49,'#789aa4',5)+circle(100,255,61,C)+circle(100,255,30,S)+circle(330,255,61,C)+circle(330,255,30,S)+'</g>'+pickup(620,295,.75)+cross(850,264,25)+rect(12,295,135,233,'#dce5e6',14,C,3), (42,306,208),'Camión de acarreo de gran tamaño y camioneta en zona de visibilidad limitada; el personaje observa la situación desde fuera del esquema.')
+# High engine temperature: parked vehicle and magnified temperature instrument.
+scenes['2026-11-30']=(road()+rect(30,357,670,166,'#c7c9b9',16,C,3)+van(72,255,1.38)+circle(440,385,9,R)+path('M416 269 q-18 -25 2 -48 q16 -24 -5 -43 M451 267 q-18 -25 2 -48 q16 -24 -5 -43','none','#f2f4f3',9)+gauge(735,155)+path('M642 222 L507 298','none',C,5)+circle(507,298,8,R), (525,272,233),'Microbús detenido en zona segura, personaje KCJ e indicador de temperatura en la zona roja.')
+# Uncontrolled copy vs controlled document: no dates or words shown.
+def sheet(x,y,tilt=0):return f'<g transform="translate({x} {y}) rotate({tilt})">'+rect(0,0,220,290,'#f0f2f2',9,C,4)+path('M160 0 V60 H220','none',S,4)+''.join(rect(26,88+i*30,166 if i%2==0 else 130,8,'#9eacb4',3) for i in range(5))+'</g>'
+scenes['2026-12-01']=(rect(0,0,960,540,'#d4dfe3')+rect(40,355,880,150,'#9baeb7',14)+sheet(170,105,-9)+sheet(476,65,7)+circle(564,200,92,'none',C,12)+line(628,266,711,347,C,19)+cross(159,407,32)+check(683,105,31), (755,267,240),'Dos documentos similares; uno sin verificación y otro comprobado mediante revisión, con el personaje KCJ.')
+# Bus interior: occupied seats and one extra standing passenger, prohibition.
+seat=lambda x,y:rect(x-30,y-15,60,62,'#7e9eac',9,C,3)+rect(x-34,y+30,68,18,'#5b7885',5,C,2)
+s=rect(0,0,960,540,'#d7e1e3')+rect(78,50,804,440,'#a8bac1',28,C,5)+rect(90,70,780,44,'#eff2f3',8)+rect(90,426,780,44,'#eff2f3',8)+rect(120,218,720,90,'#dbe1e4',8)
+for x in [190,340,490,640,790]:
+ for y in [160,360]:s+=seat(x,y)+circle(x,y-15,16,'#c18e6e')+path(f'M{x-21} {y+28} V{y+10} Q{x} {y-1} {x+21} {y+10} V{y+28}Z',G,C,2)
+s+=person(495,232,Y)+cross(548,261,27)
+scenes['2026-12-02']=(s,(25,265,210),'Interior de microbús con asientos ocupados y un pasajero adicional de pie, marcado como situación insegura.')
+# Altitude: worker sitting, mountain surroundings, helper/mascot nearby; no medical intervention shown.
+s=rect(0,0,960,540,'#d9e7e9')+path('M0 245 L180 55 L360 190 L510 60 L720 230 L850 90 L960 165 V350 H0Z','#9caaa8','none',0)+rect(0,350,960,190,'#b9b9a5')+rect(100,365,360,20,'#607783',5)+rect(135,385,18,72,C)+rect(390,385,18,72,C)+circle(280,236,31,'#c89472')+path('M247 290 Q280 255 319 290 L319 369 H247Z',Y,C,4)+path('M270 366 H338 L367 423 H410','none',C,22)+path('M264 367 L287 420 H324','none',C,22)+path('M252 302 L226 270 L253 245','none','#c89472',17)+path('M232 208 q-30 -15 -4 -30 M282 187 q22 -27 44 1 M324 215 q30 -8 36 11','none',R,5)+rect(398,284,65,82,'#edf0f1',9,C,3)+rect(422,301,17,47,R,2)+rect(408,315,45,17,R,2)
+scenes['2026-12-03']=(s,(550,239,256),'Trabajador sentado con dolor de cabeza en zona de altura, acompañado por el personaje KCJ cerca de recursos de asistencia.')
+# Crossing: aerial scene, pedestrians remain on separate sidewalk; bus on road and prohibited direct crossing.
+s=rect(0,0,960,540,'#b8c7b1')+rect(0,156,960,240,'#687a83')+rect(0,124,960,32,'#e6e2cf')+rect(0,396,960,32,'#e6e2cf')+line(0,275,960,275,'#e8dba9',6)+''.join(rect(680+i*25,164,13,226,'#e4e9e8') for i in range(7))+van(55,173,1.1)+person(350,68)+person(415,68)+path('M386 160 V335','none',R,7)+cross(386,265,32)+path('M444 92 H711 V136','none',G,8)+path('M692 117 L711 137 L730 117','none',G,8)
+scenes['2026-12-04']=(s,(476,306,202),'Personal espera al otro lado de la vía; se destaca el peligro de cruzar directamente y la alternativa de cruce habilitado.')
+exec(compile(Path("docs/banco-charlas/escenas-noviembre-diciembre.py.txt").read_text(),"escenas-noviembre-diciembre.py.txt","exec"))
+manifest={}; bank={r['day']:r for r in json.load(open('datos_iniciales/charlas_originales_401.json'))}
+for day,(body,(x,y,h),alt) in scenes.items():
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">{body}</svg>'
+ im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=1440,output_height=810))).convert('RGBA')
+ height=round(h*1.5); char=mascot.resize((round(height*mascot.width/mascot.height),height),Image.Resampling.LANCZOS)
+ im.alpha_composite(char,(round(x*1.5),round(y*1.5)))
+ im.convert('RGB').save(root/(day+'.webp'),quality=92,method=6)
+ r=bank[day]; manifest[day]={'path':'/assets/charlas/escenas/'+day+'.webp','hash':hashlib.sha256((r['title']+'\n'+r['content']).encode()).hexdigest(),'alt':alt}
+Path('datos_iniciales/charlas_escenas_lectura.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

@@ -1,0 +1,30 @@
+from pathlib import Path
+import json,io,hashlib,datetime,sys,os
+from concurrent.futures import ProcessPoolExecutor
+from PIL import Image
+import cairosvg
+p=Path('docs/banco-charlas/generar-escenas-lectura.py.txt');src=p.read_text(); exec(compile(src.split('manifest={}; bank=')[0],str(p),'exec'))
+p2=Path('docs/banco-charlas/escenas-2027.py.txt');exec(compile(p2.read_text(),str(p2),'exec'))
+recipes=[l.split('|') for l in Path('docs/banco-charlas/escenas-2027.tsv').read_text().splitlines() if l and not l.startswith('#')]
+bank={r['day']:r for r in json.load(open('datos_iniciales/charlas_originales_401.json'))}
+manifest=json.load(open('datos_iniciales/charlas_escenas_lectura.json'))
+for k in sorted(set(x for r in recipes for x in r[2:])):iconpic(k)
+assert len(recipes)==365 and len({tuple(r[1:]) for r in recipes})==365
+assert {r[0] for r in recipes}=={(datetime.date(2027,1,1)+datetime.timedelta(days=i)).strftime('%m-%d') for i in range(365)}
+print('Elementos verificados; 365 composiciones asignadas',flush=True)
+def render(r):
+ md,kind,main,secondary,detail=r;day='2027-'+md
+ body,(x,y,h)=make_scene(kind,main,secondary,detail)
+ assert '<text' not in body
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">{body}</svg>'
+ im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=1200,output_height=675))).convert('RGBA')
+ scale=1.25;height=round(h*scale);char=mascot.resize((round(height*mascot.width/mascot.height),height),Image.Resampling.LANCZOS)
+ im.alpha_composite(char,(round(x*scale),round(y*scale)))
+ target=root/(day+'.webp'); im.convert('RGB').save(target,quality=90,method=3)
+ row=bank[day];return day,{'path':'/assets/charlas/escenas/'+day+'.webp','hash':hashlib.sha256((row['title']+'\n'+row['content']).encode()).hexdigest(),'alt':'Ilustración educativa de la charla: '+row['title']+'. Esquema pictórico del tema, acompañado por el personaje KCJ.'}
+if __name__=='__main__':
+ with ProcessPoolExecutor(max_workers=6) as pool:
+  for i,(day,entry) in enumerate(pool.map(render,recipes),1):
+   manifest[day]=entry
+   if i%30==0 or i==365:print(i,day,flush=True)
+ Path('datos_iniciales/charlas_escenas_lectura.json').write_text(json.dumps(dict(sorted(manifest.items())),ensure_ascii=False,indent=2)+'\n')

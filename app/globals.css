@@ -388,3 +388,60 @@ body { background-color: var(--kcj-page); color: var(--kcj-text); }
 /* Exceptions: original logo and a physical white sheet for the dark signature strokes. */
 .kcj-logo-paper, .kcj-signature-paper { background-color: #FFFFFF; color: #25313D; color-scheme: light; }
 .kcj-signature-paper [class~="text-slate-400"] { color: #526174; }
+
+/* Lectura diaria: jerarquía educativa y controles móviles. Aislado del resto del sistema. */
+.kcj-talk-page { max-width: 960px; margin-inline:auto; display:grid; gap:14px; min-width:0; }
+.kcj-talk-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; }
+.kcj-talk-header h1 { font-size:clamp(1rem,2vw,1.3rem); font-weight:650; margin:0; }
+.kcj-talk-info { font-size:.82rem; color:var(--kcj-muted); padding:4px 0; min-height:44px; text-align:left; }
+.kcj-talk-date { display:flex; align-items:center; gap:6px; flex-wrap:wrap; width:max-content; max-width:100%; }
+.kcj-talk-date-arrow,.kcj-talk-today,.kcj-talk-date-input { min-height:44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--kcj-line); border-radius:9px; background:var(--kcj-surface); color:var(--kcj-text); }
+.kcj-talk-date-arrow { width:44px; font-size:1.45rem; }
+.kcj-talk-date-arrow[aria-disabled=true] { opacity:.45; }
+.kcj-talk-today { padding:0 12px; font-size:.85rem; font-weight:650; }
+.kcj-talk-date-input { padding:0 7px; max-width:100%; }
+.kcj-talk-date-input input { width:140px; max-width:100%; background:transparent; color:inherit; border:0; font-size:.88rem; color-scheme:inherit; }
+.kcj-talk-article { display:grid; gap:24px; min-width:0; }
+.kcj-talk-topic { display:grid; gap:8px; }
+.kcj-talk-topic h2 { font-size:clamp(1.8rem,4vw,2.65rem); font-weight:800; line-height:1.14; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.kcj-talk-kicker { color:var(--kcj-muted); font-size:.82rem; font-weight:600; }
+.kcj-talk-status { justify-self:start; font-size:.84rem; font-weight:650; padding:4px 9px; border-radius:7px; background:var(--kcj-subtle); color:var(--kcj-text); }
+.kcj-talk-status[data-status=pending] { background:var(--kcj-rose-bg); color:var(--kcj-rose-fg); }
+.kcj-talk-status[data-status=completed] { background:var(--kcj-green-bg); color:var(--kcj-green-fg); }
+.kcj-talk-meta { color:var(--kcj-muted); font-size:.87rem; line-height:1.5; }
+.kcj-talk-scene { width:100%; max-width:760px; margin:0 auto; }
+.kcj-talk-scene img { width:100%; height:auto; display:block; border-radius:12px; }
+.kcj-talk-reading { display:grid; gap:22px; max-width:78ch; font-size:1.02rem; line-height:1.72; }
+.kcj-talk-reading-section { display:grid; gap:7px; }
+.kcj-talk-reading-section h3 { font-size:clamp(1.15rem,2vw,1.3rem); font-weight:750; line-height:1.35; }
+.kcj-talk-references { font-size:.85rem; color:var(--kcj-muted); border-top:1px solid var(--kcj-line); padding-top:10px; }
+.kcj-talk-references summary,.kcj-talk-history summary { cursor:pointer; font-weight:650; }
+.kcj-talk-references p,.kcj-talk-history p { margin-top:8px; }
+.kcj-talk-evaluation { border-top:2px solid var(--kcj-line); padding-top:22px; display:grid; gap:12px; }
+.kcj-talk-evaluation h3 { font-size:clamp(1.45rem,3vw,1.8rem); font-weight:800; line-height:1.2; }
+.kcj-talk-questions { display:grid; gap:22px; }
+.kcj-talk-question { padding:12px; border:1px solid var(--kcj-control-line); border-radius:12px; min-width:0; background:var(--kcj-subtle); }
+.kcj-talk-question legend { padding:0 6px; max-width:100%; line-height:1.4; }
+.kcj-talk-question legend span { display:block; color:var(--kcj-muted); font-size:.82rem; font-weight:650; margin-bottom:4px; }
+.kcj-talk-question legend strong { display:block; font-size:clamp(1.13rem,2.4vw,1.38rem); font-weight:750; overflow-wrap:anywhere; }
+.kcj-talk-question .kcj-answer { background:var(--kcj-surface); line-height:1.5; font-size:1rem; border-color:var(--kcj-control-line); min-height:48px; }
+.kcj-talk-question .kcj-answer input { accent-color:var(--kcj-action); }
+.kcj-talk-option-letter { font-weight:750; flex-shrink:0; }
+.kcj-talk-confirm { display:flex; align-items:flex-start; gap:10px; line-height:1.5; padding:4px; }
+.kcj-talk-confirm input { flex-shrink:0; width:20px; height:20px; accent-color:var(--kcj-action); }
+.kcj-talk-submit { min-height:48px; justify-self:stretch; font-size:1rem; }
+.kcj-talk-feedback { background:var(--kcj-subtle); padding:14px; border-radius:10px; line-height:1.6; }
+.kcj-talk-feedback h4 { font-weight:750; margin-bottom:8px; }
+.kcj-talk-score { font-size:2rem; font-weight:800; }
+.kcj-talk-dialog { position:fixed; inset:0; margin:auto; width:min(92vw,480px); max-width:92vw; max-height:85dvh; overflow:auto; background:var(--kcj-surface); color:var(--kcj-text); border:1px solid var(--kcj-control-line); border-radius:16px; padding:0; box-shadow:0 20px 60px #0005; }
+.kcj-talk-dialog::backdrop { background:rgba(0,0,0,.58); }
+.kcj-talk-dialog-inner { padding:24px; display:grid; gap:14px; font-size:1rem; line-height:1.6; }
+.kcj-talk-dialog-inner h2 { font-size:1.55rem; font-weight:800; line-height:1.2; }
+.kcj-talk-dialog-inner .btn { min-height:48px; width:100%; }
+@media(max-width:380px){ .kcj-talk-page { gap:10px; } .kcj-talk-date { gap:4px; } .kcj-talk-date-arrow { width:38px; } .kcj-talk-date-input input { width:128px; } .kcj-talk-today { padding:0 8px; } .kcj-talk-question { padding:8px; } .kcj-talk-question .kcj-answer { gap:8px; padding:10px; } }
+@media print { .kcj-talk-info,.kcj-talk-date,.kcj-talk-dialog { display:none!important; } }
+
+/* Alta de colaboradores: superficies neutras en todos los temas. */
+.kcj-colab-panel { background:var(--kcj-subtle); color:var(--kcj-text); border-color:var(--kcj-control-line); }
+.kcj-colab-footer { background:var(--kcj-subtle); color:var(--kcj-text); }
+.kcj-colab-warning { color:var(--kcj-amber-fg); background:var(--kcj-amber-bg); border-radius:6px; padding:.5rem; }

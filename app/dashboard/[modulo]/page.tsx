@@ -8,7 +8,7 @@ import {modules,isModuleSlug,canAccess} from "@/lib/modulos";
 import {GUIAS_MODULOS} from "@/lib/guia-modulos";
 import {ContenidoModulo} from "@/components/dominio/ContenidoModulo";
 import {UIIcon,moduleIcon} from "@/components/ui/ModuleIcon";
-export default async function ModulePage({params,searchParams}:{params:Promise<{modulo:string}>;searchParams:Promise<{clave?:string;registro?:string}>}){
+export default async function ModulePage({params,searchParams}:{params:Promise<{modulo:string}>;searchParams:Promise<{clave?:string;registro?:string;mes?:string;periodo?:string}>}){
  const {modulo}=await params;
  const qs=await searchParams;
  if(!isModuleSlug(modulo))notFound();
@@ -16,6 +16,7 @@ export default async function ModulePage({params,searchParams}:{params:Promise<{
  const panel=await panelActual(user);
  if(!panel)redirect("/seleccionar-panel");
  if(!canAccess(rolesParaPanel(user,panel),modulo))notFound();
+ if(modulo==="roster"){const query=new URLSearchParams();if(qs.mes)query.set("mes",qs.mes);if(qs.periodo)query.set("periodo",qs.periodo);redirect(`/dashboard/calendario-roster${query.size?`?${query}`:""}`);}
  if(panel!=="conductor"&&panelesDisponibles(user).length>1&&modulo==="connect")notFound();
  const meta=modules.find(m=>m.slug===modulo)!;
  return <>
@@ -32,7 +33,7 @@ export default async function ModulePage({params,searchParams}:{params:Promise<{
   {GUIAS_MODULOS[modulo]&&<details className="rounded-xl border border-kcj-border bg-white px-4 py-3 text-sm shadow-sm"><summary className="cursor-pointer font-semibold text-kcj-charcoal">Guía rápida del proceso · {GUIAS_MODULOS[modulo].responsable}</summary><div className="mt-3 space-y-2 text-slate-700"><p><strong>Secuencia:</strong> {GUIAS_MODULOS[modulo].secuencia}</p><p><strong>Control clave:</strong> {GUIAS_MODULOS[modulo].control}</p></div></details>}
   {((modulo==="ssoma"&&rolesParaPanel(user,panel).includes("SSOMA"))||(modulo==="connect"&&panel!=="conductor"&&rolesParaPanel(user,panel).includes("CONDUCTOR")))&&<Link href="/dashboard/charlas-seguridad" className="inline-block rounded-xl border border-kcj-border px-4 py-3 font-bold">Charlas de seguridad</Link>}
   {(["flota","operaciones"].includes(modulo)&&rolesParaPanel(user,panel).some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES"].includes(r)))&&<Link href="/dashboard/inspeccion-rutina" className="btn inline-block">Checklist digital de rutina</Link>}
-  {(["roster","operaciones"].includes(modulo)&&rolesParaPanel(user,panel).some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES","RRHH"].includes(r)))&&<Link href="/dashboard/calendario-roster" className="btn-secondary inline-block">Abrir calendario ROSTER</Link>}
+  {(modulo==="operaciones"&&rolesParaPanel(user,panel).some(r=>["ADMIN","OPERACIONES","JEFE_OPERACIONES","RRHH"].includes(r)))&&<Link href="/dashboard/calendario-roster" className="btn-secondary inline-block">Abrir calendario ROSTER</Link>}
   {modulo==="rrhh"&&<Link href="/dashboard/cumpleanos" className="btn-secondary inline-block">Cumpleaños de colaboradores</Link>}
   <ContenidoModulo modulo={modulo} user={panel.startsWith("area:")?{...user,role:rolesParaPanel(user,panel)[0],grants:[]}:panel==="conductor"?{...user,role:"CONDUCTOR",grants:[]}:(user.role==="CONDUCTOR"||user.role==="PROPIETARIO")?{...user,role:rolesParaPanel(user,panel)[0],grants:user.grants.filter(g=>g.role!=="CONDUCTOR"&&g.role!=="PROPIETARIO")}: {...user,grants:user.grants.filter(g=>g.role!=="CONDUCTOR"&&g.role!=="PROPIETARIO")}}/>
  </>;

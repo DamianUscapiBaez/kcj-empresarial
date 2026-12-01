@@ -87,9 +87,15 @@ export function canAutoPublishTalk(day:string,today:string,row:TalkPublicationSt
 }
 export function talkPublicationLabel(row:TalkPublicationState|null|undefined,day:string,now:Date){
  if(row?.withdrawnAt)return 'RETIRADA';
- if(isTalkVisible(row,now))return row?.approvedAt?'PUBLICADA · REVISADA SSOMA':'PUBLICADA AUTOMÁTICAMENTE · REVISIÓN SSOMA PENDIENTE';
+ if(isTalkVisible(row,now))return row?.approvedAt?'PUBLICADA · REVISADA TÉCNICAMENTE':'PUBLICADA AUTOMÁTICAMENTE · REVISIÓN SSOMA PENDIENTE';
  if(day<TALK_AUTO_START)return 'ARCHIVO · SIN OBLIGACIÓN RETROACTIVA';
- if(day>peruDay(now))return 'PROGRAMADA'+(row?.approvedAt?' · REVISADA SSOMA':' · REVISIÓN PENDIENTE');
+ if(day>peruDay(now))return 'PROGRAMADA'+(row?.approvedAt?' · REVISADA TÉCNICAMENTE':' · REVISIÓN PENDIENTE');
  if(day===peruDay(now))return 'PENDIENTE DE PUBLICACIÓN · VERIFICAR';
  return 'SIN PUBLICACIÓN REGISTRADA';
+}
+
+/** Aviso personal calculado desde la publicación real y la respuesta única, no desde asistencia supuesta. */
+export function personalTalkAlert(row:TalkPublicationState|null|undefined,now:Date,hasReading:boolean,participation:TalkParticipation){
+ if(!row||row.day!==peruDay(now)||!isTalkVisible(row,now)||hasReading)return null;
+ return participation;
 }

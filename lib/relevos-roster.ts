@@ -74,3 +74,12 @@ export function proyectarRegimenKCJ(desde:string,dias:number,trabajo:number,desc
  const rows=[inicial,...(dias>1?proyectarRotacion(siguiente,dias-1,patron,horaDia,horaNoche,duracion):[])];
  return rows.map((r,i)=>{const n=i===0?0:((i-1)%total)+1;return {...r,plannedCivilDay:fechaPeruDia(new Date(Date.parse(desde+'T00:00:00-05:00')+i*86400000).toISOString()),cycleDay:n===0?null:n<=trabajo?n:n-trabajo,descentOnLastWorkDay:n===trabajo,ascentOnLastRestDay:n===total};});
 }
+
+/** Resumen civil para confirmar fechas antes de generar borradores. */
+export function resumenRegimenKCJ(desde:string,trabajo:number,descanso:number){
+ patronRegimenKCJ(trabajo,descanso,'DIA',0,'DIA_PRIMERO');
+ const base=new Date(desde+'T00:00:00-05:00');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(desde)||!Number.isFinite(base.getTime())||fechaPeruDia(base.toISOString())!==desde)throw new Error('Fecha de subida inválida.');
+ const dia=(n:number)=>fechaPeruDia(new Date(base.getTime()+n*86400000).toISOString());
+ return {subida:dia(0),inicioTrabajo:dia(1),bajada:dia(trabajo),inicioDescanso:dia(trabajo+1),siguienteSubida:dia(trabajo+descanso),siguienteTrabajo:dia(trabajo+descanso+1),ciclo:trabajo+descanso};
+}

@@ -1,0 +1,3400 @@
+
+> kcj-control-empresarial@1.0.16-estabilizacion-27nov check:offline
+> npm run test && npm run audit:static && npm run audit:navegacion && npm run audit:migraciones
+
+
+> kcj-control-empresarial@1.0.16-estabilizacion-27nov test
+> node --experimental-strip-types --test tests/*.test.ts
+
+TAP version 13
+# (node:3479) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3479) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/admin-revision-visual.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: ADMIN: selector requerido sin datos bloquea únicamente su formulario
+ok 1 - ADMIN: selector requerido sin datos bloquea únicamente su formulario
+  ---
+  duration_ms: 4.015799
+  type: 'test'
+  ...
+# Subtest: ADMIN: selector opcional vacío no bloquea y explica el vínculo
+ok 2 - ADMIN: selector opcional vacío no bloquea y explica el vínculo
+  ---
+  duration_ms: 0.246069
+  type: 'test'
+  ...
+# Subtest: ADMIN: tablas vacías no instruyen usar formularios no autorizados
+ok 3 - ADMIN: tablas vacías no instruyen usar formularios no autorizados
+  ---
+  duration_ms: 0.466069
+  type: 'test'
+  ...
+# Subtest: ADMIN: no se expone desactivación de la cuenta propia
+ok 4 - ADMIN: no se expone desactivación de la cuenta propia
+  ---
+  duration_ms: 0.291067
+  type: 'test'
+  ...
+# Subtest: ADMIN: comunicación diferencia publicación y destinatarios
+ok 5 - ADMIN: comunicación diferencia publicación y destinatarios
+  ---
+  duration_ms: 0.36051
+  type: 'test'
+  ...
+# Subtest: ADMIN: Flota, Almacén, Personal y Aula explican sus acciones
+ok 6 - ADMIN: Flota, Almacén, Personal y Aula explican sus acciones
+  ---
+  duration_ms: 1.784785
+  type: 'test'
+  ...
+# Subtest: ADMIN: campos de fecha contextualizan formato y horario sin prometer formato del navegador
+ok 7 - ADMIN: campos de fecha contextualizan formato y horario sin prometer formato del navegador
+  ---
+  duration_ms: 0.10698
+  type: 'test'
+  ...
+# Subtest: ADMIN: evidencia ofrece botones legibles y estado de carga, no mensaje técnico S3
+ok 8 - ADMIN: evidencia ofrece botones legibles y estado de carga, no mensaje técnico S3
+  ---
+  duration_ms: 0.085237
+  type: 'test'
+  ...
+# Subtest: ADMIN: formulario de personal ocupa toda la anchura en su padrón
+ok 9 - ADMIN: formulario de personal ocupa toda la anchura en su padrón
+  ---
+  duration_ms: 0.377766
+  type: 'test'
+  ...
+# Subtest: ADMIN: el logo original y los permisos de procesos se conservan
+ok 10 - ADMIN: el logo original y los permisos de procesos se conservan
+  ---
+  duration_ms: 1.325787
+  type: 'test'
+  ...
+# Subtest: Diagnóstico de esquema considera todas las migraciones, sin consultar ni modificar la base real
+ok 11 - Diagnóstico de esquema considera todas las migraciones, sin consultar ni modificar la base real
+  ---
+  duration_ms: 0.265448
+  type: 'test'
+  ...
+# Subtest: Verificador del ZIP acepta cabecera del manifiesto sin omitir hashes
+ok 12 - Verificador del ZIP acepta cabecera del manifiesto sin omitir hashes
+  ---
+  duration_ms: 0.144406
+  type: 'test'
+  ...
+# (node:3480) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3480) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/alcance-empresarial-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: KCJ CONTROL es empresarial: servicios diversos con ingreso a mina condicionado
+ok 13 - KCJ CONTROL es empresarial: servicios diversos con ingreso a mina condicionado
+  ---
+  duration_ms: 2.378335
+  type: 'test'
+  ...
+# Subtest: Habilitación minera aplica por operación, sin imponer Las Bambas a toda la flota
+ok 14 - Habilitación minera aplica por operación, sin imponer Las Bambas a toda la flota
+  ---
+  duration_ms: 0.385718
+  type: 'test'
+  ...
+# Subtest: Homologación personal se separa de documentos de cada unidad
+ok 15 - Homologación personal se separa de documentos de cada unidad
+  ---
+  duration_ms: 2.887768
+  type: 'test'
+  ...
+# Subtest: Los documentos sin vencimiento no se falsean con fechas inventadas
+ok 16 - Los documentos sin vencimiento no se falsean con fechas inventadas
+  ---
+  duration_ms: 1.107149
+  type: 'test'
+  ...
+# (node:3481) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3481) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/alta-colaborador-dni-unico.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: DNI de 8 dígitos es texto, se conserva cero inicial y no admite usuario alterno
+ok 17 - DNI de 8 dígitos es texto, se conserva cero inicial y no admite usuario alterno
+  ---
+  duration_ms: 1.10715
+  type: 'test'
+  ...
+# Subtest: El área Conductor asigna un panel independiente sin segunda cuenta
+ok 18 - El área Conductor asigna un panel independiente sin segunda cuenta
+  ---
+  duration_ms: 1.014641
+  type: 'test'
+  ...
+# Subtest: Las áreas sin rol operativo autorizado no se convierten en ADMIN
+ok 19 - Las áreas sin rol operativo autorizado no se convierten en ADMIN
+  ---
+  duration_ms: 0.308232
+  type: 'test'
+  ...
+# Subtest: Normalización de nombres para prevenir duplicados por espacios y mayúsculas
+ok 20 - Normalización de nombres para prevenir duplicados por espacios y mayúsculas
+  ---
+  duration_ms: 0.347591
+  type: 'test'
+  ...
+# Subtest: Formulario de alta no repite usuario, rol ni contraseña; servidor los deriva
+ok 21 - Formulario de alta no repite usuario, rol ni contraseña; servidor los deriva
+  ---
+  duration_ms: 1.268862
+  type: 'test'
+  ...
+# Subtest: Eliminar áreas y fichas requiere referencia vacía, audita el motivo y no elimina historiales
+ok 22 - Eliminar áreas y fichas requiere referencia vacía, audita el motivo y no elimina historiales
+  ---
+  duration_ms: 0.821472
+  type: 'test'
+  ...
+# (node:3512) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3512) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/areas-trabajo.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Una sola área principal y secundaria opcional
+ok 23 - Una sola área principal y secundaria opcional
+  ---
+  duration_ms: 6.502766
+  type: 'test'
+  ...
+# Subtest: No se aceptan áreas repetidas ni inventadas
+ok 24 - No se aceptan áreas repetidas ni inventadas
+  ---
+  duration_ms: 0.569223
+  type: 'test'
+  ...
+# Subtest: Centro de Control puede agregar áreas válidas
+ok 25 - Centro de Control puede agregar áreas válidas
+  ---
+  duration_ms: 4.883329
+  type: 'test'
+  ...
+# Subtest: Migración aditiva mantiene área histórica y agrega segunda
+ok 26 - Migración aditiva mantiene área histórica y agrega segunda
+  ---
+  duration_ms: 3.800886
+  type: 'test'
+  ...
+# Subtest: Formulario de colaborador usa dos áreas, no exige cargo
+ok 27 - Formulario de colaborador usa dos áreas, no exige cargo
+  ---
+  duration_ms: 1.850453
+  type: 'test'
+  ...
+# Subtest: No se alteran los roles al cambiar áreas
+ok 28 - No se alteran los roles al cambiar áreas
+  ---
+  duration_ms: 0.771016
+  type: 'test'
+  ...
+# Subtest: Tareo: se elige solo entre áreas autorizadas y se guarda la del trabajo efectivo
+ok 29 - Tareo: se elige solo entre áreas autorizadas y se guarda la del trabajo efectivo
+  ---
+  duration_ms: 0.803334
+  type: 'test'
+  ...
+# (node:3513) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3513) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/asistencia-aula.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Presencial admite asistencia y ausencia justificada con motivo
+ok 30 - Presencial admite asistencia y ausencia justificada con motivo
+  ---
+  duration_ms: 1.520028
+  type: 'test'
+  ...
+# Subtest: No admite ausencias sin motivo
+ok 31 - No admite ausencias sin motivo
+  ---
+  duration_ms: 0.512118
+  type: 'test'
+  ...
+# Subtest: Bloquea estado arbitrario
+ok 32 - Bloquea estado arbitrario
+  ---
+  duration_ms: 0.276805
+  type: 'test'
+  ...
+# Subtest: Tutor no marca asistencia virtual
+ok 33 - Tutor no marca asistencia virtual
+  ---
+  duration_ms: 0.272989
+  type: 'test'
+  ...
+# Subtest: Ausencia no revoca constancia acreditada sin rectificación
+ok 34 - Ausencia no revoca constancia acreditada sin rectificación
+  ---
+  duration_ms: 0.356694
+  type: 'test'
+  ...
+# Subtest: Participación virtual exige tiempo mínimo y material
+ok 35 - Participación virtual exige tiempo mínimo y material
+  ---
+  duration_ms: 0.336795
+  type: 'test'
+  ...
+# Subtest: No se acredita un curso sin examen por solo confirmar material
+ok 36 - No se acredita un curso sin examen por solo confirmar material
+  ---
+  duration_ms: 0.317867
+  type: 'test'
+  ...
+# Subtest: Esquema conserva convocatorias previas con migración aditiva
+ok 37 - Esquema conserva convocatorias previas con migración aditiva
+  ---
+  duration_ms: 0.836274
+  type: 'test'
+  ...
+# Subtest: Asistencia virtual depende del trabajador autenticado y registra auditoría
+ok 38 - Asistencia virtual depende del trabajador autenticado y registra auditoría
+  ---
+  duration_ms: 5.199512
+  type: 'test'
+  ...
+# Subtest: Capturas de evidencia Aula autorizadas por finalidad
+ok 39 - Capturas de evidencia Aula autorizadas por finalidad
+  ---
+  duration_ms: 0.972428
+  type: 'test'
+  ...
+# Subtest: Todo trabajador convocado puede acceder a su curso sin depender de ser conductor
+ok 40 - Todo trabajador convocado puede acceder a su curso sin depender de ser conductor
+  ---
+  duration_ms: 0.623334
+  type: 'test'
+  ...
+# Subtest: Tiempo virtual configurado debe ser entero
+ok 41 - Tiempo virtual configurado debe ser entero
+  ---
+  duration_ms: 0.209945
+  type: 'test'
+  ...
+# (node:3524) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3524) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/auditoria-correcciones.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: No acepta habilitación para una mina distinta
+ok 42 - No acepta habilitación para una mina distinta
+  ---
+  duration_ms: 1.570353
+  type: 'test'
+  ...
+# Subtest: Valida ámbito exacto sin depender de mayúsculas
+ok 43 - Valida ámbito exacto sin depender de mayúsculas
+  ---
+  duration_ms: 0.198037
+  type: 'test'
+  ...
+# Subtest: No acepta ámbito vacío
+ok 44 - No acepta ámbito vacío
+  ---
+  duration_ms: 0.127842
+  type: 'test'
+  ...
+# Subtest: Una devolución sin revisión técnica bloquea unidad
+ok 45 - Una devolución sin revisión técnica bloquea unidad
+  ---
+  duration_ms: 0.154782
+  type: 'test'
+  ...
+# Subtest: Una devolución sin revisión SSOMA bloquea unidad
+ok 46 - Una devolución sin revisión SSOMA bloquea unidad
+  ---
+  duration_ms: 0.232228
+  type: 'test'
+  ...
+# Subtest: Recepción liberada por ambas competencias no permanece en revisión
+ok 47 - Recepción liberada por ambas competencias no permanece en revisión
+  ---
+  duration_ms: 0.116375
+  type: 'test'
+  ...
+# Subtest: Entrega a tercero no se marca como recibida
+ok 48 - Entrega a tercero no se marca como recibida
+  ---
+  duration_ms: 1.145657
+  type: 'test'
+  ...
+# Subtest: El cálculo de disponibilidad bloquea devolución en revisión
+ok 49 - El cálculo de disponibilidad bloquea devolución en revisión
+  ---
+  duration_ms: 0.315122
+  type: 'test'
+  ...
+# Subtest: El esquema amplía funciones sin reemplazar cuentas
+ok 50 - El esquema amplía funciones sin reemplazar cuentas
+  ---
+  duration_ms: 0.524957
+  type: 'test'
+  ...
+# Subtest: Los cambios de permisos exigen Admin y revocan sesiones
+ok 51 - Los cambios de permisos exigen Admin y revocan sesiones
+  ---
+  duration_ms: 0.647701
+  type: 'test'
+  ...
+# Subtest: Material y refuerzo no eliminan intentos anteriores
+ok 52 - Material y refuerzo no eliminan intentos anteriores
+  ---
+  duration_ms: 0.244777
+  type: 'test'
+  ...
+# Subtest: La nueva migración no borra tablas existentes
+ok 53 - La nueva migración no borra tablas existentes
+  ---
+  duration_ms: 0.511386
+  type: 'test'
+  ...
+# Subtest: Los propietarios vehiculares se distinguen en UI sin renombrar enum destructivamente
+ok 54 - Los propietarios vehiculares se distinguen en UI sin renombrar enum destructivamente
+  ---
+  duration_ms: 0.249834
+  type: 'test'
+  ...
+# Subtest: Aula muestra material, refuerzo y versión
+ok 55 - Aula muestra material, refuerzo y versión
+  ---
+  duration_ms: 0.361992
+  type: 'test'
+  ...
+# Subtest: No se publican claves ni conexiones en el código de los nuevos controles
+ok 56 - No se publican claves ni conexiones en el código de los nuevos controles
+  ---
+  duration_ms: 0.611296
+  type: 'test'
+  ...
+# (node:3545) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3545) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/banco-charlas-401.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Banco educativo: 401 fechas consecutivas, casos, títulos y preguntas únicos
+ok 57 - Banco educativo: 401 fechas consecutivas, casos, títulos y preguntas únicos
+  ---
+  duration_ms: 10.145656
+  type: 'test'
+  ...
+# Subtest: 401 fichas WEBP vinculadas por hash, con fuentes y alcance explícito
+ok 58 - 401 fichas WEBP vinculadas por hash, con fuentes y alcance explícito
+  ---
+  duration_ms: 211.119257
+  type: 'test'
+  ...
+# Subtest: Importación de 401 no sobrescribe ni publica; Monitoreo es consulta restringida
+ok 59 - Importación de 401 no sobrescribe ni publica; Monitoreo es consulta restringida
+  ---
+  duration_ms: 0.906278
+  type: 'test'
+  ...
+# (node:3551) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/calendario-roster.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Mes peruano y febrero bisiesto
+ok 60 - Mes peruano y febrero bisiesto
+  ---
+  duration_ms: 1.693268
+  type: 'test'
+  ...
+# Subtest: Medianoche peruana e intervalos sin doble conteo en fin exacto
+ok 61 - Medianoche peruana e intervalos sin doble conteo en fin exacto
+  ---
+  duration_ms: 31.518208
+  type: 'test'
+  ...
+# (node:3559) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3559) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/carga-componentes.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Las consultas a catálogos se ejecutan por módulo y no globalmente
+ok 62 - Las consultas a catálogos se ejecutan por módulo y no globalmente
+  ---
+  duration_ms: 1.428671
+  type: 'test'
+  ...
+# Subtest: El dashboard no colapsa por un único fallo de indicador
+ok 63 - El dashboard no colapsa por un único fallo de indicador
+  ---
+  duration_ms: 0.262303
+  type: 'test'
+  ...
+# Subtest: Hay límites de error que indican fallos sin confundirlos con cero registros
+ok 64 - Hay límites de error que indican fallos sin confundirlos con cero registros
+  ---
+  duration_ms: 0.369463
+  type: 'test'
+  ...
+# Subtest: Diagnóstico separa conectividad, migración y estado de módulos sin exponer credenciales
+ok 65 - Diagnóstico separa conectividad, migración y estado de módulos sin exponer credenciales
+  ---
+  duration_ms: 0.424426
+  type: 'test'
+  ...
+# (node:3578) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3578) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/carga-masiva-hh.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La plantilla de agosto mantiene exactamente A:AH, fechas AAAAMMDD y 34 columnas
+ok 66 - La plantilla de agosto mantiene exactamente A:AH, fechas AAAAMMDD y 34 columnas
+  ---
+  duration_ms: 2.184113
+  type: 'test'
+  ...
+# Subtest: Febrero no bisiesto y febrero bisiesto tienen 31 y 32 columnas respectivamente
+ok 67 - Febrero no bisiesto y febrero bisiesto tienen 31 y 32 columnas respectivamente
+  ---
+  duration_ms: 0.359388
+  type: 'test'
+  ...
+# Subtest: 12 diurno y 12N nocturno exportan 12 numérico; 0 permanece 0, sin perder DNI con cero
+ok 68 - 12 diurno y 12N nocturno exportan 12 numérico; 0 permanece 0, sin perder DNI con cero
+  ---
+  duration_ms: 0.915502
+  type: 'test'
+  ...
+# Subtest: No se permite la descarga si Operaciones no ha aprobado el periodo
+ok 69 - No se permite la descarga si Operaciones no ha aprobado el periodo
+  ---
+  duration_ms: 0.583064
+  type: 'test'
+  ...
+# Subtest: Bloquea DNI duplicado, días faltantes, códigos no mapeados y exceso de días
+ok 70 - Bloquea DNI duplicado, días faltantes, códigos no mapeados y exceso de días
+  ---
+  duration_ms: 1.12076
+  type: 'test'
+  ...
+# Subtest: Rechaza periodos imposibles y tipos de puesto desconocidos
+ok 71 - Rechaza periodos imposibles y tipos de puesto desconocidos
+  ---
+  duration_ms: 1.390484
+  type: 'test'
+  ...
+# Subtest: Los encabezados coinciden exactamente con la plantilla CargaMasivaHH.xlsx aportada por Operaciones
+ok 72 - Los encabezados coinciden exactamente con la plantilla CargaMasivaHH.xlsx aportada por Operaciones
+  ---
+  duration_ms: 0.723905
+  type: 'test'
+  ...
+# (node:3584) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3584) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-aprobacion-alertas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Aviso de hoy: obligatorio, voluntario o jornada sin verificar; lectura cero también lo cierra
+ok 73 - Aviso de hoy: obligatorio, voluntario o jornada sin verificar; lectura cero también lo cierra
+  ---
+  duration_ms: 3.00284
+  type: 'test'
+  ...
+# Subtest: Una aprobación futura no abre la charla antes de su fecha peruana
+ok 74 - Una aprobación futura no abre la charla antes de su fecha peruana
+  ---
+  duration_ms: 0.277596
+  type: 'test'
+  ...
+# Subtest: Aprobación y retiro: autorización desde sesión, nombre histórico, observación opcional y publicación no retroactiva
+ok 75 - Aprobación y retiro: autorización desde sesión, nombre histórico, observación opcional y publicación no retroactiva
+  ---
+  duration_ms: 1.021461
+  type: 'test'
+  ...
+# Subtest: Aviso autenticado y privado, consulta respuesta propia y no crea asistencia
+ok 76 - Aviso autenticado y privado, consulta respuesta propia y no crea asistencia
+  ---
+  duration_ms: 1.022923
+  type: 'test'
+  ...
+# (node:3600) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-fallo-pantalla.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La consulta distingue el fallo de publicación de la ausencia de una charla; no inventa una lectura
+ok 77 - La consulta distingue el fallo de publicación de la ausencia de una charla; no inventa una lectura
+  ---
+  duration_ms: 1.611014
+  type: 'test'
+  ...
+# Subtest: Contraste oscuro explícito y automático, referencia y ruta para TI
+ok 78 - Contraste oscuro explícito y automático, referencia y ruta para TI
+  ---
+  duration_ms: 0.442923
+  type: 'test'
+  ...
+# (node:3601) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-lectura-movil.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Lectura móvil conserva seguridad, envío real y autorización existente, con preguntas numeradas
+ok 79 - Lectura móvil conserva seguridad, envío real y autorización existente, con preguntas numeradas
+  ---
+  duration_ms: 0.751136
+  type: 'test'
+  ...
+# Subtest: Aviso flotante por persona y fecha, reabrible y sin registrar asistencia
+ok 80 - Aviso flotante por persona y fecha, reabrible y sin registrar asistencia
+  ---
+  duration_ms: 0.234812
+  type: 'test'
+  ...
+# Subtest: Escenas nuevas vinculadas a la versión exacta; sin reemplazo por fichas antiguas
+ok 81 - Escenas nuevas vinculadas a la versión exacta; sin reemplazo por fichas antiguas
+  ---
+  duration_ms: 69.354901
+  type: 'test'
+  ...
+# Subtest: Estilos de lectura acotados, referencias plegables y aviso no duplicado
+ok 82 - Estilos de lectura acotados, referencias plegables y aviso no duplicado
+  ---
+  duration_ms: 0.451496
+  type: 'test'
+  ...
+# (node:3614) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3614) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-publicacion-check-sql.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: El CHECK SQL final de SafetyTalk admite todas las modalidades que escribe el servidor
+ok 83 - El CHECK SQL final de SafetyTalk admite todas las modalidades que escribe el servidor
+  ---
+  duration_ms: 1.535962
+  type: 'test'
+  ...
+# Subtest: La corrección SQL es transaccional, no toca filas ni columnas
+ok 84 - La corrección SQL es transaccional, no toca filas ni columnas
+  ---
+  duration_ms: 0.405117
+  type: 'test'
+  ...
+# (node:3633) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3633) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-publicacion-diaria.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Difusión 398 días desde 29 noviembre, archivo previo intacto, corte Lima
+ok 85 - Difusión 398 días desde 29 noviembre, archivo previo intacto, corte Lima
+  ---
+  duration_ms: 13.517559
+  type: 'test'
+  ...
+# Subtest: Publicación educativa automática sin inventar aprobación; edición distinta o retirada bloqueada
+ok 86 - Publicación educativa automática sin inventar aprobación; edición distinta o retirada bloqueada
+  ---
+  duration_ms: 0.424606
+  type: 'test'
+  ...
+# Subtest: Cron autenticado, publicación transaccional idempotente y fallback de lectura
+ok 87 - Cron autenticado, publicación transaccional idempotente y fallback de lectura
+  ---
+  duration_ms: 0.565577
+  type: 'test'
+  ...
+# Subtest: Panel SSOMA muestra banco completo, permite retirar y registrar revisión real
+ok 88 - Panel SSOMA muestra banco completo, permite retirar y registrar revisión real
+  ---
+  duration_ms: 0.901871
+  type: 'test'
+  ...
+# (node:3639) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3639) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-revision-integracion.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Respuesta concurrente conserva una lectura y una auditoría; identidad comprobada en transacción
+ok 89 - Respuesta concurrente conserva una lectura y una auditoría; identidad comprobada en transacción
+  ---
+  duration_ms: 0.855502
+  type: 'test'
+  ...
+# Subtest: CI ejecuta prueba específica de charlas sobre PostgreSQL migrado y local desechable
+ok 90 - CI ejecuta prueba específica de charlas sobre PostgreSQL migrado y local desechable
+  ---
+  duration_ms: 0.806709
+  type: 'test'
+  ...
+# (node:3646) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3646) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-seguridad.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Calendario real y corte Perú
+ok 91 - Calendario real y corte Perú
+  ---
+  duration_ms: 1.552657
+  type: 'test'
+  ...
+# Subtest: Dos respuestas obligatorias, notas exactas 00/10/20
+ok 92 - Dos respuestas obligatorias, notas exactas 00/10/20
+  ---
+  duration_ms: 0.338237
+  type: 'test'
+  ...
+# Subtest: Rechaza preguntas sin retroalimentación o alternativas distintas
+ok 93 - Rechaza preguntas sin retroalimentación o alternativas distintas
+  ---
+  duration_ms: 0.43407
+  type: 'test'
+  ...
+# Subtest: Migración aditiva y unicidad de respuesta individual
+ok 94 - Migración aditiva y unicidad de respuesta individual
+  ---
+  duration_ms: 0.681161
+  type: 'test'
+  ...
+# Subtest: Lote original parcial: fechas y textos únicos, dos preguntas y sin aprobación inventada
+ok 95 - Lote original parcial: fechas y textos únicos, dos preguntas y sin aprobación inventada
+  ---
+  duration_ms: 7.141293
+  type: 'test'
+  ...
+# Subtest: Reunión real separada y sustentada con evidencia y participantes
+ok 96 - Reunión real separada y sustentada con evidencia y participantes
+  ---
+  duration_ms: 0.684246
+  type: 'test'
+  ...
+# Subtest: Enlaces visibles a rutina digital y charlas desde navegación
+ok 97 - Enlaces visibles a rutina digital y charlas desde navegación
+  ---
+  duration_ms: 0.370856
+  type: 'test'
+  ...
+# (node:3666) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3666) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-todos-colaboradores.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Todos los perfiles laborales con ficha acceden, proveedor externo y panel de proveedor no acceden
+ok 98 - Todos los perfiles laborales con ficha acceden, proveedor externo y panel de proveedor no acceden
+  ---
+  duration_ms: 6.818469
+  type: 'test'
+  ...
+# Subtest: Guardia activa o tareo validado: participación obligatoria; turno nocturno aún no iniciado: voluntaria
+ok 99 - Guardia activa o tareo validado: participación obligatoria; turno nocturno aún no iniciado: voluntaria
+  ---
+  duration_ms: 1.195612
+  type: 'test'
+  ...
+# Subtest: Descanso y vacaciones permiten responder; sin registro o con conflicto no se inventa jornada
+ok 100 - Descanso y vacaciones permiten responder; sin registro o con conflicto no se inventa jornada
+  ---
+  duration_ms: 0.52691
+  type: 'test'
+  ...
+# Subtest: Cumplimiento obligatorio separado de lecturas voluntarias; calificación cero sí registra comprensión evaluada
+ok 101 - Cumplimiento obligatorio separado de lecturas voluntarias; calificación cero sí registra comprensión evaluada
+  ---
+  duration_ms: 1.060709
+  type: 'test'
+  ...
+# Subtest: Servidor conserva identidad única, publicación válida, trazabilidad y separación de asistencia
+ok 102 - Servidor conserva identidad única, publicación válida, trazabilidad y separación de asistencia
+  ---
+  duration_ms: 1.103865
+  type: 'test'
+  ...
+# (node:3673) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3673) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/charlas-version-borrador.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Control de edición: no se sobrescriben cambios concurrentes ni contenido protegido
+ok 103 - Control de edición: no se sobrescriben cambios concurrentes ni contenido protegido
+  ---
+  duration_ms: 0.952097
+  type: 'test'
+  ...
+# Subtest: Comparación incluye las preguntas y referencias, no solo el texto
+ok 104 - Comparación incluye las preguntas y referencias, no solo el texto
+  ---
+  duration_ms: 21.970168
+  type: 'test'
+  ...
+# Subtest: Sustitución explícita exige SSOMA, motivo, confirmación y conserva la versión anterior
+ok 105 - Sustitución explícita exige SSOMA, motivo, confirmación y conserva la versión anterior
+  ---
+  duration_ms: 0.581031
+  type: 'test'
+  ...
+# Subtest: Publicación por periodo: sólo fechas vigentes y futuras del calendario
+ok 106 - Publicación por periodo: sólo fechas vigentes y futuras del calendario
+  ---
+  duration_ms: 1.613368
+  type: 'test'
+  ...
+# Subtest: Autorización masiva mantiene aprobación SSOMA, exclusión de retiradas y bitácora por versión
+ok 107 - Autorización masiva mantiene aprobación SSOMA, exclusión de retiradas y bitácora por versión
+  ---
+  duration_ms: 0.386349
+  type: 'test'
+  ...
+# Subtest: Cumplimiento: programación futura, guardia vigente y ausencia no son incumplimientos
+ok 108 - Cumplimiento: programación futura, guardia vigente y ausencia no son incumplimientos
+  ---
+  duration_ms: 0.386689
+  type: 'test'
+  ...
+# (node:3680) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3680) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/colaborador-propietario-alta.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Titularidad exacta por DNI y nombre normalizado
+ok 109 - Titularidad exacta por DNI y nombre normalizado
+  ---
+  duration_ms: 2.414068
+  type: 'test'
+  ...
+# Subtest: Reutilización exige propietario activo sin ficha laboral, sin privilegios especiales y clave temporal ya cambiada
+ok 110 - Reutilización exige propietario activo sin ficha laboral, sin privilegios especiales y clave temporal ya cambiada
+  ---
+  duration_ms: 0.439348
+  type: 'test'
+  ...
+# Subtest: Propietario y conductor conservan aislamiento de panel
+ok 111 - Propietario y conductor conservan aislamiento de panel
+  ---
+  duration_ms: 0.661071
+  type: 'test'
+  ...
+# Subtest: Conexión estática del alta, ficha, auditoría y temas
+ok 112 - Conexión estática del alta, ficha, auditoría y temas
+  ---
+  duration_ms: 0.901541
+  type: 'test'
+  ...
+# (node:3699) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3699) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/colaboradores-compat.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Colaboradores: esquema completo habilita lectura y formularios
+ok 113 - Colaboradores: esquema completo habilita lectura y formularios
+  ---
+  duration_ms: 2.024314
+  type: 'test'
+  ...
+# Subtest: Colaboradores: columna faltante permite ver registros históricos sin modificar
+ok 114 - Colaboradores: columna faltante permite ver registros históricos sin modificar
+  ---
+  duration_ms: 0.399969
+  type: 'test'
+  ...
+# Subtest: Colaboradores: catálogo faltante deshabilita cambios pero muestra padrón
+ok 115 - Colaboradores: catálogo faltante deshabilita cambios pero muestra padrón
+  ---
+  duration_ms: 0.337897
+  type: 'test'
+  ...
+# Subtest: Colaboradores: migración ausente para ambos elementos mantiene consulta
+ok 116 - Colaboradores: migración ausente para ambos elementos mantiene consulta
+  ---
+  duration_ms: 0.289173
+  type: 'test'
+  ...
+# Subtest: Colaboradores: falla de conexión nunca se oculta ni se muestra como padrón vacío
+ok 117 - Colaboradores: falla de conexión nunca se oculta ni se muestra como padrón vacío
+  ---
+  duration_ms: 0.815622
+  type: 'test'
+  ...
+# Subtest: Colaboradores: si tampoco existe la tabla Worker no oculta el error
+ok 118 - Colaboradores: si tampoco existe la tabla Worker no oculta el error
+  ---
+  duration_ms: 0.252008
+  type: 'test'
+  ...
+# Subtest: Colaboradores: solo se degradan P2021 y P2022
+ok 119 - Colaboradores: solo se degradan P2021 y P2022
+  ---
+  duration_ms: 0.241352
+  type: 'test'
+  ...
+# Subtest: Colaboradores: formularios solo aparecen cuando esquema completo
+ok 120 - Colaboradores: formularios solo aparecen cuando esquema completo
+  ---
+  duration_ms: 2.272436
+  type: 'test'
+  ...
+# (node:3700) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3700) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/colaboradores-sesion-segura.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: sesión selecciona exclusivamente identidad mínima, sin nueva columna
+ok 121 - sesión selecciona exclusivamente identidad mínima, sin nueva columna
+  ---
+  duration_ms: 2.329211
+  type: 'test'
+  ...
+# Subtest: la carga de sesión y las pausas conservan el nombre del trabajador
+ok 122 - la carga de sesión y las pausas conservan el nombre del trabajador
+  ---
+  duration_ms: 0.243865
+  type: 'test'
+  ...
+# Subtest: el error SQL de columna faltante no se comunica como lista vacía
+ok 123 - el error SQL de columna faltante no se comunica como lista vacía
+  ---
+  duration_ms: 1.061411
+  type: 'test'
+  ...
+# Subtest: las interrupciones y privilegios se diferencian de errores de esquema
+ok 124 - las interrupciones y privilegios se diferencian de errores de esquema
+  ---
+  duration_ms: 0.297667
+  type: 'test'
+  ...
+# Subtest: Colaboradores captura fallos de lectura sin habilitar formularios
+ok 125 - Colaboradores captura fallos de lectura sin habilitar formularios
+  ---
+  duration_ms: 2.506647
+  type: 'test'
+  ...
+# (node:3711) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3711) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/consolidacion-proveedor-rutina.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Tres perfiles conservan una cuenta y aíslan el proveedor
+ok 126 - Tres perfiles conservan una cuenta y aíslan el proveedor
+  ---
+  duration_ms: 1.829332
+  type: 'test'
+  ...
+# Subtest: Proveedor externo y conductor proveedor no reciben área administrativa ficticia
+ok 127 - Proveedor externo y conductor proveedor no reciben área administrativa ficticia
+  ---
+  duration_ms: 0.39318
+  type: 'test'
+  ...
+# Subtest: Alta de proveedor exige verificación de DNI y no sobrescribe credenciales laborales
+ok 128 - Alta de proveedor exige verificación de DNI y no sobrescribe credenciales laborales
+  ---
+  duration_ms: 0.403475
+  type: 'test'
+  ...
+# Subtest: PDF proveedor: control de rol, dueño y documento verificado en servidor
+ok 129 - PDF proveedor: control de rol, dueño y documento verificado en servidor
+  ---
+  duration_ms: 0.347691
+  type: 'test'
+  ...
+# Subtest: Distribución variable, repuesto y datos individuales
+ok 130 - Distribución variable, repuesto y datos individuales
+  ---
+  duration_ms: 0.842423
+  type: 'test'
+  ...
+# Subtest: Neumáticos quedan en instantánea histórica, no se cambia inventario automáticamente
+ok 131 - Neumáticos quedan en instantánea histórica, no se cambia inventario automáticamente
+  ---
+  duration_ms: 0.271767
+  type: 'test'
+  ...
+# Subtest: Ficha maestra permite botiquín detallado y DASH CAM en camioneta, no DVR ni EPP personal
+ok 132 - Ficha maestra permite botiquín detallado y DASH CAM en camioneta, no DVR ni EPP personal
+  ---
+  duration_ms: 1.949211
+  type: 'test'
+  ...
+# (node:3732) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3732) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/contrasenas-administradas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Política: acepta contraseña individual de 8 o más caracteres que coincide
+ok 133 - Política: acepta contraseña individual de 8 o más caracteres que coincide
+  ---
+  duration_ms: 1.165186
+  type: 'test'
+  ...
+# Subtest: Política: acepta exactamente 8 caracteres
+ok 134 - Política: acepta exactamente 8 caracteres
+  ---
+  duration_ms: 0.174422
+  type: 'test'
+  ...
+# Subtest: Política: rechaza contraseña de 7 caracteres
+ok 135 - Política: rechaza contraseña de 7 caracteres
+  ---
+  duration_ms: 0.449003
+  type: 'test'
+  ...
+# Subtest: Política: rechaza confirmación distinta
+ok 136 - Política: rechaza confirmación distinta
+  ---
+  duration_ms: 0.155393
+  type: 'test'
+  ...
+# Subtest: Política: rechaza longitud excesiva
+ok 137 - Política: rechaza longitud excesiva
+  ---
+  duration_ms: 0.276795
+  type: 'test'
+  ...
+# Subtest: Política: ADMIN puede restablecer otra cuenta activa
+ok 138 - Política: ADMIN puede restablecer otra cuenta activa
+  ---
+  duration_ms: 0.212388
+  type: 'test'
+  ...
+# Subtest: Política: reset propio requiere contraseña actual
+ok 139 - Política: reset propio requiere contraseña actual
+  ---
+  duration_ms: 0.205618
+  type: 'test'
+  ...
+# Subtest: Política: no permite reset de cuenta inactiva
+ok 140 - Política: no permite reset de cuenta inactiva
+  ---
+  duration_ms: 0.137336
+  type: 'test'
+  ...
+# Subtest: Acceso: claves voluntarias de colaboradores y excepción segura para propietario temporal
+ok 141 - Acceso: claves voluntarias de colaboradores y excepción segura para propietario temporal
+  ---
+  duration_ms: 2.176392
+  type: 'test'
+  ...
+# Subtest: Altas y seed: contraseñas asignadas estables, no temporales
+ok 142 - Altas y seed: contraseñas asignadas estables, no temporales
+  ---
+  duration_ms: 1.197911
+  type: 'test'
+  ...
+# Subtest: ADMIN: reset verifica rol, audita cambio y revoca todas las sesiones
+ok 143 - ADMIN: reset verifica rol, audita cambio y revoca todas las sesiones
+  ---
+  duration_ms: 0.549884
+  type: 'test'
+  ...
+# Subtest: ADMIN: formularios de creación y reset con confirmación
+ok 144 - ADMIN: formularios de creación y reset con confirmación
+  ---
+  duration_ms: 0.45399
+  type: 'test'
+  ...
+# Subtest: Restablecimiento avisa al ADMIN que la contraseña se actualizó
+ok 145 - Restablecimiento avisa al ADMIN que la contraseña se actualizó
+  ---
+  duration_ms: 0.415273
+  type: 'test'
+  ...
+# Subtest: Cambio voluntario exige clave anterior y confirma nueva clave
+ok 146 - Cambio voluntario exige clave anterior y confirma nueva clave
+  ---
+  duration_ms: 0.205819
+  type: 'test'
+  ...
+# Subtest: Restablecer otra contraseña requiere comprobar la clave actual del ADMIN
+ok 147 - Restablecer otra contraseña requiere comprobar la clave actual del ADMIN
+  ---
+  duration_ms: 0.579478
+  type: 'test'
+  ...
+# (node:3733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3733) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/contraste-paleta-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Menú lateral claro muestra texto legible con contraste mínimo 4.5:1
+ok 148 - Menú lateral claro muestra texto legible con contraste mínimo 4.5:1
+  ---
+  duration_ms: 1.326137
+  type: 'test'
+  ...
+# Subtest: Selección activa no tiene marco negro y usa rojo suave corporativo
+ok 149 - Selección activa no tiene marco negro y usa rojo suave corporativo
+  ---
+  duration_ms: 0.272088
+  type: 'test'
+  ...
+# Subtest: Texto de botones principales es legible
+ok 150 - Texto de botones principales es legible
+  ---
+  duration_ms: 0.214141
+  type: 'test'
+  ...
+# Subtest: Paleta gris rojo sin alterar esquema ni acciones
+ok 151 - Paleta gris rojo sin alterar esquema ni acciones
+  ---
+  duration_ms: 0.400861
+  type: 'test'
+  ...
+# (node:3746) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3746) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/correcciones-operativas-23nov.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: El celular es opcional y se consulta sin disparar una llamada
+ok 152 - El celular es opcional y se consulta sin disparar una llamada
+  ---
+  duration_ms: 1.743744
+  type: 'test'
+  ...
+# Subtest: Licencia particular A-I puede registrarse sin convertir al usuario en conductor
+ok 153 - Licencia particular A-I puede registrarse sin convertir al usuario en conductor
+  ---
+  duration_ms: 0.40671
+  type: 'test'
+  ...
+# Subtest: Al registrar licencia exige categoría y vencimiento, pero no exige licencia si no tiene
+ok 154 - Al registrar licencia exige categoría y vencimiento, pero no exige licencia si no tiene
+  ---
+  duration_ms: 0.397636
+  type: 'test'
+  ...
+# Subtest: Gerencia y Recursos Humanos seleccionan sus propios paneles, con la misma cuenta
+ok 155 - Gerencia y Recursos Humanos seleccionan sus propios paneles, con la misma cuenta
+  ---
+  duration_ms: 1.928871
+  type: 'test'
+  ...
+# Subtest: Homologación y Almacén permanecen funciones, no paneles administrativos inventados
+ok 156 - Homologación y Almacén permanecen funciones, no paneles administrativos inventados
+  ---
+  duration_ms: 0.336133
+  type: 'test'
+  ...
+# Subtest: Un cruce real de guardias se rechaza; guardias consecutivas no se cruzan
+ok 157 - Un cruce real de guardias se rechaza; guardias consecutivas no se cruzan
+  ---
+  duration_ms: 0.652939
+  type: 'test'
+  ...
+# Subtest: La migración de datos es aditiva y conserva las fichas y usuarios
+ok 158 - La migración de datos es aditiva y conserva las fichas y usuarios
+  ---
+  duration_ms: 0.599108
+  type: 'test'
+  ...
+# Subtest: No se elimina el 404 corregido de las fichas de colaboradores
+ok 159 - No se elimina el 404 corregido de las fichas de colaboradores
+  ---
+  duration_ms: 0.201202
+  type: 'test'
+  ...
+# (node:3761) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3761) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/creditos-creador.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Los créditos identifican al creador y la empresa sin atribución ambigua
+ok 160 - Los créditos identifican al creador y la empresa sin atribución ambigua
+  ---
+  duration_ms: 0.999097
+  type: 'test'
+  ...
+# Subtest: Los créditos se muestran en una página privada y sin edición desde la interfaz
+ok 161 - Los créditos se muestran en una página privada y sin edición desde la interfaz
+  ---
+  duration_ms: 0.226429
+  type: 'test'
+  ...
+# Subtest: Hay acceso a los créditos en escritorio, móvil y pie de página
+ok 162 - Hay acceso a los créditos en escritorio, móvil y pie de página
+  ---
+  duration_ms: 0.26725
+  type: 'test'
+  ...
+# (node:3772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3772) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/cumpleanos-regimen-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Fecha civil de nacimiento: no hay corrimiento al día anterior en Perú
+ok 163 - Fecha civil de nacimiento: no hay corrimiento al día anterior en Perú
+  ---
+  duration_ms: 1.390664
+  type: 'test'
+  ...
+# Subtest: Cumpleaños, año bisiesto y ventana de siete días
+ok 164 - Cumpleaños, año bisiesto y ventana de siete días
+  ---
+  duration_ms: 0.276274
+  type: 'test'
+  ...
+# Subtest: Régimen 14x7: subida no cuenta, día 14 incluye bajada, siguiente fecha inicia descanso
+ok 165 - Régimen 14x7: subida no cuenta, día 14 incluye bajada, siguiente fecha inicia descanso
+  ---
+  duration_ms: 2.04175
+  type: 'test'
+  ...
+# Subtest: Régimen nocturno y personalizado no duplican jornada civil y conservan intervalos
+ok 166 - Régimen nocturno y personalizado no duplican jornada civil y conservan intervalos
+  ---
+  duration_ms: 0.303155
+  type: 'test'
+  ...
+# Subtest: Tres perfiles separados, propietario no hereda permisos laborales
+ok 167 - Tres perfiles separados, propietario no hereda permisos laborales
+  ---
+  duration_ms: 0.885057
+  type: 'test'
+  ...
+# Subtest: Nuevos permisos, formulario y migración aditiva están conectados
+ok 168 - Nuevos permisos, formulario y migración aditiva están conectados
+  ---
+  duration_ms: 0.738327
+  type: 'test'
+  ...
+# (node:3779) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/custodia-acta-imprimible.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: cada acta imprimible se obtiene del registro histórico exacto y controla acceso
+ok 169 - cada acta imprimible se obtiene del registro histórico exacto y controla acceso
+  ---
+  duration_ms: 0.72749
+  type: 'test'
+  ...
+# Subtest: la impresión conserva cantidades, diferencias y estados de revisión sin simular firmas
+ok 170 - la impresión conserva cantidades, diferencias y estados de revisión sin simular firmas
+  ---
+  duration_ms: 0.434021
+  type: 'test'
+  ...
+# Subtest: ADMIN tiene permiso explícito a evidencia de CUSTODIA en presign y descarga
+ok 171 - ADMIN tiene permiso explícito a evidencia de CUSTODIA en presign y descarga
+  ---
+  duration_ms: 0.254742
+  type: 'test'
+  ...
+# (node:3794) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3794) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/custodia-firmas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: hash estable al cambiar orden de inventario; detecta modificaciones de contenido
+ok 172 - hash estable al cambiar orden de inventario; detecta modificaciones de contenido
+  ---
+  duration_ms: 9.582602
+  type: 'test'
+  ...
+# Subtest: solo permite dos firmas y asigna el nombre correcto por lado
+ok 173 - solo permite dos firmas y asigna el nombre correcto por lado
+  ---
+  duration_ms: 0.281342
+  type: 'test'
+  ...
+# Subtest: trazo mínimo detecta firmas vacías, puntos falsos y coordenadas inválidas
+ok 174 - trazo mínimo detecta firmas vacías, puntos falsos y coordenadas inválidas
+  ---
+  duration_ms: 0.36662
+  type: 'test'
+  ...
+# Subtest: estructura requiere una firma por lado, evidencia privada, restricción temporal y auditoría
+ok 175 - estructura requiere una firma por lado, evidencia privada, restricción temporal y auditoría
+  ---
+  duration_ms: 0.668474
+  type: 'test'
+  ...
+# (node:3805) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3805) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/custodia-flota-variada.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: la devolución exige revisar cada componente y no admite ítems añadidos arbitrariamente
+ok 176 - la devolución exige revisar cada componente y no admite ítems añadidos arbitrariamente
+  ---
+  duration_ms: 1.39282
+  type: 'test'
+  ...
+# Subtest: compara contra instantánea de entrega individual, con faltantes y daños
+ok 177 - compara contra instantánea de entrega individual, con faltantes y daños
+  ---
+  duration_ms: 0.270195
+  type: 'test'
+  ...
+# Subtest: requiere motivo de diferencias y valida kilometraje/combustible
+ok 178 - requiere motivo de diferencias y valida kilometraje/combustible
+  ---
+  duration_ms: 0.34009
+  type: 'test'
+  ...
+# Subtest: no permite conformidades con diferencias u órdenes sin resolver
+ok 179 - no permite conformidades con diferencias u órdenes sin resolver
+  ---
+  duration_ms: 0.205058
+  type: 'test'
+  ...
+# Subtest: flota diversa usa catálogos diferenciados y no una lista única
+ok 180 - flota diversa usa catálogos diferenciados y no una lista única
+  ---
+  duration_ms: 2.504469
+  type: 'test'
+  ...
+# Subtest: el formulario de actas utiliza el inventario propio y no clona un estándar universal
+ok 181 - el formulario de actas utiliza el inventario propio y no clona un estándar universal
+  ---
+  duration_ms: 0.318998
+  type: 'test'
+  ...
+# (node:3811) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3811) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/custodia-fotos.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: la huella v2 detecta una foto añadida, retirada o cambiada y es estable ante reordenación
+ok 182 - la huella v2 detecta una foto añadida, retirada o cambiada y es estable ante reordenación
+  ---
+  duration_ms: 6.549309
+  type: 'test'
+  ...
+# Subtest: el hash v1 conserva el esquema anterior aunque existan fotos en un objeto de test
+ok 183 - el hash v1 conserva el esquema anterior aunque existan fotos en un objeto de test
+  ---
+  duration_ms: 0.35312
+  type: 'test'
+  ...
+# Subtest: exige foto ante daño u observación y no exige foto solo por faltante
+ok 184 - exige foto ante daño u observación y no exige foto solo por faltante
+  ---
+  duration_ms: 27.642368
+  type: 'test'
+  ...
+# Subtest: rechaza claves ajenas, duplicadas, foto excesivas y campos con archivos
+ok 185 - rechaza claves ajenas, duplicadas, foto excesivas y campos con archivos
+  ---
+  duration_ms: 0.838007
+  type: 'test'
+  ...
+# Subtest: verifica propiedad, confirmación, finalidad y MIME de cada foto
+ok 186 - verifica propiedad, confirmación, finalidad y MIME de cada foto
+  ---
+  duration_ms: 5.978533
+  type: 'test'
+  ...
+# Subtest: la estructura enlaza imágenes a ítems antes de la firma, con rutas privadas
+ok 187 - la estructura enlaza imágenes a ítems antes de la firma, con rutas privadas
+  ---
+  duration_ms: 0.847853
+  type: 'test'
+  ...
+# Subtest: la huella v3 incluye evidencia principal y entrega relacionada; v1 y v2 permanecen compatibles
+ok 188 - la huella v3 incluye evidencia principal y entrega relacionada; v1 y v2 permanecen compatibles
+  ---
+  duration_ms: 0.376986
+  type: 'test'
+  ...
+# (node:3823) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3823) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/diagnostico-colaboradores.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Diagnóstico de Colaboradores restringido a ADMIN y sin filas personales en respuesta
+ok 189 - Diagnóstico de Colaboradores restringido a ADMIN y sin filas personales en respuesta
+  ---
+  duration_ms: 0.85934
+  type: 'test'
+  ...
+# Subtest: Diagnóstico de módulos valida columna nueva y catálogo WorkArea, no solo count
+ok 190 - Diagnóstico de módulos valida columna nueva y catálogo WorkArea, no solo count
+  ---
+  duration_ms: 0.255564
+  type: 'test'
+  ...
+# Subtest: Health verifica WorkArea y la columna secundaria, no solo Worker
+ok 191 - Health verifica WorkArea y la columna secundaria, no solo Worker
+  ---
+  duration_ms: 0.1669
+  type: 'test'
+  ...
+# Subtest: Error Colaboradores ofrece diagnóstico exclusivo de administrador
+ok 192 - Error Colaboradores ofrece diagnóstico exclusivo de administrador
+  ---
+  duration_ms: 0.136315
+  type: 'test'
+  ...
+# (node:3842) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3842) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/estabilizacion-27nov.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Cuenta dual: RRHH no inicia ni finaliza servicios desde su panel aunque tenga Operaciones
+ok 193 - Cuenta dual: RRHH no inicia ni finaliza servicios desde su panel aunque tenga Operaciones
+  ---
+  duration_ms: 2.528926
+  type: 'test'
+  ...
+# Subtest: Diagnóstico enumera exactamente las migraciones del paquete
+ok 194 - Diagnóstico enumera exactamente las migraciones del paquete
+  ---
+  duration_ms: 1.186101
+  type: 'test'
+  ...
+# Subtest: Propietario temporal no accede a APIs ni acciones; cambiar clave conserva acceso específico
+ok 195 - Propietario temporal no accede a APIs ni acciones; cambiar clave conserva acceso específico
+  ---
+  duration_ms: 1.342905
+  type: 'test'
+  ...
+# Subtest: SSOMA serializa agregar, verificar, cerrar y reabrir; mantiene autoría previa
+ok 196 - SSOMA serializa agregar, verificar, cerrar y reabrir; mantiene autoría previa
+  ---
+  duration_ms: 4.551582
+  type: 'test'
+  ...
+# Subtest: Aptitud: la actualización preserva estado anterior y auditoría dentro de la transacción
+ok 197 - Aptitud: la actualización preserva estado anterior y auditoría dentro de la transacción
+  ---
+  duration_ms: 0.467822
+  type: 'test'
+  ...
+# Subtest: Odómetro: lectura, validación, escritura y auditoría en una transacción serializable
+ok 198 - Odómetro: lectura, validación, escritura y auditoría en una transacción serializable
+  ---
+  duration_ms: 0.487802
+  type: 'test'
+  ...
+# Subtest: Adjuntos nuevos de expedientes comprueban el actor que los subió
+ok 199 - Adjuntos nuevos de expedientes comprueban el actor que los subió
+  ---
+  duration_ms: 1.374663
+  type: 'test'
+  ...
+# Subtest: Cambio voluntario no sobrescribe una contraseña restablecida simultáneamente
+ok 200 - Cambio voluntario no sobrescribe una contraseña restablecida simultáneamente
+  ---
+  duration_ms: 0.183505
+  type: 'test'
+  ...
+# Subtest: Inicio y cambio de unidad bloquean otro servicio que permanece EN_CURSO, sin depender del horario planificado
+ok 201 - Inicio y cambio de unidad bloquean otro servicio que permanece EN_CURSO, sin depender del horario planificado
+  ---
+  duration_ms: 1.037958
+  type: 'test'
+  ...
+# Subtest: Inspección usa el área elegida y revalida la asignación dentro de la transacción
+ok 202 - Inspección usa el área elegida y revalida la asignación dentro de la transacción
+  ---
+  duration_ms: 0.585038
+  type: 'test'
+  ...
+# Subtest: Health permite identificar la versión y commit del despliegue sin mostrar datos privados
+ok 203 - Health permite identificar la versión y commit del despliegue sin mostrar datos privados
+  ---
+  duration_ms: 0.338618
+  type: 'test'
+  ...
+# (node:3849) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3849) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/estructura.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Se conservan los 18 módulos anteriores y se añaden dos simulacros
+ok 204 - Se conservan los 18 módulos anteriores y se añaden dos simulacros
+  ---
+  duration_ms: 1.25252
+  type: 'test'
+  ...
+# Subtest: No hay archivos heredados ni scripts de sistema no autorizados
+ok 205 - No hay archivos heredados ni scripts de sistema no autorizados
+  ---
+  duration_ms: 13.306462
+  type: 'test'
+  ...
+# Subtest: Prisma define 53 modelos y 12 enumeraciones
+ok 206 - Prisma define 53 modelos y 12 enumeraciones
+  ---
+  duration_ms: 0.362164
+  type: 'test'
+  ...
+# Subtest: Migración contiene tablas base
+ok 207 - Migración contiene tablas base
+  ---
+  duration_ms: 0.340742
+  type: 'test'
+  ...
+# Subtest: Seed nunca incluye credenciales públicas
+ok 208 - Seed nunca incluye credenciales públicas
+  ---
+  duration_ms: 0.325559
+  type: 'test'
+  ...
+# Subtest: No se habilita un cierre SSOMA por cambio visual de estado
+ok 209 - No se habilita un cierre SSOMA por cambio visual de estado
+  ---
+  duration_ms: 0.458758
+  type: 'test'
+  ...
+# Subtest: Cuestionarios con dos intentos por defecto
+ok 210 - Cuestionarios con dos intentos por defecto
+  ---
+  duration_ms: 0.34608
+  type: 'test'
+  ...
+# Subtest: Existe una sola ficha maestra por trabajador
+ok 211 - Existe una sola ficha maestra por trabajador
+  ---
+  duration_ms: 0.213721
+  type: 'test'
+  ...
+# Subtest: Server Actions llevan la directiva use server al principio
+ok 212 - Server Actions llevan la directiva use server al principio
+  ---
+  duration_ms: 0.86634
+  type: 'test'
+  ...
+# Subtest: No se expone un administrador demo con clave conocida
+ok 213 - No se expone un administrador demo con clave conocida
+  ---
+  duration_ms: 0.928323
+  type: 'test'
+  ...
+# Subtest: El seed demo se restringe a una base aislada
+ok 214 - El seed demo se restringe a una base aislada
+  ---
+  duration_ms: 0.24666
+  type: 'test'
+  ...
+# Subtest: Cambios de áreas se registran y se revocan sesiones al inactivar
+ok 215 - Cambios de áreas se registran y se revocan sesiones al inactivar
+  ---
+  duration_ms: 0.424768
+  type: 'test'
+  ...
+# Subtest: No hay migraciones destructivas automáticas
+ok 216 - No hay migraciones destructivas automáticas
+  ---
+  duration_ms: 0.688724
+  type: 'test'
+  ...
+# Subtest: Evidencias privadas no se escriben en carpeta pública
+ok 217 - Evidencias privadas no se escriben en carpeta pública
+  ---
+  duration_ms: 0.162233
+  type: 'test'
+  ...
+# Subtest: La carga de evidencias se autoriza por finalidad
+ok 218 - La carga de evidencias se autoriza por finalidad
+  ---
+  duration_ms: 0.108533
+  type: 'test'
+  ...
+# Subtest: Prisma y migración incluyen activos de evidencias
+ok 219 - Prisma y migración incluyen activos de evidencias
+  ---
+  duration_ms: 0.222664
+  type: 'test'
+  ...
+# Subtest: El acceso de propietario restringe sus vehículos
+ok 220 - El acceso de propietario restringe sus vehículos
+  ---
+  duration_ms: 0.597367
+  type: 'test'
+  ...
+# Subtest: Se aplica idempotencia por identificador de evento
+ok 221 - Se aplica idempotencia por identificador de evento
+  ---
+  duration_ms: 0.257186
+  type: 'test'
+  ...
+# (node:3850) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3850) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/evidencias-inmutabilidad.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: el PUT firmado exige condición de solo creación y los clientes la envían
+ok 222 - el PUT firmado exige condición de solo creación y los clientes la envían
+  ---
+  duration_ms: 1.21924
+  type: 'test'
+  ...
+# Subtest: al confirmar el objeto se contrasta tamaño declarado y no se reescribe la confirmación
+ok 223 - al confirmar el objeto se contrasta tamaño declarado y no se reescribe la confirmación
+  ---
+  duration_ms: 0.283345
+  type: 'test'
+  ...
+# Subtest: migración aditiva permite huellas nuevas preservando actas anteriores
+ok 224 - migración aditiva permite huellas nuevas preservando actas anteriores
+  ---
+  duration_ms: 0.512189
+  type: 'test'
+  ...
+# Subtest: acta imprimible incluye fotografías también en la versión v3
+ok 225 - acta imprimible incluye fotografías también en la versión v3
+  ---
+  duration_ms: 0.264407
+  type: 'test'
+  ...
+# (node:3875) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3875) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/fechas-operaciones.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Hora Perú fija -05 al programar guardia diurna
+ok 226 - Hora Perú fija -05 al programar guardia diurna
+  ---
+  duration_ms: 2.107182
+  type: 'test'
+  ...
+# Subtest: Turno nocturno al día siguiente no se convierte a otra fecha equivocada
+ok 227 - Turno nocturno al día siguiente no se convierte a otra fecha equivocada
+  ---
+  duration_ms: 3.478411
+  type: 'test'
+  ...
+# Subtest: Vencimiento por fecha abarca fin de día Perú
+ok 228 - Vencimiento por fecha abarca fin de día Perú
+  ---
+  duration_ms: 0.387281
+  type: 'test'
+  ...
+# Subtest: Calendario bisiesto y 29 de febrero
+ok 229 - Calendario bisiesto y 29 de febrero
+  ---
+  duration_ms: 0.562134
+  type: 'test'
+  ...
+# Subtest: Acepta fechas ISO explícitamente zonificadas
+ok 230 - Acepta fechas ISO explícitamente zonificadas
+  ---
+  duration_ms: 0.225238
+  type: 'test'
+  ...
+# (node:3881) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3881) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/ficha-colaborador-ruta.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Toda ficha del padrón abre una ruta dinámica existente
+ok 231 - Toda ficha del padrón abre una ruta dinámica existente
+  ---
+  duration_ms: 0.903696
+  type: 'test'
+  ...
+# Subtest: Ficha consulta al trabajador existente, no lo crea ni duplica
+ok 232 - Ficha consulta al trabajador existente, no lo crea ni duplica
+  ---
+  duration_ms: 0.198578
+  type: 'test'
+  ...
+# Subtest: Ficha comprueba autenticación, panel y permiso en el servidor
+ok 233 - Ficha comprueba autenticación, panel y permiso en el servidor
+  ---
+  duration_ms: 0.113761
+  type: 'test'
+  ...
+# Subtest: No expone contraseñas ni contenido médico
+ok 234 - No expone contraseñas ni contenido médico
+  ---
+  duration_ms: 0.152268
+  type: 'test'
+  ...
+# Subtest: Ficha soporta lectura compatible si falta segunda área
+ok 235 - Ficha soporta lectura compatible si falta segunda área
+  ---
+  duration_ms: 0.418879
+  type: 'test'
+  ...
+# (node:3888) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/flota-identificacion-minima.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Alta y ficha vehicular sin VIN ni número de motor
+ok 236 - Alta y ficha vehicular sin VIN ni número de motor
+  ---
+  duration_ms: 1.237868
+  type: 'test'
+  ...
+# Subtest: Alta y edición no escriben ni borran identificadores técnicos históricos
+ok 237 - Alta y edición no escriben ni borran identificadores técnicos históricos
+  ---
+  duration_ms: 0.644066
+  type: 'test'
+  ...
+# (node:3908) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3908) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/flota-integral.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Flota CAMIONETA: catálogo consistente sin ítems duplicados
+ok 238 - Flota CAMIONETA: catálogo consistente sin ítems duplicados
+  ---
+  duration_ms: 1.116365
+  type: 'test'
+  ...
+# Subtest: Flota CAMIONETA: checklist con todos conformes
+ok 239 - Flota CAMIONETA: checklist con todos conformes
+  ---
+  duration_ms: 0.500241
+  type: 'test'
+  ...
+# Subtest: Flota CAMIONETA: hallazgo crítico genera estado crítico
+ok 240 - Flota CAMIONETA: hallazgo crítico genera estado crítico
+  ---
+  duration_ms: 0.312479
+  type: 'test'
+  ...
+# Subtest: Flota CAMIONETA: no acepta checklist incompleto
+ok 241 - Flota CAMIONETA: no acepta checklist incompleto
+  ---
+  duration_ms: 0.341052
+  type: 'test'
+  ...
+# Subtest: Flota CAMIONETA: no acepta NO_APLICA en elemento obligatorio
+ok 242 - Flota CAMIONETA: no acepta NO_APLICA en elemento obligatorio
+  ---
+  duration_ms: 0.174341
+  type: 'test'
+  ...
+# Subtest: Flota CAMIONETA: inventario catálogo único y cantidades
+ok 243 - Flota CAMIONETA: inventario catálogo único y cantidades
+  ---
+  duration_ms: 0.164297
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: catálogo consistente sin ítems duplicados
+ok 244 - Flota MICROBUS: catálogo consistente sin ítems duplicados
+  ---
+  duration_ms: 0.16028
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: checklist con todos conformes
+ok 245 - Flota MICROBUS: checklist con todos conformes
+  ---
+  duration_ms: 0.154752
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: hallazgo crítico genera estado crítico
+ok 246 - Flota MICROBUS: hallazgo crítico genera estado crítico
+  ---
+  duration_ms: 0.303545
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: no acepta checklist incompleto
+ok 247 - Flota MICROBUS: no acepta checklist incompleto
+  ---
+  duration_ms: 0.271067
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: no acepta NO_APLICA en elemento obligatorio
+ok 248 - Flota MICROBUS: no acepta NO_APLICA en elemento obligatorio
+  ---
+  duration_ms: 0.146299
+  type: 'test'
+  ...
+# Subtest: Flota MICROBUS: inventario catálogo único y cantidades
+ok 249 - Flota MICROBUS: inventario catálogo único y cantidades
+  ---
+  duration_ms: 0.061673
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: catálogo consistente sin ítems duplicados
+ok 250 - Flota MINIBUS: catálogo consistente sin ítems duplicados
+  ---
+  duration_ms: 0.055874
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: checklist con todos conformes
+ok 251 - Flota MINIBUS: checklist con todos conformes
+  ---
+  duration_ms: 0.098578
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: hallazgo crítico genera estado crítico
+ok 252 - Flota MINIBUS: hallazgo crítico genera estado crítico
+  ---
+  duration_ms: 0.090125
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: no acepta checklist incompleto
+ok 253 - Flota MINIBUS: no acepta checklist incompleto
+  ---
+  duration_ms: 0.048142
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: no acepta NO_APLICA en elemento obligatorio
+ok 254 - Flota MINIBUS: no acepta NO_APLICA en elemento obligatorio
+  ---
+  duration_ms: 0.73963
+  type: 'test'
+  ...
+# Subtest: Flota MINIBUS: inventario catálogo único y cantidades
+ok 255 - Flota MINIBUS: inventario catálogo único y cantidades
+  ---
+  duration_ms: 0.058799
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: catálogo consistente sin ítems duplicados
+ok 256 - Flota OMNIBUS: catálogo consistente sin ítems duplicados
+  ---
+  duration_ms: 0.052589
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: checklist con todos conformes
+ok 257 - Flota OMNIBUS: checklist con todos conformes
+  ---
+  duration_ms: 0.096635
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: hallazgo crítico genera estado crítico
+ok 258 - Flota OMNIBUS: hallazgo crítico genera estado crítico
+  ---
+  duration_ms: 0.093471
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: no acepta checklist incompleto
+ok 259 - Flota OMNIBUS: no acepta checklist incompleto
+  ---
+  duration_ms: 0.047462
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: no acepta NO_APLICA en elemento obligatorio
+ok 260 - Flota OMNIBUS: no acepta NO_APLICA en elemento obligatorio
+  ---
+  duration_ms: 0.052959
+  type: 'test'
+  ...
+# Subtest: Flota OMNIBUS: inventario catálogo único y cantidades
+ok 261 - Flota OMNIBUS: inventario catálogo único y cantidades
+  ---
+  duration_ms: 0.039509
+  type: 'test'
+  ...
+# Subtest: No permite tipos de unidad distintos a los cuatro aprobados
+ok 262 - No permite tipos de unidad distintos a los cuatro aprobados
+  ---
+  duration_ms: 0.118388
+  type: 'test'
+  ...
+# Subtest: No permite componentes fuera del catálogo
+ok 263 - No permite componentes fuera del catálogo
+  ---
+  duration_ms: 0.081983
+  type: 'test'
+  ...
+# Subtest: No permite cantidades negativas
+ok 264 - No permite cantidades negativas
+  ---
+  duration_ms: 0.137947
+  type: 'test'
+  ...
+# Subtest: Un faltante debe estar justificado
+ok 265 - Un faltante debe estar justificado
+  ---
+  duration_ms: 0.081042
+  type: 'test'
+  ...
+# Subtest: Un faltante con explicación sí se registra
+ok 266 - Un faltante con explicación sí se registra
+  ---
+  duration_ms: 0.122334
+  type: 'test'
+  ...
+# Subtest: Checklist: la misma luz y la alarma tienen códigos distintos
+ok 267 - Checklist: la misma luz y la alarma tienen códigos distintos
+  ---
+  duration_ms: 0.155102
+  type: 'test'
+  ...
+# Subtest: Prisma incluye inventario y checklist vinculados a Vehicle
+ok 268 - Prisma incluye inventario y checklist vinculados a Vehicle
+  ---
+  duration_ms: 0.25956
+  type: 'test'
+  ...
+# Subtest: Migración 008 solo añade estructura y no borra unidades
+ok 269 - Migración 008 solo añade estructura y no borra unidades
+  ---
+  duration_ms: 0.329484
+  type: 'test'
+  ...
+# Subtest: La inspección diaria exige servicio real, valida ítems y es idempotente
+ok 270 - La inspección diaria exige servicio real, valida ítems y es idempotente
+  ---
+  duration_ms: 0.178778
+  type: 'test'
+  ...
+# Subtest: Inspecciones críticas abren caso SSOMA sin simular conformidad
+ok 271 - Inspecciones críticas abren caso SSOMA sin simular conformidad
+  ---
+  duration_ms: 0.218477
+  type: 'test'
+  ...
+# Subtest: Evidencias nuevas verifican propiedad de sesión
+ok 272 - Evidencias nuevas verifican propiedad de sesión
+  ---
+  duration_ms: 0.562304
+  type: 'test'
+  ...
+# (node:3914) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3914) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/inspeccion-rutina.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: CAMIONETA: cantidades diferenciadas y códigos únicos
+ok 273 - CAMIONETA: cantidades diferenciadas y códigos únicos
+  ---
+  duration_ms: 5.455658
+  type: 'test'
+  ...
+# Subtest: MICROBUS: cantidades diferenciadas y códigos únicos
+ok 274 - MICROBUS: cantidades diferenciadas y códigos únicos
+  ---
+  duration_ms: 0.805488
+  type: 'test'
+  ...
+# Subtest: MINIBUS: cantidades diferenciadas y códigos únicos
+ok 275 - MINIBUS: cantidades diferenciadas y códigos únicos
+  ---
+  duration_ms: 0.411057
+  type: 'test'
+  ...
+# Subtest: OMNIBUS: cantidades diferenciadas y códigos únicos
+ok 276 - OMNIBUS: cantidades diferenciadas y códigos únicos
+  ---
+  duration_ms: 0.456405
+  type: 'test'
+  ...
+# Subtest: Camioneta DASH CAM, no DVR ni chaleco de dotación
+ok 277 - Camioneta DASH CAM, no DVR ni chaleco de dotación
+  ---
+  duration_ms: 0.363886
+  type: 'test'
+  ...
+# Subtest: OFFSITE y escolta varían los requisitos
+ok 278 - OFFSITE y escolta varían los requisitos
+  ---
+  duration_ms: 1.401333
+  type: 'test'
+  ...
+# Subtest: Faltante no puede quedar conforme
+ok 279 - Faltante no puede quedar conforme
+  ---
+  duration_ms: 0.6329
+  type: 'test'
+  ...
+# Subtest: No aplica justificado no genera observado
+ok 280 - No aplica justificado no genera observado
+  ---
+  duration_ms: 0.469024
+  type: 'test'
+  ...
+# Subtest: No aplica obligatorio se rechaza
+ok 281 - No aplica obligatorio se rechaza
+  ---
+  duration_ms: 0.585298
+  type: 'test'
+  ...
+# Subtest: Hallazgo crítico y observación se distinguen
+ok 282 - Hallazgo crítico y observación se distinguen
+  ---
+  duration_ms: 0.690797
+  type: 'test'
+  ...
+# Subtest: No sobrescribe configuración ni omite ítems existentes
+ok 283 - No sobrescribe configuración ni omite ítems existentes
+  ---
+  duration_ms: 0.456505
+  type: 'test'
+  ...
+# Subtest: Registro usa cuenta, transacción, caso crítico y auditoría sin alterar custodia
+ok 284 - Registro usa cuenta, transacción, caso crítico y auditoría sin alterar custodia
+  ---
+  duration_ms: 1.481634
+  type: 'test'
+  ...
+# (node:3921) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3921) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/interfaz-adaptable.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La cabecera usa el logo original y menú móvil hasta 1280 px, sin deshabilitar zoom
+ok 285 - La cabecera usa el logo original y menú móvil hasta 1280 px, sin deshabilitar zoom
+  ---
+  duration_ms: 1.230948
+  type: 'test'
+  ...
+# Subtest: Las acciones frecuentes de CONNECT llevan a secciones existentes y no crean nuevas operaciones
+ok 286 - Las acciones frecuentes de CONNECT llevan a secciones existentes y no crean nuevas operaciones
+  ---
+  duration_ms: 1.314953
+  type: 'test'
+  ...
+# Subtest: Las tablas conservan filas y acciones únicas, con etiquetas visibles en celular
+ok 287 - Las tablas conservan filas y acciones únicas, con etiquetas visibles en celular
+  ---
+  duration_ms: 0.348603
+  type: 'test'
+  ...
+# Subtest: Checklist conserva validaciones y muestra progreso sin completar ítems automáticamente
+ok 288 - Checklist conserva validaciones y muestra progreso sin completar ítems automáticamente
+  ---
+  duration_ms: 0.482103
+  type: 'test'
+  ...
+# (node:3941) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3941) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/interfaz-corporativa.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La interfaz usa el logo KCJ original sin sustituirlo por un logo nuevo
+ok 289 - La interfaz usa el logo KCJ original sin sustituirlo por un logo nuevo
+  ---
+  duration_ms: 2.082034
+  type: 'test'
+  ...
+# Subtest: Se aplica identidad grafito, rojo y plomo y se retira el azul dorado generico
+ok 290 - Se aplica identidad grafito, rojo y plomo y se retira el azul dorado generico
+  ---
+  duration_ms: 0.215233
+  type: 'test'
+  ...
+# Subtest: Login y panel muestran identidad corporativa sin alterar Server Actions
+ok 291 - Login y panel muestran identidad corporativa sin alterar Server Actions
+  ---
+  duration_ms: 0.373301
+  type: 'test'
+  ...
+# Subtest: Formularios y tablas conservan nombres de campos, acciones y estados vacios
+ok 292 - Formularios y tablas conservan nombres de campos, acciones y estados vacios
+  ---
+  duration_ms: 1.368464
+  type: 'test'
+  ...
+# (node:3942) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3942) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/inventario-areas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Centro de Control elige área real; Gerencia consulta sin escritura; externos excluidos
+ok 293 - Centro de Control elige área real; Gerencia consulta sin escritura; externos excluidos
+  ---
+  duration_ms: 2.250097
+  type: 'test'
+  ...
+# Subtest: Áreas de trabajo y panel activo: no mezclar permisos
+ok 294 - Áreas de trabajo y panel activo: no mezclar permisos
+  ---
+  duration_ms: 0.401572
+  type: 'test'
+  ...
+# Subtest: Catálogo reutilizable: normaliza mayúsculas, espacios y conserva modelo, marca y unidad
+ok 295 - Catálogo reutilizable: normaliza mayúsculas, espacios y conserva modelo, marca y unidad
+  ---
+  duration_ms: 0.815064
+  type: 'test'
+  ...
+# Subtest: Cantidades válidas y saldos al corte, sin stock negativo
+ok 296 - Cantidades válidas y saldos al corte, sin stock negativo
+  ---
+  duration_ms: 0.420962
+  type: 'test'
+  ...
+# Subtest: Exportación OOXML real con celdas de texto no ejecutables y números
+ok 297 - Exportación OOXML real con celdas de texto no ejecutables y números
+  ---
+  duration_ms: 2.091369
+  type: 'test'
+  ...
+# Subtest: Acciones usan área y transacciones; traslado y asignaciones se registran con trazabilidad
+ok 298 - Acciones usan área y transacciones; traslado y asignaciones se registran con trazabilidad
+  ---
+  duration_ms: 0.469174
+  type: 'test'
+  ...
+# Subtest: Migración aditiva y catálogo en el formulario, sin duplicar el módulo
+ok 299 - Migración aditiva y catálogo en el formulario, sin duplicar el módulo
+  ---
+  duration_ms: 0.474052
+  type: 'test'
+  ...
+# (node:3955) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3955) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/lectura-educativa.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Presentación educativa de las 401 fechas mantiene secciones y excluye identificador técnico
+ok 300 - Presentación educativa de las 401 fechas mantiene secciones y excluye identificador técnico
+  ---
+  duration_ms: 11.065497
+  type: 'test'
+  ...
+# Subtest: 15 charlas de conciencia al volante y la primera charla corregida, versiones anteriores resguardadas
+ok 301 - 15 charlas de conciencia al volante y la primera charla corregida, versiones anteriores resguardadas
+  ---
+  duration_ms: 4.391451
+  type: 'test'
+  ...
+# Subtest: Vista colaborador sin referencias técnicas completas; panel de SSOMA las conserva
+ok 302 - Vista colaborador sin referencias técnicas completas; panel de SSOMA las conserva
+  ---
+  duration_ms: 0.425829
+  type: 'test'
+  ...
+# (node:3970) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3970) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/navegacion-propuesta-b.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Propuesta B: siete categorías correctas y en orden
+ok 303 - Propuesta B: siete categorías correctas y en orden
+  ---
+  duration_ms: 1.113451
+  type: 'test'
+  ...
+# Subtest: Se mantienen los módulos anteriores y se agregan dos simulacros en formación
+ok 304 - Se mantienen los módulos anteriores y se agregan dos simulacros en formación
+  ---
+  duration_ms: 0.353921
+  type: 'test'
+  ...
+# Subtest: Pausas Activas se consulta una vez dentro de Servicios y jornadas y mantiene permisos
+ok 305 - Pausas Activas se consulta una vez dentro de Servicios y jornadas y mantiene permisos
+  ---
+  duration_ms: 0.205038
+  type: 'test'
+  ...
+# Subtest: Menú desplegable accesible y coherente en escritorio y móvil
+ok 306 - Menú desplegable accesible y coherente en escritorio y móvil
+  ---
+  duration_ms: 0.283556
+  type: 'test'
+  ...
+# Subtest: Etiquetas más claras sin cambiar los identificadores de negocio
+ok 307 - Etiquetas más claras sin cambiar los identificadores de negocio
+  ---
+  duration_ms: 0.121272
+  type: 'test'
+  ...
+# (node:3981) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3981) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/normalizacion-datos.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Nombres, tildes, Ñ, espacios y códigos
+ok 308 - Nombres, tildes, Ñ, espacios y códigos
+  ---
+  duration_ms: 0.969044
+  type: 'test'
+  ...
+# Subtest: Normalización idempotente
+ok 309 - Normalización idempotente
+  ---
+  duration_ms: 0.164918
+  type: 'test'
+  ...
+# Subtest: Migración audita cambios y bloquea colisiones antes de actualizar
+ok 310 - Migración audita cambios y bloquea colisiones antes de actualizar
+  ---
+  duration_ms: 0.435974
+  type: 'test'
+  ...
+# (node:3992) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/normativa-charlas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Marco normativo incluye normas acordadas y fuentes oficiales
+ok 311 - Marco normativo incluye normas acordadas y fuentes oficiales
+  ---
+  duration_ms: 0.775924
+  type: 'test'
+  ...
+# Subtest: Cada borrador original diferencia referencia legal y revisión interna
+ok 312 - Cada borrador original diferencia referencia legal y revisión interna
+  ---
+  duration_ms: 0.574191
+  type: 'test'
+  ...
+# (node:3998) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3998) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/notas-vigesimales.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Notas históricas: conversión completa sin pérdida
+ok 313 - Notas históricas: conversión completa sin pérdida
+  ---
+  duration_ms: 0.688253
+  type: 'test'
+  ...
+# Subtest: Cero distinto de pendiente
+ok 314 - Cero distinto de pendiente
+  ---
+  duration_ms: 0.145228
+  type: 'test'
+  ...
+# Subtest: Nota máxima y decimal
+ok 315 - Nota máxima y decimal
+  ---
+  duration_ms: 0.376786
+  type: 'test'
+  ...
+# Subtest: Rechaza notas inválidas
+ok 316 - Rechaza notas inválidas
+  ---
+  duration_ms: 0.405128
+  type: 'test'
+  ...
+# Subtest: Charlas dos preguntas: 00, 10, 20
+ok 317 - Charlas dos preguntas: 00, 10, 20
+  ---
+  duration_ms: 0.697246
+  type: 'test'
+  ...
+# (node:4014) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4014) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/organizacion-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Operaciones controla homologación y flota sin inventar un departamento separado
+ok 318 - Operaciones controla homologación y flota sin inventar un departamento separado
+  ---
+  duration_ms: 1.207732
+  type: 'test'
+  ...
+# Subtest: Almacén permite operaciones y consulta para RRHH y Gerencia
+ok 319 - Almacén permite operaciones y consulta para RRHH y Gerencia
+  ---
+  duration_ms: 0.297987
+  type: 'test'
+  ...
+# Subtest: Los flujos CI no requieren package-lock inexistente para cachear npm
+ok 320 - Los flujos CI no requieren package-lock inexistente para cachear npm
+  ---
+  duration_ms: 0.214242
+  type: 'test'
+  ...
+# Subtest: La navegación agrupa procesos por responsabilidades sin perder los 17 módulos
+ok 321 - La navegación agrupa procesos por responsabilidades sin perder los 17 módulos
+  ---
+  duration_ms: 0.163275
+  type: 'test'
+  ...
+# Subtest: La exportación comprueba permisos específicos por reporte
+ok 322 - La exportación comprueba permisos específicos por reporte
+  ---
+  duration_ms: 0.245949
+  type: 'test'
+  ...
+# (node:4019) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4019) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/paleta-profesional.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Tema oscuro automático y manual utilizan los mismos tokens
+ok 323 - Tema oscuro automático y manual utilizan los mismos tokens
+  ---
+  duration_ms: 1.297157
+  type: 'test'
+  ...
+# Subtest: Contraste mínimo 4.5:1 de textos, notas, calendario y botones en ambas paletas
+ok 324 - Contraste mínimo 4.5:1 de textos, notas, calendario y botones en ambas paletas
+  ---
+  duration_ms: 1.325309
+  type: 'test'
+  ...
+# Subtest: Campos y contornos de foco distinguen el límite del control
+ok 325 - Campos y contornos de foco distinguen el límite del control
+  ---
+  duration_ms: 0.125819
+  type: 'test'
+  ...
+# Subtest: Se conservan fondos blancos de logo y área de firma; Flota usa nota informativa compacta
+ok 326 - Se conservan fondos blancos de logo y área de firma; Flota usa nota informativa compacta
+  ---
+  duration_ms: 0.347301
+  type: 'test'
+  ...
+# Subtest: Plomo ejecutivo y grafito industrial conservan el rojo de acción y los colores de seguridad
+ok 327 - Plomo ejecutivo y grafito industrial conservan el rojo de acción y los colores de seguridad
+  ---
+  duration_ms: 0.184287
+  type: 'test'
+  ...
+# (node:4032) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/paneles-dobles.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Paneles: administrativo aparece antes de conductor para una cuenta dual
+ok 328 - Paneles: administrativo aparece antes de conductor para una cuenta dual
+  ---
+  duration_ms: 1.55221
+  type: 'test'
+  ...
+# Subtest: Paneles: doble rol funciona con administrativo principal y conductor adicional
+ok 329 - Paneles: doble rol funciona con administrativo principal y conductor adicional
+  ---
+  duration_ms: 0.134723
+  type: 'test'
+  ...
+# Subtest: Paneles: rol único entra directamente; rol revocado no otorga panel
+ok 330 - Paneles: rol único entra directamente; rol revocado no otorga panel
+  ---
+  duration_ms: 0.312539
+  type: 'test'
+  ...
+# Subtest: Inicio de sesión: usa una misma sesión, borra cookie de panel anterior y muestra selector solo para doble perfil
+ok 331 - Inicio de sesión: usa una misma sesión, borra cookie de panel anterior y muestra selector solo para doble perfil
+  ---
+  duration_ms: 0.815664
+  type: 'test'
+  ...
+# Subtest: Interfaz: selector muestra Administrativo en primer lugar y Conductor en segundo
+ok 332 - Interfaz: selector muestra Administrativo en primer lugar y Conductor en segundo
+  ---
+  duration_ms: 1.189906
+  type: 'test'
+  ...
+# Subtest: Centro de Control permite asignar Conductor solo con ficha laboral vinculada
+ok 333 - Centro de Control permite asignar Conductor solo con ficha laboral vinculada
+  ---
+  duration_ms: 0.512549
+  type: 'test'
+  ...
+# Subtest: Un colaborador de doble área reporta solo su propio caso desde Conductor
+ok 334 - Un colaborador de doble área reporta solo su propio caso desde Conductor
+  ---
+  duration_ms: 0.372148
+  type: 'test'
+  ...
+# Subtest: Gerencia y RRHH tienen selector de áreas, menús y permisos independientes
+ok 335 - Gerencia y RRHH tienen selector de áreas, menús y permisos independientes
+  ---
+  duration_ms: 0.210465
+  type: 'test'
+  ...
+# Subtest: Un permiso funcional no crea departamentos ni paneles falsos
+ok 336 - Un permiso funcional no crea departamentos ni paneles falsos
+  ---
+  duration_ms: 0.263746
+  type: 'test'
+  ...
+# (node:4051) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4051) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/pausas-activas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La ficha se filtra por día Perú y no por hora general
+ok 337 - La ficha se filtra por día Perú y no por hora general
+  ---
+  duration_ms: 1.078739
+  type: 'test'
+  ...
+# Subtest: El descanso no se marca como incumplimiento de pausa
+ok 338 - El descanso no se marca como incumplimiento de pausa
+  ---
+  duration_ms: 0.17349
+  type: 'test'
+  ...
+# Subtest: Pausas Activas figura dentro de Servicios y jornadas y conserva autorización por rol
+ok 339 - Pausas Activas figura dentro de Servicios y jornadas y conserva autorización por rol
+  ---
+  duration_ms: 0.404968
+  type: 'test'
+  ...
+# Subtest: La migración agrega pausas sin destruir datos anteriores
+ok 340 - La migración agrega pausas sin destruir datos anteriores
+  ---
+  duration_ms: 0.289485
+  type: 'test'
+  ...
+# Subtest: Exportación PDF usa el logo corporativo original y deja auditoría
+ok 341 - Exportación PDF usa el logo corporativo original y deja auditoría
+  ---
+  duration_ms: 5.818693
+  type: 'test'
+  ...
+# (node:4057) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4057) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/politica-contrasenas-8-global.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Política central: mínimo ocho y máximo 256 caracteres
+ok 342 - Política central: mínimo ocho y máximo 256 caracteres
+  ---
+  duration_ms: 1.238358
+  type: 'test'
+  ...
+# Subtest: Alta administrativa y reset usan mínimo centralizado en servidor
+ok 343 - Alta administrativa y reset usan mínimo centralizado en servidor
+  ---
+  duration_ms: 0.487302
+  type: 'test'
+  ...
+# Subtest: Cambio de clave y creación de administrador usan mínimo centralizado
+ok 344 - Cambio de clave y creación de administrador usan mínimo centralizado
+  ---
+  duration_ms: 0.430146
+  type: 'test'
+  ...
+# Subtest: Formularios de administración y cambio personal admiten 8
+ok 345 - Formularios de administración y cambio personal admiten 8
+  ---
+  duration_ms: 0.894873
+  type: 'test'
+  ...
+# Subtest: Altas de colaboradores conservan DNI y propietarios mantienen claves temporales seguras
+ok 346 - Altas de colaboradores conservan DNI y propietarios mantienen claves temporales seguras
+  ---
+  duration_ms: 1.882645
+  type: 'test'
+  ...
+# (node:4065) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4065) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/politicas-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: SSOMA y Centro de Control gestionan; Administración requiere área real
+ok 347 - SSOMA y Centro de Control gestionan; Administración requiere área real
+  ---
+  duration_ms: 1.15231
+  type: 'test'
+  ...
+# Subtest: Consulta institucional requiere sesión y publicación; proveedor solo autorizado
+ok 348 - Consulta institucional requiere sesión y publicación; proveedor solo autorizado
+  ---
+  duration_ms: 0.179619
+  type: 'test'
+  ...
+# Subtest: Fechas reales y cabecera PDF
+ok 349 - Fechas reales y cabecera PDF
+  ---
+  duration_ms: 0.731278
+  type: 'test'
+  ...
+# (node:4084) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4084) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/prepiloto-esquema-health.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Health comprueba todos los modelos declarados en Prisma, sin falso positivo parcial
+ok 350 - Health comprueba todos los modelos declarados en Prisma, sin falso positivo parcial
+  ---
+  duration_ms: 10.869223
+  type: 'test'
+  ...
+# Subtest: Diagnóstico de ensayo protegido para ADMIN y revisa migraciones fallidas
+ok 351 - Diagnóstico de ensayo protegido para ADMIN y revisa migraciones fallidas
+  ---
+  duration_ms: 0.246169
+  type: 'test'
+  ...
+# (node:4085) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4085) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/propietarios-amigable.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Propietario: usuario se deriva del documento sin exponer DNI de trabajador
+ok 352 - Propietario: usuario se deriva del documento sin exponer DNI de trabajador
+  ---
+  duration_ms: 1.182224
+  type: 'test'
+  ...
+# Subtest: Propietario: aislamiento por identidad, no por placa
+ok 353 - Propietario: aislamiento por identidad, no por placa
+  ---
+  duration_ms: 0.307141
+  type: 'test'
+  ...
+# Subtest: Vínculos: impide sobrescribir un dueño existente
+ok 354 - Vínculos: impide sobrescribir un dueño existente
+  ---
+  duration_ms: 0.19992
+  type: 'test'
+  ...
+# Subtest: Vencimientos: no inventa fecha cuando no existe
+ok 355 - Vencimientos: no inventa fecha cuando no existe
+  ---
+  duration_ms: 0.149684
+  type: 'test'
+  ...
+# Subtest: RBAC: propietario no accede a RRHH, SSOMA, informes internos ni cuentas
+ok 356 - RBAC: propietario no accede a RRHH, SSOMA, informes internos ni cuentas
+  ---
+  duration_ms: 0.207161
+  type: 'test'
+  ...
+# Subtest: Alta: cuenta propietaria requiere ADMIN, clave aleatoria, hash, cambio inicial y auditoría
+ok 357 - Alta: cuenta propietaria requiere ADMIN, clave aleatoria, hash, cambio inicial y auditoría
+  ---
+  duration_ms: 1.361424
+  type: 'test'
+  ...
+# Subtest: Restablecimiento: revoca sesiones y no devuelve contraseña histórica
+ok 358 - Restablecimiento: revoca sesiones y no devuelve contraseña histórica
+  ---
+  duration_ms: 0.182934
+  type: 'test'
+  ...
+# Subtest: Operaciones: vínculo y desvínculo de vehículo auditable, sin crear vehículos duplicados
+ok 359 - Operaciones: vínculo y desvínculo de vehículo auditable, sin crear vehículos duplicados
+  ---
+  duration_ms: 0.322665
+  type: 'test'
+  ...
+# Subtest: Vista de dueño: filtrado en consulta SQL y separación de expediente privado
+ok 360 - Vista de dueño: filtrado en consulta SQL y separación de expediente privado
+  ---
+  duration_ms: 0.611267
+  type: 'test'
+  ...
+# Subtest: Primera entrada: solo propietario con temporal cambia contraseña, colaborador conserva su regla
+ok 361 - Primera entrada: solo propietario con temporal cambia contraseña, colaborador conserva su regla
+  ---
+  duration_ms: 0.44629
+  type: 'test'
+  ...
+# (node:4098) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4098) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/proteccion-administrador-principal.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: ADMIN principal: cuenta marcada impide mutaciones, incluso intentos de otro ADMIN
+ok 362 - ADMIN principal: cuenta marcada impide mutaciones, incluso intentos de otro ADMIN
+  ---
+  duration_ms: 1.529565
+  type: 'test'
+  ...
+# Subtest: ADMIN principal: todas las acciones de modificación administrativa consultan protección dentro de transacción
+ok 363 - ADMIN principal: todas las acciones de modificación administrativa consultan protección dentro de transacción
+  ---
+  duration_ms: 0.73941
+  type: 'test'
+  ...
+# Subtest: ADMIN principal: alta requiere confirmación doble y no permite reasignación silenciosa
+ok 364 - ADMIN principal: alta requiere confirmación doble y no permite reasignación silenciosa
+  ---
+  duration_ms: 1.130096
+  type: 'test'
+  ...
+# Subtest: ADMIN principal: tabla singleton independiente y borrado restringido
+ok 365 - ADMIN principal: tabla singleton independiente y borrado restringido
+  ---
+  duration_ms: 0.15324
+  type: 'test'
+  ...
+# (node:4117) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4117) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/prueba-prepiloto-modulos.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: 20 módulos, incluidos dos simulacros, tienen implementación y menú
+ok 366 - 20 módulos, incluidos dos simulacros, tienen implementación y menú
+  ---
+  duration_ms: 1.907493
+  type: 'test'
+  ...
+# Subtest: Aula Virtual tiene orientación visible aun sin cursos
+ok 367 - Aula Virtual tiene orientación visible aun sin cursos
+  ---
+  duration_ms: 1.17275
+  type: 'test'
+  ...
+# Subtest: El alta de cuentas laborales usa DNI, evita duplicidades y no pregunta función otra vez
+ok 368 - El alta de cuentas laborales usa DNI, evita duplicidades y no pregunta función otra vez
+  ---
+  duration_ms: 0.618218
+  type: 'test'
+  ...
+# Subtest: Acceso y sesión rechazan un trabajador inactivo
+ok 369 - Acceso y sesión rechazan un trabajador inactivo
+  ---
+  duration_ms: 0.21988
+  type: 'test'
+  ...
+# (node:4124) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/reglas.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Unidades con documentos válidos no quedan bloqueadas
+ok 370 - Unidades con documentos válidos no quedan bloqueadas
+  ---
+  duration_ms: 3.46512
+  type: 'test'
+  ...
+# Subtest: Bloquea unidad inactiva
+ok 371 - Bloquea unidad inactiva
+  ---
+  duration_ms: 0.333801
+  type: 'test'
+  ...
+# Subtest: Bloquea SOAT vencido
+ok 372 - Bloquea SOAT vencido
+  ---
+  duration_ms: 0.18043
+  type: 'test'
+  ...
+# Subtest: Bloquea documento sin verificación
+ok 373 - Bloquea documento sin verificación
+  ---
+  duration_ms: 0.222324
+  type: 'test'
+  ...
+# Subtest: Bloquea mantenimiento
+ok 374 - Bloquea mantenimiento
+  ---
+  duration_ms: 0.142995
+  type: 'test'
+  ...
+# Subtest: Bloquea restricción crítica SSOMA
+ok 375 - Bloquea restricción crítica SSOMA
+  ---
+  duration_ms: 0.214201
+  type: 'test'
+  ...
+# Subtest: Bloquea custodia a tercero
+ok 376 - Bloquea custodia a tercero
+  ---
+  duration_ms: 0.127651
+  type: 'test'
+  ...
+# Subtest: Bloquea falta Tarjeta Amarilla solo para mina
+ok 377 - Bloquea falta Tarjeta Amarilla solo para mina
+  ---
+  duration_ms: 0.112008
+  type: 'test'
+  ...
+# Subtest: Acepta tarjeta válida para todo el servicio
+ok 378 - Acepta tarjeta válida para todo el servicio
+  ---
+  duration_ms: 0.414221
+  type: 'test'
+  ...
+# Subtest: Bloquea tarjeta que vence durante servicio
+ok 379 - Bloquea tarjeta que vence durante servicio
+  ---
+  duration_ms: 0.438218
+  type: 'test'
+  ...
+# Subtest: Conductor en guardia y apto disponible
+ok 380 - Conductor en guardia y apto disponible
+  ---
+  duration_ms: 0.245428
+  type: 'test'
+  ...
+# Subtest: Conductor en descanso bloqueado
+ok 381 - Conductor en descanso bloqueado
+  ---
+  duration_ms: 0.16648
+  type: 'test'
+  ...
+# Subtest: Conductor sin habilitación bloqueado
+ok 382 - Conductor sin habilitación bloqueado
+  ---
+  duration_ms: 0.119219
+  type: 'test'
+  ...
+# Subtest: Conductor con aptitud restringida bloqueado
+ok 383 - Conductor con aptitud restringida bloqueado
+  ---
+  duration_ms: 0.096484
+  type: 'test'
+  ...
+# Subtest: Conductor con licencia vencida bloqueado
+ok 384 - Conductor con licencia vencida bloqueado
+  ---
+  duration_ms: 0.09306
+  type: 'test'
+  ...
+# Subtest: Intervalo nocturno valido
+ok 385 - Intervalo nocturno valido
+  ---
+  duration_ms: 0.184617
+  type: 'test'
+  ...
+# Subtest: Intervalo con fin antes del inicio bloqueado
+ok 386 - Intervalo con fin antes del inicio bloqueado
+  ---
+  duration_ms: 0.095463
+  type: 'test'
+  ...
+# Subtest: Se detecta solapamiento
+ok 387 - Se detecta solapamiento
+  ---
+  duration_ms: 0.109805
+  type: 'test'
+  ...
+# Subtest: Intervalos vecinos no se solapan
+ok 388 - Intervalos vecinos no se solapan
+  ---
+  duration_ms: 0.136295
+  type: 'test'
+  ...
+# Subtest: SSOMA no cierra acciones pendientes
+ok 389 - SSOMA no cierra acciones pendientes
+  ---
+  duration_ms: 0.131668
+  type: 'test'
+  ...
+# Subtest: SSOMA no cierra acción verificada sin evidencia
+ok 390 - SSOMA no cierra acción verificada sin evidencia
+  ---
+  duration_ms: 0.09306
+  type: 'test'
+  ...
+# Subtest: SSOMA cierra acciones verificadas con evidencia
+ok 391 - SSOMA cierra acciones verificadas con evidencia
+  ---
+  duration_ms: 0.078678
+  type: 'test'
+  ...
+# Subtest: SSOMA sin acciones exige razón técnica
+ok 392 - SSOMA sin acciones exige razón técnica
+  ---
+  duration_ms: 0.070776
+  type: 'test'
+  ...
+# Subtest: SSOMA sin acciones y sin razón no puede cerrar
+ok 393 - SSOMA sin acciones y sin razón no puede cerrar
+  ---
+  duration_ms: 0.067852
+  type: 'test'
+  ...
+# Subtest: Cuestionario calcula 75 por ciento
+ok 394 - Cuestionario calcula 75 por ciento
+  ---
+  duration_ms: 0.122774
+  type: 'test'
+  ...
+# Subtest: Cuestionario completo genera 100
+ok 395 - Cuestionario completo genera 100
+  ---
+  duration_ms: 0.076114
+  type: 'test'
+  ...
+# Subtest: Cuestionario con cero preguntas rechaza
+ok 396 - Cuestionario con cero preguntas rechaza
+  ---
+  duration_ms: 0.274652
+  type: 'test'
+  ...
+# Subtest: Segundo intento permitido sin aprobar
+ok 397 - Segundo intento permitido sin aprobar
+  ---
+  duration_ms: 0.096244
+  type: 'test'
+  ...
+# Subtest: Tercer intento bloqueado
+ok 398 - Tercer intento bloqueado
+  ---
+  duration_ms: 0.065077
+  type: 'test'
+  ...
+# Subtest: Aprobado no repite
+ok 399 - Aprobado no repite
+  ---
+  duration_ms: 0.12014
+  type: 'test'
+  ...
+# Subtest: HHC calculadas por aprobados
+ok 400 - HHC calculadas por aprobados
+  ---
+  duration_ms: 0.094301
+  type: 'test'
+  ...
+# Subtest: Trimestre rojo
+ok 401 - Trimestre rojo
+  ---
+  duration_ms: 0.084988
+  type: 'test'
+  ...
+# Subtest: Trimestre verde
+ok 402 - Trimestre verde
+  ---
+  duration_ms: 0.062714
+  type: 'test'
+  ...
+# Subtest: Trimestre azul
+ok 403 - Trimestre azul
+  ---
+  duration_ms: 0.063596
+  type: 'test'
+  ...
+# Subtest: Trimestre amarillo
+ok 404 - Trimestre amarillo
+  ---
+  duration_ms: 0.135273
+  type: 'test'
+  ...
+# Subtest: Rechaza mes inexistente
+ok 405 - Rechaza mes inexistente
+  ---
+  duration_ms: 0.114272
+  type: 'test'
+  ...
+# (node:4130) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4130) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/relevos-roster.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Relevo requiere dos personas distintas y motivo controlado
+ok 406 - Relevo requiere dos personas distintas y motivo controlado
+  ---
+  duration_ms: 1.414303
+  type: 'test'
+  ...
+# Subtest: Relevo publicado no conserva conformidad si cambia asignación u horario
+ok 407 - Relevo publicado no conserva conformidad si cambia asignación u horario
+  ---
+  duration_ms: 0.292589
+  type: 'test'
+  ...
+# Subtest: Difusión incluye servicio, turno nocturno, supervisor y titular, no motivo médico
+ok 408 - Difusión incluye servicio, turno nocturno, supervisor y titular, no motivo médico
+  ---
+  duration_ms: 17.947186
+  type: 'test'
+  ...
+# Subtest: Guardias no publicadas y ausencias no se difunden
+ok 409 - Guardias no publicadas y ausencias no se difunden
+  ---
+  duration_ms: 1.278059
+  type: 'test'
+  ...
+# Subtest: Se identifican guardia sin servicio, relevo pendiente, y servicio no asignado
+ok 410 - Se identifican guardia sin servicio, relevo pendiente, y servicio no asignado
+  ---
+  duration_ms: 5.45041
+  type: 'test'
+  ...
+# Subtest: Rango civil máximo y filtro día/noche
+ok 411 - Rango civil máximo y filtro día/noche
+  ---
+  duration_ms: 0.426621
+  type: 'test'
+  ...
+# Subtest: Rotación proyecta días reales y descanso tras noche sin cruce
+ok 412 - Rotación proyecta días reales y descanso tras noche sin cruce
+  ---
+  duration_ms: 0.575734
+  type: 'test'
+  ...
+# (node:4142) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4142) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/reparacion-colaboradores-controlado.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: La reparación de Colaboradores es solo diagnóstico por defecto
+ok 413 - La reparación de Colaboradores es solo diagnóstico por defecto
+  ---
+  duration_ms: 0.914091
+  type: 'test'
+  ...
+# Subtest: Sin URL de base de datos falla antes de abrir PostgreSQL o migrar
+ok 414 - Sin URL de base de datos falla antes de abrir PostgreSQL o migrar
+  ---
+  duration_ms: 32.119707
+  type: 'test'
+  ...
+# Subtest: El SQL para segunda área es aditivo y conserva los registros existentes
+ok 415 - El SQL para segunda área es aditivo y conserva los registros existentes
+  ---
+  duration_ms: 0.337497
+  type: 'test'
+  ...
+# (node:4161) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4161) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-calendario-integral.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Meses y años reales, Perú, turno que atraviesa medianoche
+ok 416 - Meses y años reales, Perú, turno que atraviesa medianoche
+  ---
+  duration_ms: 12.996527
+  type: 'test'
+  ...
+# Subtest: Todos los códigos aprobados, sin convertir histórico en día/noche
+ok 417 - Todos los códigos aprobados, sin convertir histórico en día/noche
+  ---
+  duration_ms: 0.421723
+  type: 'test'
+  ...
+# Subtest: Ausencia requiere RRHH y no se acredita pausa incumplida
+ok 418 - Ausencia requiere RRHH y no se acredita pausa incumplida
+  ---
+  duration_ms: 0.348904
+  type: 'test'
+  ...
+# Subtest: Exportación CSV neutraliza fórmulas
+ok 419 - Exportación CSV neutraliza fórmulas
+  ---
+  duration_ms: 0.195213
+  type: 'test'
+  ...
+# Subtest: Publicación con validación RRHH, rectificación preserva versión anterior, ausencia bloquea servicio y tareo
+ok 420 - Publicación con validación RRHH, rectificación preserva versión anterior, ausencia bloquea servicio y tareo
+  ---
+  duration_ms: 0.852009
+  type: 'test'
+  ...
+# Subtest: Calendario consulta tareos validados y admite cuatro rangos, sin crear horas
+ok 421 - Calendario consulta tareos validados y admite cuatro rangos, sin crear horas
+  ---
+  duration_ms: 0.185058
+  type: 'test'
+  ...
+# Subtest: Autorización manual por Operaciones conserva aprobación; banco automático es independiente
+ok 422 - Autorización manual por Operaciones conserva aprobación; banco automático es independiente
+  ---
+  duration_ms: 1.357748
+  type: 'test'
+  ...
+# (node:4169) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4169) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-ciclo-ultimo-descanso.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: 14x7: fechas confirmadas por KCJ, subida el 22 y nueva guardia el 23
+ok 423 - 14x7: fechas confirmadas por KCJ, subida el 22 y nueva guardia el 23
+  ---
+  duration_ms: 2.494133
+  type: 'test'
+  ...
+# Subtest: Proyección anual sin días adicionales ni desfase en cada régimen configurable
+ok 424 - Proyección anual sin días adicionales ni desfase en cada régimen configurable
+  ---
+  duration_ms: 8.183082
+  type: 'test'
+  ...
+# Subtest: Turnos nocturnos y mixtos: fecha civil única, sin solapamientos ni horas ficticias
+ok 425 - Turnos nocturnos y mixtos: fecha civil única, sin solapamientos ni horas ficticias
+  ---
+  duration_ms: 1.040412
+  type: 'test'
+  ...
+# Subtest: Proyección parcial y validaciones: solo traslado inicial o inicio de nuevo ciclo
+ok 426 - Proyección parcial y validaciones: solo traslado inicial o inicio de nuevo ciclo
+  ---
+  duration_ms: 0.343025
+  type: 'test'
+  ...
+# Subtest: Campo aditivo, selección de subida en panel personal y administrativo y limpieza en rectificación
+ok 427 - Campo aditivo, selección de subida en panel personal y administrativo y limpieza en rectificación
+  ---
+  duration_ms: 1.107492
+  type: 'test'
+  ...
+# (node:4186) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4186) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-integracion-pantalla.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Permisos efectivos: Gestión y publicación directa para Operaciones, RRHH y Centro de Control; otros perfiles sin gestión
+ok 428 - Permisos efectivos: Gestión y publicación directa para Operaciones, RRHH y Centro de Control; otros perfiles sin gestión
+  ---
+  duration_ms: 1.288604
+  type: 'test'
+  ...
+# Subtest: Resumen del régimen coincide con la proyección real 14x7 y el cruce de año
+ok 429 - Resumen del régimen coincide con la proyección real 14x7 y el cruce de año
+  ---
+  duration_ms: 4.421426
+  type: 'test'
+  ...
+# Subtest: Rutas y secciones: calendario principal, formulario único sin perder rectificación histórica
+ok 430 - Rutas y secciones: calendario principal, formulario único sin perder rectificación histórica
+  ---
+  duration_ms: 0.690967
+  type: 'test'
+  ...
+# Subtest: Permisos compartidos se comprueban en servidor; no se omite publicación, validación ni transacción
+ok 431 - Permisos compartidos se comprueban en servidor; no se omite publicación, validación ni transacción
+  ---
+  duration_ms: 0.417817
+  type: 'test'
+  ...
+# (node:4201) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4201) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-publicacion-directa.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Los tres responsables pueden publicar sin Jefatura y no se amplían perfiles ajenos
+ok 432 - Los tres responsables pueden publicar sin Jefatura y no se amplían perfiles ajenos
+  ---
+  duration_ms: 0.898569
+  type: 'test'
+  ...
+# Subtest: La publicación directa conserva validación documental, cruces, cobertura y auditoría
+ok 433 - La publicación directa conserva validación documental, cruces, cobertura y auditoría
+  ---
+  duration_ms: 0.82645
+  type: 'test'
+  ...
+# (node:4211) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4211) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-regimen-subida.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Régimen por cantidades libres, diferentes ciclos y turnos
+ok 434 - Régimen por cantidades libres, diferentes ciclos y turnos
+  ---
+  duration_ms: 2.249326
+  type: 'test'
+  ...
+# Subtest: Mixto reparte la subida sin aumentar su duración y respeta orden
+ok 435 - Mixto reparte la subida sin aumentar su duración y respeta orden
+  ---
+  duration_ms: 0.141071
+  type: 'test'
+  ...
+# Subtest: Rechaza cantidades y turnos inválidos
+ok 436 - Rechaza cantidades y turnos inválidos
+  ---
+  duration_ms: 1.328815
+  type: 'test'
+  ...
+# Subtest: Formulario y servidor comparten parámetros y preservan borradores y auditoría
+ok 437 - Formulario y servidor comparten parámetros y preservan borradores y auditoría
+  ---
+  duration_ms: 0.412209
+  type: 'test'
+  ...
+# (node:4219) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4219) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-trabajo-descanso.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Ciclo de días editable: 14 trabajo, 7 descanso; se repite sin alterar fechas reales
+ok 438 - Ciclo de días editable: 14 trabajo, 7 descanso; se repite sin alterar fechas reales
+  ---
+  duration_ms: 1.466001
+  type: 'test'
+  ...
+# Subtest: Ciclo personalizable de día y noche; rechaza cantidades inválidas y cambios de turno con cruce
+ok 439 - Ciclo personalizable de día y noche; rechaza cantidades inválidas y cambios de turno con cruce
+  ---
+  duration_ms: 1.265309
+  type: 'test'
+  ...
+# Subtest: Cambiar trabajo por descanso o viceversa solo para programación futura y misma versión
+ok 440 - Cambiar trabajo por descanso o viceversa solo para programación futura y misma versión
+  ---
+  duration_ms: 0.356465
+  type: 'test'
+  ...
+# Subtest: Ausencias y versiones superadas no se transforman desde edición operativa
+ok 441 - Ausencias y versiones superadas no se transforman desde edición operativa
+  ---
+  duration_ms: 0.158037
+  type: 'test'
+  ...
+# Subtest: Fechas de edición se muestran en hora peruana, incluyendo noche y medianoche
+ok 442 - Fechas de edición se muestran en hora peruana, incluyendo noche y medianoche
+  ---
+  duration_ms: 0.104847
+  type: 'test'
+  ...
+# Subtest: Cableado: edición y proyección visibles en calendario; guardas de servidor y publicación separada
+ok 443 - Cableado: edición y proyección visibles en calendario; guardas de servidor y publicación separada
+  ---
+  duration_ms: 0.623176
+  type: 'test'
+  ...
+# (node:4238) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4238) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/roster-traslado.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Traslados adicionales e incluidos mantienen conteos y posiciones del ciclo
+ok 444 - Traslados adicionales e incluidos mantienen conteos y posiciones del ciclo
+  ---
+  duration_ms: 1.341813
+  type: 'test'
+  ...
+# Subtest: Traslados inválidos, sin trabajo o descanso y noches fuera del bloque son rechazados
+ok 445 - Traslados inválidos, sin trabajo o descanso y noches fuera del bloque son rechazados
+  ---
+  duration_ms: 0.319409
+  type: 'test'
+  ...
+# Subtest: Proyección T sin turno, con intervalos válidos al terminar guardia nocturna
+ok 446 - Proyección T sin turno, con intervalos válidos al terminar guardia nocturna
+  ---
+  duration_ms: 1.108784
+  type: 'test'
+  ...
+# Subtest: Traslado es programación operativa, se publica y rectifica sin validar ausencia RRHH
+ok 447 - Traslado es programación operativa, se publica y rectifica sin validar ausencia RRHH
+  ---
+  duration_ms: 0.436174
+  type: 'test'
+  ...
+# Subtest: Traslado sin jornada acreditada no cuenta como descanso ni obligación de charla/pausa
+ok 448 - Traslado sin jornada acreditada no cuenta como descanso ni obligación de charla/pausa
+  ---
+  duration_ms: 0.275744
+  type: 'test'
+  ...
+# Subtest: Cableado y migración no destructiva: T se visualiza y no habilita asignación ordinaria
+ok 449 - Cableado y migración no destructiva: T se visualiza y no habilita asignación ordinaria
+  ---
+  duration_ms: 0.624978
+  type: 'test'
+  ...
+# (node:4245) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4245) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/simulacros-kcj.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: catálogo: exactamente seis temas teóricos TECSUP y MMG independiente
+ok 450 - catálogo: exactamente seis temas teóricos TECSUP y MMG independiente
+  ---
+  duration_ms: 0.677467
+  type: 'test'
+  ...
+# Subtest: conductor puede practicar TECSUP y MMG, línea de mando no MMG
+ok 451 - conductor puede practicar TECSUP y MMG, línea de mando no MMG
+  ---
+  duration_ms: 0.162363
+  type: 'test'
+  ...
+# Subtest: cuatro alternativas y calificación no oficial por aciertos
+ok 452 - cuatro alternativas y calificación no oficial por aciertos
+  ---
+  duration_ms: 0.787382
+  type: 'test'
+  ...
+# Subtest: preparación práctica sin evaluación e interfaz restringida a conductor o editor
+ok 453 - preparación práctica sin evaluación e interfaz restringida a conductor o editor
+  ---
+  duration_ms: 0.546
+  type: 'test'
+  ...
+# (node:4252) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4252) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/superadmin.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: ADMIN: solo roles reales y ninguna autorización técnica inventada
+ok 454 - ADMIN: solo roles reales y ninguna autorización técnica inventada
+  ---
+  duration_ms: 0.768022
+  type: 'test'
+  ...
+# Subtest: ADMIN: prohíbe cambio de rol propio y último administrador
+ok 455 - ADMIN: prohíbe cambio de rol propio y último administrador
+  ---
+  duration_ms: 0.349364
+  type: 'test'
+  ...
+# Subtest: ADMIN: la baja lógica no elimina la última cuenta ADMIN ni la propia
+ok 456 - ADMIN: la baja lógica no elimina la última cuenta ADMIN ni la propia
+  ---
+  duration_ms: 0.188723
+  type: 'test'
+  ...
+# Subtest: ADMIN: respeta la relación única de conductores y propietarios
+ok 457 - ADMIN: respeta la relación única de conductores y propietarios
+  ---
+  duration_ms: 0.140331
+  type: 'test'
+  ...
+# Subtest: ADMIN: no reactiva un usuario si la ficha laboral sigue inactiva
+ok 458 - ADMIN: no reactiva un usuario si la ficha laboral sigue inactiva
+  ---
+  duration_ms: 0.30022
+  type: 'test'
+  ...
+# Subtest: ADMIN: exige motivo auditable
+ok 459 - ADMIN: exige motivo auditable
+  ---
+  duration_ms: 0.239159
+  type: 'test'
+  ...
+# Subtest: Acciones ADMIN: todas verifican identidad y dejan trazabilidad
+ok 460 - Acciones ADMIN: todas verifican identidad y dejan trazabilidad
+  ---
+  duration_ms: 0.75275
+  type: 'test'
+  ...
+# Subtest: Cambio de rol y desactivación revocan sesiones anteriores
+ok 461 - Cambio de rol y desactivación revocan sesiones anteriores
+  ---
+  duration_ms: 0.408343
+  type: 'test'
+  ...
+# Subtest: UI de ADMIN: editar, cambiar función, desactivar y reactivar
+ok 462 - UI de ADMIN: editar, cambiar función, desactivar y reactivar
+  ---
+  duration_ms: 1.592951
+  type: 'test'
+  ...
+# Subtest: Se mantienen las aprobaciones de área: salud, mantenimiento y SSOMA
+ok 463 - Se mantienen las aprobaciones de área: salud, mantenimiento y SSOMA
+  ---
+  duration_ms: 0.546019
+  type: 'test'
+  ...
+# (node:4271) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4271) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/tareo-origen.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Tareo solo acepta fuentes controladas
+ok 464 - Tareo solo acepta fuentes controladas
+  ---
+  duration_ms: 0.930667
+  type: 'test'
+  ...
+# Subtest: Registro interno exige justificación verificable
+ok 465 - Registro interno exige justificación verificable
+  ---
+  duration_ms: 0.15264
+  type: 'test'
+  ...
+# Subtest: Servicio concluido y asignado al trabajador respalda el tareo
+ok 466 - Servicio concluido y asignado al trabajador respalda el tareo
+  ---
+  duration_ms: 0.233431
+  type: 'test'
+  ...
+# Subtest: Tareo no se atribuye al servicio de otro conductor
+ok 467 - Tareo no se atribuye al servicio de otro conductor
+  ---
+  duration_ms: 0.125379
+  type: 'test'
+  ...
+# Subtest: ROSTER o servicio solo planificado no son horas efectivas
+ok 468 - ROSTER o servicio solo planificado no son horas efectivas
+  ---
+  duration_ms: 0.128994
+  type: 'test'
+  ...
+# Subtest: No admite tareo fuera de ventana del servicio
+ok 469 - No admite tareo fuera de ventana del servicio
+  ---
+  duration_ms: 0.109274
+  type: 'test'
+  ...
+# Subtest: Formulario separa área automática de origen, no envía campo manual source
+ok 470 - Formulario separa área automática de origen, no envía campo manual source
+  ---
+  duration_ms: 1.476476
+  type: 'test'
+  ...
+# Subtest: Área se guarda como fotografía histórica sin modificar registros anteriores
+ok 471 - Área se guarda como fotografía histórica sin modificar registros anteriores
+  ---
+  duration_ms: 2.242646
+  type: 'test'
+  ...
+# (node:4277) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4277) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/tipos-unidad.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: El catálogo solo incluye los cuatro tipos aprobados por KCJ
+ok 472 - El catálogo solo incluye los cuatro tipos aprobados por KCJ
+  ---
+  duration_ms: 1.005739
+  type: 'test'
+  ...
+# Subtest: El servidor acepta solo los cuatro valores autorizados
+ok 473 - El servidor acepta solo los cuatro valores autorizados
+  ---
+  duration_ms: 0.56021
+  type: 'test'
+  ...
+# Subtest: El alta muestra selector obligatorio y comparte el catálogo con el servidor
+ok 474 - El alta muestra selector obligatorio y comparte el catálogo con el servidor
+  ---
+  duration_ms: 0.812079
+  type: 'test'
+  ...
+# Subtest: Se conservan los tipos históricos sin migración destructiva
+ok 475 - Se conservan los tipos históricos sin migración destructiva
+  ---
+  duration_ms: 0.325027
+  type: 'test'
+  ...
+# (node:4284) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/unidades-medida.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Nueve unidades de medida estandarizadas para KCJ
+ok 476 - Nueve unidades de medida estandarizadas para KCJ
+  ---
+  duration_ms: 1.028444
+  type: 'test'
+  ...
+# Subtest: El servidor acepta únicamente códigos del catálogo, no texto arbitrario
+ok 477 - El servidor acepta únicamente códigos del catálogo, no texto arbitrario
+  ---
+  duration_ms: 0.616315
+  type: 'test'
+  ...
+# Subtest: Pantalla y acción del inventario comparten el catálogo oficial
+ok 478 - Pantalla y acción del inventario comparten el catálogo oficial
+  ---
+  duration_ms: 0.307952
+  type: 'test'
+  ...
+# Subtest: No se cambian las unidades guardadas ni se crea migración destructiva
+ok 479 - No se cambian las unidades guardadas ni se crea migración destructiva
+  ---
+  duration_ms: 0.301072
+  type: 'test'
+  ...
+# (node:4304) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4304) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/validaciones-prepiloto-real.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Stock: solo INGRESO y SALIDA, cantidades enteras y positivas
+ok 480 - Stock: solo INGRESO y SALIDA, cantidades enteras y positivas
+  ---
+  duration_ms: 0.986501
+  type: 'test'
+  ...
+# Subtest: SSOMA: rechazar severidades arbitrarias que evitan el bloqueo crítico
+ok 481 - SSOMA: rechazar severidades arbitrarias que evitan el bloqueo crítico
+  ---
+  duration_ms: 0.198668
+  type: 'test'
+  ...
+# Subtest: Alta integrada: no hacer cuentas desde RRHH ni roles de propietario
+ok 482 - Alta integrada: no hacer cuentas desde RRHH ni roles de propietario
+  ---
+  duration_ms: 0.200731
+  type: 'test'
+  ...
+# Subtest: Alta integrada: transacción única, usuario vinculado y salida confirmada
+ok 483 - Alta integrada: transacción única, usuario vinculado y salida confirmada
+  ---
+  duration_ms: 0.545769
+  type: 'test'
+  ...
+# Subtest: Conductor y cuenta dual: el panel bloquea servicios ajenos
+ok 484 - Conductor y cuenta dual: el panel bloquea servicios ajenos
+  ---
+  duration_ms: 0.168563
+  type: 'test'
+  ...
+# Subtest: Inicio, asignación y cambio de unidad repiten elegibilidad dentro de transacción serializable
+ok 485 - Inicio, asignación y cambio de unidad repiten elegibilidad dentro de transacción serializable
+  ---
+  duration_ms: 0.461713
+  type: 'test'
+  ...
+# Subtest: Kilometraje y año sin decimales ni valores fuera de rango
+ok 486 - Kilometraje y año sin decimales ni valores fuera de rango
+  ---
+  duration_ms: 0.208102
+  type: 'test'
+  ...
+# Subtest: Reportes nuevos con evidencia vinculada al actor autenticado
+ok 487 - Reportes nuevos con evidencia vinculada al actor autenticado
+  ---
+  duration_ms: 1.082214
+  type: 'test'
+  ...
+# Subtest: Las veinte entradas tienen guía operativa sin inventar departamentos
+ok 488 - Las veinte entradas tienen guía operativa sin inventar departamentos
+  ---
+  duration_ms: 0.9725
+  type: 'test'
+  ...
+# (node:4310) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4310) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/kcj_colab_final/tests/versiones-seguras.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/kcj_colab_final/package.json.
+# Subtest: Next.js declara parche de seguridad del 3 nov 2026 o posterior en línea 15.5
+ok 489 - Next.js declara parche de seguridad del 3 nov 2026 o posterior en línea 15.5
+  ---
+  duration_ms: 0.895053
+  type: 'test'
+  ...
+# Subtest: React y React DOM se mantienen alineados con versión 19.2.9 parcheada
+ok 490 - React y React DOM se mantienen alineados con versión 19.2.9 parcheada
+  ---
+  duration_ms: 0.19939
+  type: 'test'
+  ...
+# Subtest: El proyecto permite ejecutar auditorías offline sin descargar paquetes
+ok 491 - El proyecto permite ejecutar auditorías offline sin descargar paquetes
+  ---
+  duration_ms: 0.235203
+  type: 'test'
+  ...
+1..491
+# tests 491
+# suites 0
+# pass 491
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4455.899705
+
+> kcj-control-empresarial@1.0.16-estabilizacion-27nov audit:static
+> node scripts/auditoria-estatica-profunda.mjs
+
+{
+  "status": "PASA",
+  "checkedAt": "2026-12-01T00:22:19.734Z",
+  "counts": {
+    "files": 260,
+    "imports": 586,
+    "parseErrors": 0,
+    "apiRoutes": 18,
+    "clientFiles": 28
+  },
+  "modules": 20,
+  "issues": [],
+  "warnings": [
+    {
+      "code": "API_REVISAR_AUTENTICACION",
+      "file": "app/api/charlas/publicacion-diaria/route.ts"
+    },
+    {
+      "code": "API_REVISAR_AUTENTICACION",
+      "file": "app/api/reportes/inventario/route.ts"
+    }
+  ]
+}
+
+> kcj-control-empresarial@1.0.16-estabilizacion-27nov audit:navegacion
+> node scripts/auditar-navegacion.mjs
+
+{
+  "modules": 20,
+  "withContent": 20,
+  "withNav": 20,
+  "withIcon": 20,
+  "pausesRoute": true,
+  "pdfRoute": true,
+  "missing": []
+}
+
+> kcj-control-empresarial@1.0.16-estabilizacion-27nov audit:migraciones
+> node scripts/auditar-migraciones.mjs
+
+{
+  "status": "PASA",
+  "migrations": 33,
+  "prismaModels": 53,
+  "createdTables": 53,
+  "missing": [],
+  "unexpected": [],
+  "missingColumns": [],
+  "destructiveMigrations": [],
+  "errors": [],
+  "note": "Sólo estructura SQL estática; no ejecuta migraciones ni prueba datos reales."
+}

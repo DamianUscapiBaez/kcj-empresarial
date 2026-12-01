@@ -59,10 +59,10 @@ test("ADMIN: el logo original y los permisos de procesos se conservan",()=>{
  assert.match(read("app/login/page.tsx"),/<KcjLogo/);
  assert.match(read("components/ui/KcjLogo.tsx"),/kcj-logo-original\.jpg/);
  assert.match(content,/tieneRol\(user,\s*"SALUD"\)\s*&&\s*<RecordForm/);
- assert.match(content,/canPlan=tieneRol\(user,"OPERACIONES","JEFE_OPERACIONES"\)/);
+ assert.match(content,/permisosRoster\(rolesActivos\(user\)\)/);
  assert.match(content,/\(canPlan\|\|canHR\)&&<RecordForm title=\{canPlan\?"Programar guardia/);
  assert.match(content,/Registrar ausencia administrativa \(RR\. HH\.\)/);
- assert.match(read("app/actions-operativas.ts"),/if\(!requiereRRHH\(kind\)\)await requireRole\("OPERACIONES","JEFE_OPERACIONES"\)/);
+ assert.match(read("app/actions-operativas.ts"),/if\(!requiereRRHH\(kind\)\)await requireRole\(\.\.\.ROLES_PLAN_ROSTER\)/);
 });
 test("Diagnóstico de esquema considera todas las migraciones, sin consultar ni modificar la base real",()=>{
  const diag=read("scripts/diagnostico-estructura.mjs");

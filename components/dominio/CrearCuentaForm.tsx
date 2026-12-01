@@ -7,9 +7,10 @@ const input="input",label="block space-y-1.5 text-sm font-medium text-slate-700"
 export function ActivarCuentaTrabajadorForm({action,workers}:{action:Action;workers:Option[]}){
  const [worker,setWorker]=useState("");
  return <form action={action} className="card overflow-hidden !p-0">
-  <header className="border-b border-kcj-border px-5 py-5 sm:px-6"><h2 className="kcj-card-heading">Crear cuenta de acceso para este colaborador</h2><p className="mt-1 text-xs leading-5 text-kcj-muted">Solo para fichas existentes sin cuenta. DNI como usuario y contraseña inicial, con permisos derivados de sus áreas. No duplica la ficha.</p></header>
+  <header className="border-b border-kcj-border px-5 py-5 sm:px-6"><h2 className="kcj-card-heading">Crear cuenta de acceso para este colaborador</h2><p className="mt-1 text-xs leading-5 text-kcj-muted">Solo para fichas existentes sin cuenta. Cuenta nueva con DNI o reutilización de una cuenta de propietario compatible, con permisos derivados de sus áreas. No duplica la ficha.</p></header>
   <div className="px-5 py-5 sm:px-6"><label className={label}>Colaborador *<select className={input} name="workerId" value={worker} onChange={e=>setWorker(e.target.value)} required><option value="">{workers.length?"Selecciona su ficha laboral":"No hay colaboradores disponibles"}</option>{workers.map(w=><option key={w.value} value={w.value}>{w.label}</option>)}</select></label></div>
-  <p className="px-5 pb-3 text-xs text-amber-900">Por seguridad, se recomienda cambiar la contraseña inicial de DNI cuanto antes. Elegir panel después de iniciar sesión no requiere nueva contraseña.</p>
+  <label className="kcj-colab-panel mx-5 mb-3 flex items-start gap-3 rounded-xl border p-3 text-sm"><input type="checkbox" name="esPropietario" className="mt-1 h-4 w-4 accent-kcj-red"/>También es propietario vehicular (confirmo su identidad y titularidad)</label>
+  <p className="px-5 pb-3 text-xs kcj-colab-warning">Por seguridad, se recomienda cambiar la contraseña inicial de DNI cuanto antes. Elegir panel después de iniciar sesión no requiere nueva contraseña.</p>
   <footer className="flex justify-end border-t border-kcj-border px-5 py-4 sm:px-6"><button className="btn" type="submit" disabled={!worker}>Crear cuenta desde DNI</button></footer>
  </form>;
 }

@@ -14,7 +14,7 @@ test('Comparación incluye las preguntas y referencias, no solo el texto',()=>{
 });
 test('Sustitución explícita exige SSOMA, motivo, confirmación y conserva la versión anterior',()=>{
  const s=readFileSync('app/actions-charlas.ts','utf8').split('export async function sustituirBorradorPorBanco')[1].split('export async function registrarReunionSeguridad')[0];
- for(const needle of ["requireRole('SSOMA')",'checkDraftVersion(old,expectedVersion)','RESGUARDO_BORRADOR_ANTERIOR','SUSTITUIR_BORRADOR_POR_BANCO','safetyTalkReading.count','Serializable',"form.get('confirmed')",'version:{increment:1}'])assert.ok(s.includes(needle),needle);
+ for(const needle of ["requireRole('SSOMA','ADMIN')",'checkDraftVersion(old,expectedVersion)','RESGUARDO_BORRADOR_ANTERIOR','SUSTITUIR_BORRADOR_POR_BANCO','safetyTalkReading.count','Serializable',"form.get('confirmed')",'version:{increment:1}'])assert.ok(s.includes(needle),needle);
  assert.doesNotMatch(s,/publicationAuthorizedAt:new|approvedAt:new|deleteMany/);
 });
 import {checkTalkPublicationRange} from '../lib/charlas-seguridad.ts';

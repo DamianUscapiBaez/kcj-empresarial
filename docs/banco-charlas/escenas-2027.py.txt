@@ -1,0 +1,310 @@
+# Composiciones pictóricas vectoriales originales, sin texto. Cada receta fue asignada por fecha.
+# Elementos reutilizables: no son 365 dibujos de personajes con poses distintas.
+from math import sin,cos,pi
+
+def grp(x,y,k,b):return group(x,y,k,b)
+def poly(d,fill,stroke=C,w=4):return path(d,fill,stroke,w)
+def star(x,y,r=25,col=Y):return poly('M'+ ' L'.join(f'{x+cos(i*pi/5)*r*(1 if i%2==0 else .42):.2f} {y+sin(i*pi/5)*r*(1 if i%2==0 else .42):.2f}' for i in range(10))+'Z',col,C,3)
+def drop(x,y,k=1,col='#4c899f'):return grp(x,y,k,poly('M0 -60 Q-43 0 -43 22 A43 43 0 0 0 43 22 Q43 0 0 -60Z',col,C,3))
+def signal(x,y,r=25,col=R):return circle(x,y,r,col,C,4)+line(x,y-r*.5,x,y+r*.1,W,5)+circle(x,y+r*.52,3,W)
+def waves(x,y,k=1,col=S):return grp(x,y,k,''.join(path(f'M0 {i*17} Q24 {i*17-15} 48 {i*17} T96 {i*17}','none',col,5) for i in range(3)))
+def face(x,y,k=1,mode='normal'):
+ e=path('M-37 -10 q14 8 25 0 M12 -10 q14 8 25 0','none',C,5) if mode=='sleep' else circle(-21,-10,5,C)+circle(21,-10,5,C)
+ m=circle(0,23,10,C) if mode=='sleep' else path('M-17 26 Q0 12 17 26' if mode=='stress' else 'M-17 22 Q0 34 17 22','none',C,4)
+ return grp(x,y,k,circle(0,0,57,'#c89472',C,4)+path('M-52 -18 Q-66 -63 0 -66 Q66 -63 52 -18 L29 -37 H-29Z',C,C,3)+e+m)
+def paper(kind='document'):
+ a=rect(45,20,155,202,'#f4f4eb',10,C,4)+poly('M155 20 V60 H200','none',S,3)
+ if kind=='yellowcard':return rect(18,55,204,130,'#e6c25c',12,C,4)+rect(33,72,44,48,'#f8e8a8',3)+pickup(88,78,.38)+line(36,146,192,146,C,6)+line(36,164,150,164,S,5)
+ if kind=='license':return rect(10,56,220,133,'#e4e8e1',13,C,5)+face(58,113,.48)+line(99,94,206,94,S,6)+line(99,118,195,118,S,6)+line(99,142,179,142,S,6)+rect(25,164,190,9,Y,3)
+ if kind in ['checklist','clipboard']:return grp(47,23,.93,clipboard(0,0,1,kind=='checklist'))
+ if kind=='medicaldoc':return a+rect(109,58,17,56,R,3)+rect(89,77,57,17,R,3)+line(72,143,172,143,S,6)+line(72,169,172,169,S,6)
+ return a+''.join(line(70,80+i*26,175-(i%2)*19,80+i*26,S,6) for i in range(5))
+def tirepic(kind):
+ if kind=='dualtire':return grp(0,0,1,tire(80,120,76)+tire(158,120,76)+poly('M106 134 l20 -28 22 24 -16 28Z','#aa9477'))
+ if kind=='tirepair':return tire(68,125,59)+tire(177,125,47)+line(18,205,222,205,S,5)
+ if kind=='flat':return poly('M38 180 Q8 98 51 52 Q120 -2 189 52 Q232 98 202 180 L175 195 H62Z',C)+circle(120,120,49,'#a7b8bd',S,5)+circle(120,120,18,C)+line(50,195,190,195,R,6)
+ if kind=='tread':return rect(55,17,130,206,C,38)+''.join(path(f'M65 {35+i*30} l36 18 38 -18 36 18','none','#8da1a7',7) for i in range(6))+line(117,25,117,216,'#4e626a',6)
+ a=tire(120,120,100)
+ if kind=='uneven':a+=path('M57 45 A95 95 0 0 0 47 184','none',Y,17)+path('M173 44 A95 95 0 0 1 191 184','none',R,9)
+ if kind=='mudtire':a+=''.join(circle(x,y,r,'#927857') for x,y,r in [(63,49,19),(45,104,20),(73,196,21),(174,59,17),(193,162,22)])
+ if kind=='lug':a+=path('M120 64 l15 9 -4 18 -19 2 -8 -16Z',Y,C,4)+arrow(178,48,140,76,R)
+ return a
+
+def vehicle(kind):
+ if kind=='bus':return rect(7,60,226,120,W,19,C,5)+rect(19,73,181,61,'#789dab',8,C,3)+''.join(line(x,74,x,133,C,4) for x in [56,93,130,167])+rect(205,76,15,58,'#789dab',4)+rect(14,146,210,9,Y,2)+circle(53,183,24,C)+circle(53,183,11,S)+circle(188,183,24,C)+circle(188,183,11,S)
+ if kind=='van':return grp(8,60,.80,van(0,0))
+ if kind=='pickup':return grp(8,65,.80,pickup(0,0))
+ if kind=='haul':return grp(5,32,.55,poly('M8 24 H325 L280 156 H42Z',Y,C,6)+rect(64,154,307,93,'#b68b4c',8,C,5)+rect(297,82,110,121,'#e1bc68',8,C,5)+rect(310,98,76,45,'#789aa4',5)+circle(100,247,62,C)+circle(100,247,31,S)+circle(330,247,62,C)+circle(330,247,31,S))
+ if kind=='grader':return grp(0,20,.78,rect(18,104,267,28,Y,8,C,4)+rect(43,52,68,75,Y,7,C,4)+rect(56,61,41,44,'#789aa4')+poly('M116 125 L208 162 L198 184 L103 150Z','#b99c58')+''.join(circle(x,160,30,C)+circle(x,160,15,S) for x in [44,99,255]))
+ if kind=='ambulance':return grp(4,60,.82,van(0,0)+rect(110,11,40,12,R,4)+rect(112,44,16,38,R)+rect(101,55,38,16,R))
+ if kind=='car':return topcar(120,120,1.4)
+ if kind=='motorbike':return circle(56,163,41,C)+circle(56,163,28,S)+circle(187,163,41,C)+circle(187,163,28,S)+poly('M56 163 L104 99 H151 L187 163 L113 163 L91 122Z',Y,C,5)+line(151,99,169,66,C,7)+line(160,66,192,66,C,5)+rect(84,85,55,13,C,4)
+ if kind in ['twocars','threecars']:return topcar(66,64,.79,0,W)+topcar(174,171,.79,180,Y)+(topcar(168,54,.72,0,'#a4bbc6') if kind=='threecars' else '')
+ if kind=='crash':return topcar(77,132,.9,0)+topcar(166,83,.9,90,Y)+star(133,124,30)
+ if kind=='distance':return topcar(45,118,.59,0)+topcar(195,118,.59,0)+arrow(87,118,153,118,G)+arrow(153,146,87,146,G)
+ if kind=='fogcar':return grp(8,60,.80,pickup(0,0))+''.join(path(f'M15 {70+i*31} Q80 {50+i*31} 142 {70+i*31} T235 {70+i*31}','none','#dce7e7',15) for i in range(4))
+ if kind=='hazardlights':return topcar(120,120,1.15,90)+''.join(star(x,y,19,Y) for x in [76,164] for y in [42,198])
+ if kind=='dent':return grp(7,62,.80,pickup(0,0))+poly('M77 116 l26 -16 24 12 -15 15 -20 -2Z','#ac8174',R,3)+magnify(106,121,34)
+ if kind=='reflective':return grp(7,62,.80,pickup(0,0))+rect(20,123,202,15,Y,2)+rect(90,123,44,15,S,2)
+ raise ValueError(kind)
+
+def screen(kind):
+ if kind in ['phone','phonealert']:return grp(66,24,1.1,phone(0,0,1,kind=='phonealert'))
+ if kind in ['camera','cameradirt','blurcamera']:
+  a=rect(22,60,195,125,C,13)+rect(44,42,50,26,S,7)+circle(124,123,49,S,C,4)+circle(124,123,31,'#9fc1cc',C,3)+circle(115,111,10,W)+circle(192,78,8,R)
+  if kind=='cameradirt':a+=''.join(circle(x,y,18,'#96795a') for x,y in [(105,105),(140,133),(159,96)])
+  if kind=='blurcamera':a+=waves(63,104,1.2,'#b6cbce')
+  return a
+ if kind=='memory':return poly('M65 22 H158 L194 58 V214 H65Z',C)+''.join(rect(77+i*18,36,10,48,Y,2) for i in range(4))+rect(76,115,106,75,S,6)+signal(170,183,23)
+ if kind not in ['monitor','video']:raise ValueError(kind)
+ a=rect(14,34,212,155,C,14)+rect(26,47,188,125,'#b9cbd0',6)
+ if kind=='video':a+=poly('M96 70 L96 148 L156 109Z',W,C,3)
+ else:a+=path('M36 150 Q68 62 111 104 T204 69','none',S,9)+circle(111,104,10,R)+circle(111,104,21,'none',R,3)
+ return a+rect(100,189,40,27,S)+rect(67,216,106,9,C,3)
+
+def cabobj(kind):
+ if kind in ['steering']:return circle(120,120,95,'none',C,18)+circle(120,120,28,S,C,4)+line(30,120,210,120,C,13)+line(120,120,120,213,C,13)+path('M54 61 Q120 12 187 61','none',Y,6)
+ if kind in ['seat','seatback','seatfar','headrest','seatbelt','badbelt','buckle','busseats','standing']:
+  if kind=='buckle':return rect(65,32,110,176,C,16)+rect(88,51,64,59,R,9)+rect(91,149,58,31,S,5)+poly('M28 14 H57 L84 95 L64 103Z','#a5b6bd')
+  if kind in ['busseats','standing']:
+   a=rect(6,12,228,216,'#b4c8ce',15,C,4)+rect(97,22,46,195,'#e6e6dc',5)
+   for x in [54,185]:
+    for y in [62,146]:a+=rect(x-29,y-22,58,61,S,8,C,3)+face(x,y,.28)
+   return a+(person(120,80,Y) if kind=='standing' else '')
+  a=poly('M60 30 Q43 30 44 56 L59 158 H150 Q181 158 181 184 V198 H47 V164 L28 56 Q24 20 60 18Z','#7e9eac',C,5)+rect(36,198,160,12,C,4)+rect(36,8,59,40,S,9,C,3)
+  if kind in ['seatbelt','badbelt','seatfar','seatback','headrest']:
+   a+=face(104,71,.45)+poly('M82 102 Q105 91 131 114 L145 163 H68Z',Y,C,3)+line(111,165,173 if kind!='seatfar' else 221,182,C,15)
+   if kind=='seatbelt':a+=line(72,103,143,167,C,10)+line(71,163,143,163,C,8)
+   if kind=='badbelt':a+=path('M63 103 L57 172 L144 169','none',R,8)+cross(188,87,21)
+   if kind=='seatfar':a+=rect(208,165,23,31,S,4)+arrow(186,208,221,208,R)
+   if kind=='seatback':a+=path('M103 88 L163 114','none',R,7)+arrow(179,87,137,88,R)
+   if kind=='headrest':a+=rect(28,8,74,24,R,8,C,3)+arrow(25,48,25,10,R)
+  return a
+ if kind=='pedal':return rect(22,18,196,205,'#a9bbc2',14,C,4)+line(86,39,86,142,C,15)+line(164,39,164,160,C,13)+rect(47,135,80,47,C,8)+rect(144,151,44,59,C,8)
+ if kind=='handbrake':return rect(25,178,190,33,S,12,C,4)+poly('M56 181 L163 67 Q188 53 193 79 L96 181Z',C)+rect(156,61,45,18,'#b1bdc0',6)+cross(194,160,23)
+ if kind in ['dashboard','odometer','odometerpair','gauge','oilalert','pressure']:
+  if kind=='gauge':return grp(0,0,1,gauge(120,120))
+  if kind=='pressure':return circle(120,108,83,W,C,6)+path('M59 135 A66 66 0 1 1 181 135','none',S,8)+line(120,108,165,66,R,7)+circle(120,108,7,C)+path('M120 191 V213 H210','none',C,10)
+  a=rect(12,42,216,155,C,18)+circle(68,105,44,'#eff1ec',S,4)+circle(172,105,44,'#eff1ec',S,4)+line(68,105,90,78,R,5)+line(172,105,155,79,R,5)+rect(62,156,116,22,'#a6b8ae',4)
+  if kind=='oilalert':a+=poly('M101 78 H139 L148 93 H169 L169 108 L146 116 H102Z',R,C,3)+drop(179,133,.21,R)
+  if kind.startswith('odometer'):a=rect(15,63,210,110,C,17)+rect(31,84,178,67,'#a6b8ae',7)+''.join(rect(42+i*26,99,17,35,S,4) for i in range(6))+(arrow(195,185,49,185,R) if kind=='odometerpair' else '')
+  return a
+ if kind in ['mirror','pillar','windshield','windshieldice','fogglass','window','roadview','wiper']:
+  if kind=='mirror':return poly('M30 51 Q150 23 209 69 L218 149 Q148 187 33 165Z','#9cbcc9',C,7)+path('M25 166 L12 204','none',C,15)+path('M55 137 L169 71','none','#dce8ec',8)
+  a=poly('M38 38 H202 L230 181 H10Z','#9abcc8',C,8)+poly('M93 180 L115 82 H128 L161 180Z',S,'none',0)
+  if kind=='pillar':a+=poly('M78 37 H102 L132 182 H101Z',C)+topcar(105,115,.42,90,Y)
+  if kind=='windshield':a+=''.join(circle(x,y,13,'#a08a6e') for x,y in [(40,86),(70,120),(150,63),(190,142)])
+  if kind=='windshieldice':a+=''.join(path(f'M{x} {y-19} v38 M{x-16} {y-10} l32 20 M{x+16} {y-10} l-32 20','none',W,5) for x,y in [(70,79),(137,113),(183,73)])
+  if kind=='fogglass':a+=rect(25,58,190,112,'#d8e3e2',15)+waves(61,91,1.1,S)
+  if kind=='wiper':a+=line(45,178,115,82,C,8)+line(89,114,139,54,C,11)+line(125,178,192,81,C,7)
+  if kind=='window':a=rect(25,40,190,160,'#a0bdc8',18,C,6)+path('M48 170 L164 57','none','#dbe8e9',8)+circle(178,145,19,'#927857')
+  return a
+ if kind in ['door','exit','handrail','wetstep']:
+  a=rect(55,20,137,204,'#90a9b4',12,C,6)+rect(72,38,104,94,'#c3d8df',7,C,3)+rect(72,145,104,57,S,5)+rect(80,141,18,10,C,3)
+  if kind=='door':return a+arrow(105,175,25,175,R)
+  if kind=='exit':return a+arrow(164,112,229,112,G)
+  if kind=='handrail':return a+path('M53 53 H26 V183','none',Y,12)+circle(53,53,10,R)
+  return a+poly('M27 182 H167 L212 218 H27Z',S)+waves(44,194,1.2,'#7eb1c5')+drop(194,153,.31)
+ raise ValueError(kind)
+
+def roadobj(kind):
+ if kind in ['gate','barrier','flagger','refuge','sign','signbad','busstop','town','cones','rail','crosswalk','rightangle','eight','uturn','blind','map','pin','redlight','berm','rockfall','crusher','drill','softground','surface']:
+  if kind in ['gate','barrier']:return rect(30,99,19,124,C,4)+rect(49,115,178,19,W,4)+''.join(rect(56+i*39,115,18,19,R) for i in range(4))+(rect(9,41,71,60,S,8,C,4)+rect(20,51,49,34,'#a7cad3',4) if kind=='gate' else signal(177,70,25))
+  if kind=='flagger':return personlarge(105,56,1.45,Y)+line(133,112,211,60,C,7)+poly('M211 60 L156 46 L178 102Z',R,C,3)
+  if kind=='refuge':return rect(0,75,240,88,S,5)+rect(68,22,104,64,'#a8c2b3',8,G,4)+topcar(120,53,.64)+line(5,119,235,119,'#e7dba6',5)
+  if kind in ['sign','signbad']:return rect(108,95,18,130,S,4)+poly('M117 18 L190 136 H44Z',Y,C,5)+line(117,58,117,91,C,8)+circle(117,111,5,C)+(path('M81 53 l22 19 -9 26 35 18','none','#9d866b',19) if kind=='signbad' else '')
+  if kind=='busstop':return rect(25,53,185,17,C,5)+rect(39,68,12,149,S)+rect(191,68,12,149,S)+rect(49,70,142,106,'#b8ccd0',7,C,3)+rect(62,161,115,17,S,4)+person(120,74,Y)
+  if kind=='town':return ''.join(rect(x,88-i*12,56,120+i*12,'#b9c6c8',5,C,3)+rect(x+13,111-i*12,30,33,'#7197a8',3) for i,x in enumerate([13,90,167]))
+  if kind=='cones':return ''.join(poly(f'M{x} {y-64} L{x-27} {y} H{x+27}Z','#d47b36',C,3)+rect(x-16,y-33,32,12,W,2)+rect(x-35,y,70,10,C,3) for x,y in [(60,130),(163,130),(110,212)])
+  if kind=='rail':return ''.join(line(20,y,220,y,S,12) for y in [78,164])+''.join(rect(x,58,15,126,'#967c60',3) for x in range(25,230,35))
+  if kind=='crosswalk':return rect(5,30,230,182,S,7)+''.join(rect(15+i*35,47,18,146,W) for i in range(6))+person(119,2,Y)
+  if kind=='rightangle':return path('M34 53 V174 H198','none',S,66)+arrow(35,78,35,173,G)+arrow(35,173,184,173,G)
+  if kind=='eight':return path('M120 120 C28 4 -32 128 53 184 C113 228 124 55 195 55 C276 55 230 225 161 170 L120 120Z','none',S,26)+path('M120 120 C28 4 -32 128 53 184 C113 228 124 55 195 55 C276 55 230 225 161 170 L120 120Z','none','#e8dba9',3)
+  if kind=='uturn':return path('M68 211 V91 A52 52 0 0 1 172 91 V168','none',S,26)+arrow(172,110,172,188,C)+cross(120,103,45)
+  if kind=='blind':return poly('M55 75 L230 10 V230 L55 165Z','#e6c57e','none',0)+topcar(57,120,.83,90)+circle(185,122,27,'none',R,6)+line(166,103,204,141,R,6)
+  if kind in ['map','pin']:return rect(10,22,220,194,'#c5d3ba',9,C,4)+path('M24 187 Q80 49 118 127 T217 48','none',S,15)+poly('M148 44 C98 44 97 93 148 143 C199 93 198 44 148 44Z',R,C,3)+circle(148,81,17,W)
+  if kind=='redlight':return circle(120,120,78,R,C,5)+line(120,78,120,133,W,13)+circle(120,159,10,W)+''.join(line(120+cos(i*pi/4)*91,120+sin(i*pi/4)*91,120+cos(i*pi/4)*112,120+sin(i*pi/4)*112,R,7) for i in range(8))
+  if kind=='berm':return poly('M7 186 L39 112 L83 96 L119 132 L156 89 L193 121 L235 181Z','#a69679',C,4)+poly('M81 98 L111 131 L95 159 L125 175','none',R,7)
+  if kind=='rockfall':return poly('M5 205 L76 34 L137 85 L181 148 L238 205Z','#9f9b85',C,4)+''.join(poly(f'M{x-21} {y+18} L{x-12} {y-15} L{x+12} {y-20} L{x+27} {y+7} L{x+12} {y+20}Z','#82715c',C,3) for x,y in [(110,132),(170,188),(211,214)])
+  if kind=='crusher':return rect(24,119,196,91,S,7,C,4)+poly('M52 32 H192 L160 115 H88Z','#b4a074',C,4)+rect(106,115,31,54,C)+poly('M150 171 L225 80 L235 99 L170 188Z',Y,C,3)
+  if kind=='drill':return rect(32,168,173,44,S,8,C,4)+rect(44,122,87,47,Y,5,C,4)+rect(54,128,45,29,'#86a7b3',4)+line(157,20,157,177,C,16)+line(174,30,174,207,Y,7)+line(144,23,144,174,S,5)+circle(64,213,12,C)+circle(175,213,12,C)
+  if kind in ['softground','surface']:return rect(5,45,230,165,'#a59679',8,C,3)+poly('M4 155 L80 126 L120 183 L170 99 L235 141 V217 H5Z', '#83745e')+tire(119,99,55)+(arrow(119,160,119,205,R) if kind=='softground' else path('M25 177 L85 151 L121 201 L192 156','none',W,5))
+ raise ValueError(kind)
+def weather(kind):
+ if kind=='glare':return rect(13,52,214,139,'#465967',18,C,5)+rect(60,71,120,73,'#91b1be',12,C,4)+rect(34,150,172,26,W,12,C,4)+''.join(star(x,161,29,'#f8df8a') for x in [50,190])
+ if kind in ['sun','sunmoon']:
+  a=circle(120 if kind!='sunmoon' else 69,104,49,Y,C,4)+''.join(line((120 if kind!='sunmoon' else 69)+cos(i*pi/4)*65,104+sin(i*pi/4)*65,(120 if kind!='sunmoon' else 69)+cos(i*pi/4)*86,104+sin(i*pi/4)*86,Y,8) for i in range(8))
+  if kind=='sunmoon':a+=circle(177,146,52,S)+circle(196,126,49,'#e2e8e6')
+  return a
+ if kind in ['raincloud','lightning','hail']:
+  a=''.join(circle(x,y,r,S) for x,y,r in [(65,82,42),(120,58,49),(173,81,41),(129,99,47)])
+  if kind=='lightning':return a+poly('M123 104 L76 169 H114 L91 232 L178 145 H135 L157 104Z',Y,C,4)
+  return a+''.join(circle(x,y,9,'#dce8eb',C,2) if kind=='hail' else line(x,y,x-15,y+30,'#528ca4',6) for x,y in [(53,142),(106,148),(165,144),(82,192),(145,197),(201,186)])
+ if kind=='wind':return waves(20,65,2,C)+''.join(circle(x,y,5,'#9d876c') for x,y in [(42,162),(90,195),(190,142),(215,91),(147,169)])
+ if kind in ['ice','puddle','mud','waterway']:
+  col={'ice':'#c9e2e7','puddle':'#6b9daf','mud':'#927554','waterway':'#6b9daf'}[kind]
+  a=poly('M20 135 Q1 94 57 81 Q90 43 139 78 Q205 62 222 115 Q251 163 192 180 Q130 214 72 181 Q19 186 20 135Z',col,C,3)
+  if kind=='ice':a+=''.join(path(f'M{x} {y-16} v32 M{x-13} {y-8} l26 16 M{x+13} {y-8} l-26 16','none',W,4) for x,y in [(73,113),(141,144),(180,100)])
+  elif kind=='mud':a+=path('M47 103 Q88 157 157 137 M63 136 Q113 185 180 164','none','#634e3c',8)
+  else:a+=waves(47,111,1.5,W)
+  if kind=='waterway':a+=path('M40 20 Q170 99 40 220','none','#6b9daf',32)+waves(89,173,.9,W)
+  return a
+ raise ValueError(kind)
+
+def tech(kind):
+ if kind in ['beacon','beacondark','beacondirt','mastbroken','mastdark','headlamp','rearlight','turnlight','lamp']:
+  if kind.startswith('mast'):
+   a=rect(39,180,160,35,S,10,C,4)+line(112,182,112,38,C,10)+rect(101,28,22,15,Y if kind!='mastdark' else S,4,C,2)+poly('M122 39 H207 L122 85Z','#d47b36',C,3)
+   if kind=='mastbroken':a+=path('M112 97 l-19 21 17 20 -15 17','none',R,8)+cross(185,143,24)
+   if kind=='mastdark':a+=cross(164,33,22)
+   return a
+  if kind.startswith('beacon'):
+   a=rect(45,156,150,29,C,7)+path('M60 155 V98 Q60 53 120 53 Q180 53 180 98 V155Z',Y if kind!='beacondark' else S,C,5)+rect(78,76,20,64,'#f7dda0' if kind!='beacondark' else '#82929b',7)
+   if kind=='beacon':a+=line(25,94,45,103,Y,8)+line(195,103,215,94,Y,8)+line(120,16,120,39,Y,8)
+   if kind=='beacondirt':a+=''.join(circle(x,y,14,'#927858') for x,y in [(78,107),(118,83),(158,130)])
+   return a
+  col='#f2f2dd' if kind=='rearlight' else Y if kind=='turnlight' else '#f8e3a6'
+  a=rect(28,66,136,100,S,19,C,6)+rect(41,81,110,70,col,12,C,3)
+  if kind=='turnlight':a+=cross(177,161,27)
+  else:a+=''.join(line(170,93+i*21,220,80+i*34,col,7) for i in range(3))
+  return a
+ if kind in ['radio','tworadios']:return grp(78,72,1.05,radio(0,0)) if kind=='radio' else grp(24,73,.8,radio(0,0))+grp(142,73,.8,radio(0,0))
+ if kind in ['wave','brokenwave','quiet','speaker','headphones','ear']:
+  if kind=='headphones':return path('M35 132 V105 A85 85 0 0 1 205 105 V132','none',C,15)+rect(23,114,45,90,S,13,C,4)+rect(172,114,45,90,S,13,C,4)
+  if kind=='ear':return path('M63 136 Q29 53 94 31 Q172 6 195 78 Q211 127 167 154 L150 189 Q121 236 89 202 Q75 184 90 159 Q145 131 130 94 Q116 67 91 89','none','#ba8e72',19)+waves(164,72,.55,S)
+  if kind in ['speaker','quiet']:a=rect(18,84,58,73,C,6)+poly('M76 84 L135 42 V199 L76 157Z',S,C,5)+path('M150 86 Q192 120 150 154 M171 62 Q233 120 171 178','none',C,6);return a+(cross(185,170,32) if kind=='quiet' else '')
+  a=''.join(path(f'M{120-r} {135-r*.2} A{r} {r} 0 0 1 {120+r} {135-r*.2}','none',C,8) for r in [30,63,94])+circle(120,167,13,C)
+  return a+(line(35,39,205,205,R,12) if kind=='brokenwave' else '')
+ if kind=='sensor':return rect(32,81,176,86,S,12,C,4)+''.join(circle(x,125,17,C, W,3) for x in [58,120,182])+path('M60 57 Q120 4 180 57 M76 65 Q120 27 164 65','none',Y,7)
+ if kind in ['brake','brakefluid','coolant','battery','fuel','hose','cabfilter','part','loosebracket','jack','chock','chockbad','wrench','lug','screw','screwdriver','pliers','pliersbad','scissors','metal','tools','tape','measure','tag']:
+  if kind=='brake':return circle(115,120,97,S,C,5)+circle(115,120,61,'#b5c2c6',C,4)+circle(115,120,25,C)+rect(160,45,65,110,R,13,C,5)+''.join(circle(115+cos(i*pi/3)*43,120+sin(i*pi/3)*43,5,S) for i in range(6))
+  if kind in ['brakefluid','coolant']:return rect(43,56,154,149,'#dce5e4',19,C,5)+rect(56,135 if kind=='brakefluid' else 157,128,55 if kind=='brakefluid' else 35,'#be9958' if kind=='brakefluid' else '#6aab9b',8)+rect(82,30,76,30,C,6)+line(55,122,185,122,R,4)+drop(202,59,.35,R)
+  if kind=='battery':return rect(23,68,194,137,C,12)+rect(46,49,33,25,S,4)+rect(161,49,33,25,S,4)+rect(39,90,162,99,'#d0d5c6',8)+line(53,124,93,124,R,8)+line(73,104,73,144,R,8)+line(151,124,191,124,C,8)
+  if kind=='fuel':return rect(26,32,119,180,S,12,C,4)+rect(41,51,89,63,'#b2c8cd',5,C,3)+path('M145 174 H185 Q213 174 213 146 V70 L191 53','none',C,9)+rect(170,42,30,28,C,5)+drop(85,158,.45,Y)
+  if kind=='hose':return path('M30 41 Q195 12 183 112 Q177 169 65 174 L36 204','none',C,22)+rect(13,187,45,32,S,8,C,3)+drop(118,138,.42,'#b49258')
+  if kind=='cabfilter':return rect(29,34,182,172,S,10,C,5)+''.join(poly(f'M{x} 48 l10 22 -10 22 10 22 -10 22 10 22 -10 22 10 12','none','#d1c5a7',7) for x in range(44,195,20))
+  if kind=='part':return poly('M35 59 H176 L208 91 L175 121 H125 L95 182 H27 L61 117Z',S,C,6)+circle(73,85,13,W,C,3)+circle(66,156,13,W,C,3)+circle(173,92,11,W,C,3)
+  if kind=='loosebracket':return path('M49 35 V186 H190','none',S,24)+circle(49,55,7,C)+circle(171,186,7,C)+arrow(84,80,151,114,R)+grp(137,20,.42,exting(0,0))
+  if kind=='jack':return rect(27,189,186,22,C,6)+rect(83,105,77,87,S,8,C,4)+rect(103,46,37,67,C,5)+rect(65,30,114,22,S,5,C,3)+path('M156 138 L217 66','none',C,10)+drop(174,182,.30,'#ad854e')
+  if kind in ['chock','chockbad']:return poly('M26 176 L174 61 L205 176Z',Y,C,5)+rect(15,178,200,18,C,6)+(path('M145 81 l-12 36 14 12 -23 33','none',R,8) if kind=='chockbad' else '')
+  if kind=='wrench':return poly('M35 208 L22 180 L129 73 L130 33 L161 18 L150 54 L175 78 L211 65 L194 99 L153 107 L51 218Z','#a0b4bc',C,5)+circle(43,192,9,C)
+  if kind=='screw':return rect(101,23,38,178,S,10,C,4)+rect(65,18,110,33,S,9,C,4)+line(85,35,155,35,C,5)+''.join(line(95,y,145,y+16,C,5) for y in range(75,186,24))
+  if kind=='screwdriver':return path('M44 200 L151 94','none',S,14)+poly('M135 93 L173 35 Q188 20 207 38 Q222 54 207 70 L151 113Z',Y,C,4)+rect(27,194,29,9,C,3)
+  if kind in ['pliers','pliersbad']:return path('M53 207 L113 112 L73 52 L94 19 L118 80 L149 21 L169 55 L131 112 L194 207','none',S,15)+line(53,207,94,145,Y if kind=='pliers' else R,23)+line(194,207,151,145,Y,23)+circle(122,110,11,C)+(path('M60 187 l16 6 -6 12','none',C,4) if kind=='pliersbad' else '')
+  if kind=='scissors':return circle(66,181,32,'none',C,13)+circle(174,181,32,'none',C,13)+poly('M77 154 L159 23 L169 44 L106 143Z',S)+poly('M164 154 L81 23 L71 44 L135 143Z',S)+circle(120,112,10,C)
+  if kind=='metal':return poly('M28 171 L82 35 L107 44 L105 109 L213 66 L224 91 L147 153 L193 192 L161 217 L96 172 L59 218Z',S,C,5)
+  if kind=='tools':return rect(20,88,200,119,S,12,C,5)+rect(87,56,66,35,'none',6,C,6)+line(25,122,215,122,C,5)+rect(104,113,32,22,Y,4,C,3)
+  if kind=='tape':return circle(120,120,92,Y,C,4)+circle(120,120,42,'#e6e9e5',C,4)+poly('M172 45 L225 73 L205 190 L171 181Z',Y,C,3)
+  if kind=='measure':return rect(44,45,151,143,Y,24,C,5)+rect(70,69,96,66,S,12)+rect(18,181,191,29,'#f1e0aa',5,C,3)+''.join(line(x,182,x,196 if i%2 else 203,C,3) for i,x in enumerate(range(30,200,15)))
+  if kind=='tag':return poly('M51 26 H163 L218 85 V207 H51Z',Y,C,4)+circle(177,64,12,W,C,3)+line(83,115,178,115,S,6)+line(83,144,178,144,S,6)
+ raise ValueError(kind)
+def safety(kind):
+ if kind in ['alert','stop','question']:
+  if kind=='alert':return poly('M120 20 L224 208 H16Z',Y,C,6)+line(120,84,120,144,C,13)+circle(120,171,8,C)
+  if kind=='stop':return poly('M79 18 H161 L222 79 V161 L161 222 H79 L18 161 V79Z',R,C,5)+rect(51,107,138,26,W,8)
+  return circle(120,120,99,'#e1e8e6',C,5)+path('M81 79 Q80 44 120 44 Q166 44 167 82 Q165 104 134 117 Q120 124 120 149','none',C,15)+circle(120,183,9,C)
+ if kind in ['people','person','children','sleepy','stress','stretch','pain','stomach','heart','lungs','eye','hand','glove']:
+  if kind=='eye':return poly('M10 120 Q120 11 230 120 Q120 229 10 120Z',W,C,5)+circle(120,120,48,'#6d9bab',C,4)+circle(120,120,21,C)+circle(106,107,8,W)
+  if kind in ['hand','glove']:return poly('M57 213 L42 139 L30 91 Q31 76 46 82 L71 119 L67 42 Q70 24 86 28 L101 106 L101 22 Q112 7 124 22 L135 105 L149 33 Q162 16 175 35 L169 111 L191 69 Q209 60 214 80 L199 143 Q183 194 153 213Z',Y if kind=='glove' else '#c89472',C,4)
+  if kind=='heart':return poly('M120 207 Q8 129 22 72 Q44 15 120 61 Q196 15 218 72 Q232 129 120 207Z',R,C,5)+path('M27 122 H77 L91 91 L109 157 L129 105 L145 122 H212','none',W,5)
+  if kind=='lungs':return line(120,27,120,94,S,13)+poly('M104 65 Q24 61 22 178 Q24 212 83 208 L104 169Z','#dba2a0',C,4)+poly('M136 65 Q216 61 218 178 Q216 212 157 208 L136 169Z','#dba2a0',C,4)+line(120,82,80,122,S,9)+line(120,82,160,122,S,9)
+  if kind=='people':return personlarge(58,75,1.28,Y)+personlarge(174,75,1.28,G)+waves(75,43,.9,C)
+  if kind=='children':return personlarge(60,70,1.45,G)+personlarge(145,116,.98,Y)+personlarge(193,128,.85,S)
+  if kind in ['sleepy','stress']:return face(120,99,1.22,'sleep' if kind=='sleepy' else 'stress')+poly('M40 224 V186 Q120 145 200 186 V224Z',Y,C,4)+(clock(205,40,25) if kind=='sleepy' else star(204,47,23,R))
+  if kind=='stretch':return face(120,44,.42)+poly('M92 80 H148 L151 143 H89Z',Y,C,4)+path('M96 88 L50 37 L29 20 M144 88 L190 37 L211 20','none','#c89472',15)+path('M104 143 L75 213 M136 143 L165 213','none',C,19)
+  if kind in ['pain','stomach']:return personlarge(120,52,1.65,Y)+star(155,115 if kind=='pain' else 151,24,R)
+  return personlarge(120,49,1.7,Y)
+ if kind in ['medbox','medicine','gauze','kit','pads','rag','cloth','bin','litter','box','bag','bottle','water','cup','boot','bed','fire','smoke','spark','spill','exting','extingseal','cow','stone']:
+  if kind=='medbox':return grp(15,63,.95,medbox(0,0))
+  if kind=='medicine':return rect(23,43,91,172,'#e6e8df',15,C,4)+rect(36,24,65,31,S,6,C,3)+rect(35,105,67,64,'#adc1bf',5)+grp(134,80,.7,rect(0,0,103,160,W,9,C,4)+''.join(circle(x,y,17,'#d7b975',S,3) for x in [29,74] for y in [29,79,129]))
+  if kind=='gauze':return rect(18,39,204,162,W,12,C,4)+rect(43,61,154,118,'#d6dddc',5,S,3)+''.join(line(x,69,x,170,'#a5b6b7',2) for x in range(50,195,14))+path('M19 52 l32 25 -15 30 -16 10','none',R,6)
+  if kind=='kit':return grp(5,49,1.35,bag(0,0))+rect(53,105,133,70,Y,6,C,3)+drop(120,139,.50,S)
+  if kind in ['pads','rag','cloth']:return poly('M22 65 L182 37 L221 170 L56 207Z','#e0e3db' if kind!='rag' else '#bfc2af',C,4)+poly('M22 65 L56 207 L101 160 L67 40Z','#c5d0cb',C,3)+(circle(139,134,33,'#9a825e') if kind!='cloth' else line(93,93,191,75,S,6))
+  if kind=='bin':return poly('M49 77 H191 L174 218 H66Z',G,C,5)+rect(33,52,174,30,S,8,C,4)+rect(95,33,50,24,'none',5,C,6)+path('M87 137 l33 -25 33 25 M120 111 V184','none',W,5)
+  if kind=='litter':return grp(38,77,.7,poly('M0 0 L45 -22 L80 6 L68 86 L10 68Z','#bb9d66',C,3)+rect(110,0,60,106,'#84aebb',16,C,4)+rect(126,-20,30,24,S,5)+poly('M190 74 L240 50 L264 101 L220 131Z',W,C,3))
+  if kind=='box':return poly('M19 70 L121 28 L221 70 V175 L121 217 L19 175Z','#bd9c70',C,4)+path('M19 70 L121 111 L221 70 M121 111 V217 M73 47 L175 89 V112','none',C,5)
+  if kind=='bag':return grp(26,27,1.65,bag(0,0))
+  if kind in ['bottle','water']:return rect(75,46,90,176,'#89b4c4' if kind=='water' else '#d7dedb',24,C,4)+rect(95,21,50,32,S,6,C,3)+rect(87,109,66,61,'#dce8e7',5)+(waves(94,125,.52,S) if kind=='water' else '')
+  if kind=='cup':return poly('M40 71 H175 L163 204 H52Z','#e4e0d2',C,4)+path('M175 92 H199 Q227 92 211 142 Q203 159 168 158','none',C,10)+path('M80 57 q-15 -15 0 -30 M117 57 q-15 -15 0 -30','none',S,6)
+  if kind=='boot':return poly('M61 27 H134 L138 136 Q164 158 214 162 V203 H34 V170 L62 141Z',C,S,4)+rect(29,203,190,16,S,3)
+  if kind=='bed':return rect(18,73,17,142,C,4)+rect(35,116,192,63,'#86a3b0',8,C,4)+rect(40,89,67,37,W,10,C,3)+rect(207,179,14,38,C)+circle(121,59,28,'#b6c6c8')
+  if kind=='fire':return poly('M121 15 Q142 70 168 87 Q190 62 191 109 Q238 179 177 216 H60 Q9 184 42 125 Q47 93 78 55 Q64 113 105 115 Q136 69 121 15Z','#d4753e',C,4)+poly('M119 116 Q177 174 151 216 H83 Q64 175 119 116Z',Y,C,3)
+  if kind=='smoke':return ''.join(circle(x,y,r,'#788b92',C,2) for x,y,r in [(76,171,36),(132,146,48),(91,90,52),(169,71,45),(155,32,28)])
+  if kind=='spark':return star(120,120,94,Y)+star(184,57,27,R)
+  if kind=='spill':return poly('M12 172 Q17 134 66 134 Q83 90 128 124 Q176 91 196 142 Q238 145 222 187 Q184 221 105 204 Q30 214 12 172Z','#866f50',C,4)+drop(119,66,.58,'#b0925f')
+  if kind in ['exting','extingseal']:return grp(65,27,1.14,exting(0,0))+(circle(141,43,15,'none',R,4)+line(131,32,152,54,R,5) if kind=='extingseal' else '')
+  if kind=='cow':return rect(37,78,139,82,'#ddd9c9',24,C,4)+rect(167,64,57,67,'#ddd9c9',15,C,4)+circle(202,87,5,C)+path('M175 64 L164 41 M218 64 L229 44','none',C,8)+''.join(line(x,147,x,211,C,13) for x in [52,82,146,169])+circle(77,104,24,S)+line(37,95,17,60,C,6)
+  if kind=='stone':return poly('M24 151 L52 65 L136 39 L211 102 L218 180 L111 219 L35 194Z','#a09078',C,5)+path('M52 65 L113 112 L211 102 M113 112 L111 219','none',S,5)
+ raise ValueError(kind)
+
+def misc(kind):
+ if kind in ['book','twobooks']:return poly('M16 42 Q73 25 120 57 Q167 25 224 42 V196 Q164 180 120 213 Q76 180 16 196Z','#e8ebe2',C,5)+line(120,58,120,211,C,4)+''.join(line(x,84+i*26,x+69,84+i*26,S,5) for x in [33,138] for i in range(4))+(rect(17,40,100,11,Y) if kind=='twobooks' else '')
+ if kind=='calendar':return rect(22,41,196,171,W,12,C,5)+rect(22,41,196,41,R,8)+line(70,21,70,54,C,10)+line(170,21,170,54,C,10)+''.join(rect(40+i%5*34,99+i//5*33,23,23,'#bdc9c9' if i!=11 else Y,3) for i in range(15))
+ if kind=='clock':return clock(120,120,96)
+ if kind=='lock':return path('M62 108 V69 A58 58 0 0 1 178 69 V108','none',C,15)+rect(36,102,168,112,S,15,C,4)+circle(120,149,17,C)+rect(112,148,16,34,C,5)
+ if kind=='key':return circle(64,70,45,S,C,5)+circle(64,70,19,W,C,4)+poly('M96 96 L211 190 L193 217 L169 194 L154 209 L130 186 L144 171 L76 113Z',S,C,5)
+ if kind=='plate':return rect(11,76,218,88,W,12,C,5)+circle(24,120,5,S)+circle(216,120,5,S)+''.join(rect(44+i*28,98,17,44,C,3) for i in range(6))
+ raise ValueError(kind)
+
+def iconpic(kind):
+ if kind=='speed':return circle(120,120,100,W,C,6)+path('M43 158 A85 85 0 1 1 197 158','none',S,11)+''.join(line(120+cos(a)*68,120+sin(a)*68,120+cos(a)*83,120+sin(a)*83,C,5) for a in [2.6,3.14,3.7,4.3,4.9,5.5,6.1])+line(120,120,165,73,C,9)+circle(120,120,8,C)
+ if kind=='steps':return poly('M28 199 H211 V162 H157 V125 H104 V88 H28Z',S,C,5)+path('M34 87 H109 V124 H162 V162 H214','none',W,6)
+ if kind=='bandage':return grp(120,120,1, '<g transform="rotate(-40)">'+rect(-99,-32,198,64,'#d4b997',22,C,4)+rect(-29,-24,58,48,'#ede8dc',8,S,2)+''.join(circle(x,y,3,S) for x in [-74,-50,50,74] for y in [-13,13])+'</g>')
+ if kind=='pressurefire':return circle(120,120,99,W,C,6)+path('M42 158 A85 85 0 0 1 196 158','none',S,10)+path('M96 41 A85 85 0 0 1 148 41','none',G,13)+line(120,120,173,66,R,7)+circle(120,120,8,C)
+ if kind=='brakefault':return cabobj('pedal')+signal(194,43,25)
+ if kind=='unchecked':return paper('clipboard')+signal(186,178,30)
+ if kind=='plank':return line(154,139,180,125,'#c89472',14)+face(186,119,.36)+poly('M160 124 L73 130 L69 159 L159 151Z',Y,C,4)+path('M80 143 L32 190 H11 M150 143 L173 197 H205','none',C,13)+line(25,211,220,211,S,6)
+ if kind in ['document','yellowcard','license','checklist','clipboard','medicaldoc']:return paper(kind)
+ if kind in ['tire','wheel','flat','tread','uneven','mudtire','dualtire','tirepair','lug']:return tirepic(kind)
+ for fn in [vehicle,screen,cabobj,roadobj,weather,tech,safety,misc]:
+  try:return fn(kind)
+  except ValueError as e:
+   if str(e)!=kind:raise
+ raise KeyError(kind)
+
+# Semantically distinct backgrounds, no labels or text overlays. Focal object and two related objects.
+def setting(kind):
+ base=rect(0,0,960,540,'#e1e8e7')
+ if kind=='desk':return base+rect(0,355,960,185,'#a6b9bf')+rect(0,355,960,12,'#8fa6ae')+rect(30,34,560,14,'#d0ddde',5)
+ if kind=='shop':return base+rect(0,377,960,163,'#aab8ba')+rect(45,25,875,350,'none',18,'#c3d0d0',7)+''.join(line(x,28,x,375,'#c3d0d0',4) for x in [245,480,715])
+ if kind=='cab':return base+poly('M0 0 H960 V540 H0Z','#a8bcc6','none',0)+rect(36,32,888,300,'#cbdde0',25,C,6)+rect(0,359,960,181,'#6c828e')+path('M0 361 H960','none',C,8)
+ if kind in ['storm','rain','fog','dust','night','hill','curve','road','crossing']:
+  sky={'storm':'#859aa3','rain':'#afc3c8','fog':'#d0dbda','dust':'#d5c7ad','night':'#405768'}.get(kind,'#d4e3e6');mount={'night':'#5d747e','fog':'#bdcbcb','dust':'#b6a58a'}.get(kind,'#9baca9')
+  a=rect(0,0,960,540,sky)+poly('M0 220 L180 95 L355 207 L520 74 L720 211 L860 111 L960 161 V365 H0Z',mount,'none',0)+rect(0,365,960,175,'#b6b6a6')
+  if kind=='hill':a+=poly('M0 431 L960 271 V451 L0 540Z','#73838a','none',0)
+  elif kind=='curve':a+=path('M-50 500 Q225 254 580 440 T1010 350','none','#73838a',119)
+  elif kind=='crossing':a+=rect(0,382,960,139,'#73838a')+rect(425,300,120,240,'#73838a')
+  else:a+=rect(0,397,960,125,'#73838a')
+  if kind=='night':a+=circle(90,74,32,'#e6dca7')+circle(105,65,30,sky)
+  if kind in ['rain','storm']:a+=''.join(line(x,30+(x%49),x-16,73+(x%49),'#d9e5e7',3) for x in range(42,960,68))
+  if kind=='fog':a+=rect(0,190,960,118,'#d6e0df',8)
+  if kind=='dust':a+=''.join(circle(x,260,r,'#c5b398') for x,r in [(100,50),(250,70),(425,57),(650,76),(865,52)])
+  return a
+ raise ValueError(kind)
+
+# Layouts by physical context, with enlarged details and the original mascot apart from hazards.
+def make_scene(kind,main,secondary,detail):
+ a=setting(kind)
+ if kind in ['road','hill','crossing','curve','night','rain','fog','dust','storm']:
+  a+=circle(250,259,205,'#e6ece8','#b5c6c5',4)+grp(60,69,1.58,iconpic(main))
+  a+=rect(489,49,230,215,'#e6ece8',28,'#b5c6c5',4)+grp(510,59,.85,iconpic(secondary))
+  a+=rect(489,280,230,215,'#e6ece8',28,'#b5c6c5',4)+grp(510,290,.85,iconpic(detail))
+  a+=rect(755,261,183,243,'#e0e9e4',19,C,3)
+  return a,(795,280,210)
+ if kind=='cab':
+  a+=rect(37,39,504,375,'#e6ece8',24,C,5)+grp(107,47,1.52,iconpic(main))
+  a+=circle(667,132,99,'#e6ece8',C,4)+grp(579,45,.73,iconpic(secondary))
+  a+=circle(667,365,99,'#e6ece8',C,4)+grp(579,278,.73,iconpic(detail))
+  a+=rect(769,257,172,250,'#e0e9e4',19,C,3)
+  return a,(802,277,212)
+ if kind=='shop':
+  a+=rect(38,37,502,369,'#e6ece8',18,'#b8c7c7',4)+grp(104,46,1.51,iconpic(main))
+  a+=rect(563,36,184,184,'#e6ece8',15,'#b8c7c7',4)+grp(572,45,.69,iconpic(secondary))
+  a+=rect(563,235,184,184,'#e6ece8',15,'#b8c7c7',4)+grp(572,244,.69,iconpic(detail))
+  a+=rect(765,257,173,250,'#e0e9e4',19,C,3)
+  return a,(800,278,212)
+ a+=rect(45,47,490,388,'#d9e4e1',22,'#bbcacc',4)+grp(106,60,1.5,iconpic(main))
+ a+=circle(655,135,106,'#e9eeea','#b5c6c5',4)+grp(563,43,.77,iconpic(secondary))
+ a+=circle(655,371,106,'#e9eeea','#b5c6c5',4)+grp(563,279,.77,iconpic(detail))
+ a+=rect(772,258,168,249,'#e0e9e4',19,C,3)
+ return a,(800,279,212)

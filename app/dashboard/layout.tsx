@@ -1,3 +1,4 @@
+import {AlertaCharlaDiaria} from '@/components/dominio/AlertaCharlaDiaria';
 import {prisma} from '@/lib/prisma';
 import {cumpleHoy,hoyPeru} from '@/lib/cumpleanos-kcj';
 import {errorEstructuraPrisma} from '@/lib/colaboradores-compat';
@@ -95,7 +96,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
      </div>
     </div>
    </header>
-   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-4 px-3 pb-10 pt-4 sm:space-y-6 sm:px-6 sm:pt-7 xl:px-8">{saludo&&<section className="card border-kcj-border" role="status"><h2 className="font-bold text-lg">🎂 ¡Feliz cumpleaños, {user.displayName}!</h2><p>KCJ PERÚ S.A.C. te desea salud, felicidad y éxitos junto a tus seres queridos.</p></section>}{children}</main>
+   <main id="contenido" className="mx-auto w-full max-w-[1536px] flex-1 space-y-4 px-3 pb-10 pt-4 sm:space-y-6 sm:px-6 sm:pt-7 xl:px-8">{saludo&&<section className="card border-kcj-border" role="status"><h2 className="font-bold text-lg">🎂 ¡Feliz cumpleaños, {user.displayName}!</h2><p>KCJ PERÚ S.A.C. te desea salud, felicidad y éxitos junto a tus seres queridos.</p></section>}{showMiCharla&&<AlertaCharlaDiaria key={user.id+panel}/>}{children}</main>
    <footer className="border-t border-kcj-border bg-white/70 px-4 py-3 text-center text-xs text-slate-500">KCJ CONTROL · Uso interno autorizado · KCJ PERÚ S.A.C. · <Link href="/dashboard/acerca-del-sistema" className="font-semibold underline underline-offset-2 hover:text-kcj-red">Acerca del sistema</Link></footer>
   </div>
  </div>;

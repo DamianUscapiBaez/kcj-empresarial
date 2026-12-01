@@ -5,12 +5,13 @@ import {requireRole} from "@/lib/auth";
 import {prisma} from "@/lib/prisma";
 import {requireTalkParticipant} from "@/lib/acceso-charlas";
 import {registrarRespuestaCharla} from "@/lib/respuesta-charlas";
-import {field,instant} from "@/lib/form";
+import {field,instant,optionalField} from "@/lib/form";
 import {requireEvidenceOwned} from "@/lib/evidencias";
+import {rolesSesion} from "@/lib/roles-sesion";
 import {validTalkDay,peruDay,questionsFrom,sameTalkContent,checkDraftVersion,checkTalkPublicationRange} from "@/lib/charlas-seguridad";
 const route='/dashboard/charlas-seguridad';
 export async function guardarCharla(form:FormData){
- const u=await requireRole('SSOMA'); const day=field(form,'day',10,10);
+ const u=await requireRole('SSOMA','ADMIN'); const day=field(form,'day',10,10);
  if(!validTalkDay(day))throw new Error('Fecha fuera del calendario autorizado.');
  const expectedVersion=Number(field(form,'expectedVersion'));
  const data={title:field(form,'title',8,180),content:field(form,'content',250,12000),references:field(form,'references',20,4000),questions:questionsFrom([0,1].map(i=>({statement:field(form,`statement${i}`,12,1000),options:[0,1,2].map(j=>field(form,`option${i}_${j}`,3,500)),correct:Number(field(form,`correct${i}`)),explanation:field(form,`explanation${i}`,15,2000)})))};
@@ -25,18 +26,44 @@ export async function guardarCharla(form:FormData){
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable}); revalidatePath(route);
 }
 export async function aprobarCharla(form:FormData){
- const u=await requireRole('SSOMA');const id=field(form,'id');const evidence=field(form,'evidence',30,4000);const version=Number(field(form,'version'));
- if(form.get('confirmed')!=='on')throw new Error('Confirme revisión técnica y documental.');
+ const u=await requireRole('SSOMA','ADMIN');const roles=await rolesSesion(u);const actorRole=roles.includes('ADMIN')?'ADMIN':'SSOMA';
+ const id=optionalField(form,'id'),day=field(form,'day',10,10),version=Number(field(form,'version')),evidence=optionalField(form,'evidence',4000);
+ if(!validTalkDay(day)||form.get('confirmed')!=='on')throw new Error('Confirme revisión técnica y documental.');
+ const now=new Date(),today=peruDay(now);
+ const {default:bundle}=await import('@/datos_iniciales/charlas_originales_401.json');
  await prisma.$transaction(async tx=>{
-  const row=await tx.safetyTalk.findUniqueOrThrow({where:{id}});
-  if(row.approvedAt||row.withdrawnAt||row.version!==version)throw new Error('No se permite aprobar una versión distinta o retirada. La fecha de revisión es la real.');questionsFrom(row.questions);
-  await tx.safetyTalk.update({where:{id},data:{approvedAt:new Date(),approvedBy:u.id,approvalEvidence:evidence}});
-  await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalk',entityId:id,action:'APROBAR',payload:{version,evidence}}});
+  let row=await tx.safetyTalk.findUnique({where:{day}});
+  if(!row){
+   if(id||version!==0)throw new Error('Actualice la charla antes de aprobar.');
+   const draft=bundle.find(r=>r.day===day);if(!draft)throw new Error('Fecha sin contenido.');
+   row=await tx.safetyTalk.create({data:{day,title:draft.title,content:draft.content,references:draft.references,questions:questionsFrom(draft.questions),createdBy:u.id}});
+  }else{
+   if(row.id!==id||row.approvedAt||row.withdrawnAt||row.version!==version)throw new Error('No se permite aprobar una versión distinta o retirada. Actualice la pantalla.');
+  }
+  questionsFrom(row.questions);
+  // La autorización manual de hoy o anticipada nunca modifica una publicación anterior.
+  const authorize=row.day>=today&&!row.publicationAuthorizedAt;
+  const publicationMode=row.day===today?'MANUAL':'AUTOMATICA';
+  await tx.safetyTalk.update({where:{id:row.id},data:{approvedAt:now,approvedBy:u.id,approvalEvidence:evidence,...(authorize?{publicationMode,publicationAuthorizedAt:now,publicationAuthorizedBy:u.id}:{})}});
+  const actor={actorName:u.displayName,actorRole};
+  await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalk',entityId:row.id,action:'APROBAR',payload:{version:row.version,evidence,...actor}}});
+  if(authorize)await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalk',entityId:row.id,action:'AUTORIZAR_PUBLICACION',payload:{mode:publicationMode,day:row.day,version:row.version,...actor}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});revalidatePath(route);
 }
 export async function retirarCharla(form:FormData){
- const u=await requireRole('SSOMA');const id=field(form,'id');const reason=field(form,'reason',10,1000);
- await prisma.$transaction(async tx=>{const row=await tx.safetyTalk.findUniqueOrThrow({where:{id}});if(row.withdrawnAt)throw new Error('No se puede retirar nuevamente.');await tx.safetyTalk.update({where:{id},data:{withdrawnAt:new Date()}});await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalk',entityId:id,action:'RETIRAR',payload:{reason}}});},{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});revalidatePath(route);
+ const u=await requireRole('SSOMA','ADMIN');const roles=await rolesSesion(u);const id=optionalField(form,'id'),day=field(form,'day',10,10);const reason=field(form,'reason',1,1000);const version=Number(field(form,'version'));
+ if(!validTalkDay(day))throw new Error('Fecha inválida.');
+ const {default:bundle}=await import('@/datos_iniciales/charlas_originales_401.json');
+ await prisma.$transaction(async tx=>{
+  let row=await tx.safetyTalk.findUnique({where:{day}});
+  if(!row){
+   if(id||version!==0)throw new Error('Actualice la charla antes de retirar.');
+   const draft=bundle.find(r=>r.day===day);if(!draft)throw new Error('Fecha sin contenido.');
+   row=await tx.safetyTalk.create({data:{day,title:draft.title,content:draft.content,references:draft.references,questions:questionsFrom(draft.questions),createdBy:u.id}});
+  }else if(row.id!==id||row.withdrawnAt||row.version!==version)throw new Error('La charla cambió o ya fue retirada.');
+  await tx.safetyTalk.update({where:{id:row.id},data:{withdrawnAt:new Date()}});
+  await tx.auditLog.create({data:{userId:u.id,entity:'SafetyTalk',entityId:row.id,action:'RETIRAR',payload:{reason,version:row.version,actorName:u.displayName,actorRole:roles.includes('ADMIN')?'ADMIN':'SSOMA'}}});
+ },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});revalidatePath(route);
 }
 export async function responderCharla(form:FormData){
  const u=await requireTalkParticipant();const workerId=u.workerId;if(!workerId)throw new Error('Sin ficha de colaborador.');const id=field(form,'id');const version=Number(field(form,'version'));
@@ -73,7 +100,7 @@ export async function programarCharlasAprobadas(form:FormData){
 
 /** Importa material de trabajo local: no publica, no sobrescribe, no crea asistencias. */
 export async function importarBorradoresCharlas(){
- const u=await requireRole('SSOMA');
+ const u=await requireRole('SSOMA','ADMIN');
  const {default:bundle}=await import('@/datos_iniciales/charlas_originales_401.json');
  if(bundle.length!==401||new Set(bundle.map(x=>x.day)).size!==401)throw new Error('Calendario de borradores inválido.');
  const rows=bundle.map(x=>{if(!validTalkDay(x.day)||x.content.length<250||x.references.length<20||x.title.length<8)throw new Error('Borrador incompleto: '+x.day);return {day:x.day,title:x.title,content:x.content,references:x.references,questions:questionsFrom(x.questions),createdBy:u.id};});
@@ -83,7 +110,7 @@ export async function importarBorradoresCharlas(){
 
 /** Sustitución explícita de un borrador anterior por el material del banco. No autoriza publicación. */
 export async function sustituirBorradorPorBanco(form:FormData){
- const u=await requireRole('SSOMA');const day=field(form,'day',10,10),id=field(form,'id'),expectedVersion=Number(field(form,'expectedVersion'));
+ const u=await requireRole('SSOMA','ADMIN');const day=field(form,'day',10,10),id=field(form,'id'),expectedVersion=Number(field(form,'expectedVersion'));
  const reason=field(form,'reason',15,1000);
  if(!validTalkDay(day)||form.get('confirmed')!=='on')throw new Error('Confirme la sustitución del borrador.');
  const {default:bundle}=await import('@/datos_iniciales/charlas_originales_401.json');const draft=bundle.find(x=>x.day===day);
@@ -103,7 +130,7 @@ export async function sustituirBorradorPorBanco(form:FormData){
 
 /** Sólo registro de una reunión realmente realizada, respaldada por lista firmada. */
 export async function registrarReunionSeguridad(form:FormData){
- const u=await requireRole('SSOMA');
+ const u=await requireRole('SSOMA','ADMIN');
  const day=field(form,'day',10,10),clientEventId=field(form,'clientEventId',10,100),topic=field(form,'topic',5,180),location=field(form,'location',3,160),summary=field(form,'summary',30,5000),facilitatorId=field(form,'facilitatorId'),evidenceKey=field(form,'evidenceKey',5,400);
  const startsAt=instant(form,'startsAt'),endsAt=instant(form,'endsAt');
  if(!validTalkDay(day)||peruDay(startsAt)!==day||endsAt<=startsAt||endsAt>new Date()||form.get('confirmed')!=='on')throw new Error('Verifica las horas reales y confirma la reunión realizada.');

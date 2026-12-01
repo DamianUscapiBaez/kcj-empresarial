@@ -1,0 +1,16 @@
+"""Verifica cobertura, identidad del contenido, decodificación y duplicados. No valida competencia técnica SST."""
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+import json,hashlib,collections,csv,re
+b={r['day']:r for r in json.load(open('datos_iniciales/charlas_originales_401.json'))};m=json.load(open('datos_iniciales/charlas_escenas_lectura.json'));h=collections.defaultdict(list);rows=[]
+assert set(b)==set(m) and len(b)==401 and sum(len(r['questions']) for r in b.values())==802
+for d,r in sorted(m.items()):
+ p=Path('public'+r['path']);sha=hashlib.sha256(p.read_bytes()).hexdigest();h[sha].append(d);assert r['hash']==hashlib.sha256((b[d]['title']+'\n'+b[d]['content']).encode()).hexdigest();im=Image.open(p);im.load();assert im.width*9==im.height*16 and im.format=='WEBP';rows.append([d,b[d]['title'],r['path'],im.width,im.height,sha,r['hash']])
+assert len(h)==401
+with open('docs/validacion-escenas-401/INTEGRIDAD_401.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['Fecha','Tema','Ruta','Ancho','Alto','SHA256 imagen','SHA256 título y contenido']);w.writerows(rows)
+with open('docs/banco-charlas/ESTADO_ILUSTRACIONES_LECTURA.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['Fecha','Título','Tema','Situación fuente','Estado ilustración']);
+ for d,r in sorted(b.items()):
+  a=re.search(r'HISTORIA DE SENSIBILIZACIÓN[^\n]*\n(.*?)(?:\n\n|$)',r['content'],re.S);w.writerow([d,r['title'],r['theme'],a.group(1).replace('\n',' ') if a else '', 'Esquema incorporado; requiere revisión SSOMA' if d.startswith('2026') else 'Composición pictórica incorporada; requiere revisión SSOMA'])
+print('401 fechas, 401 WebP únicos y decodificables; 802 preguntas.')

@@ -45,7 +45,7 @@ test("Un cruce real de guardias se rechaza; guardias consecutivas no se cruzan",
  assert.equal(overlaps(primera,cruce),true);
  assert.equal(overlaps(primera,siguiente),false);
  assert.match(file("app/actions-operativas.ts"),/Cruce de horarios/);
- assert.match(file("components/dominio/ContenidoModulo.tsx"),/Tu perfil puede consultar el ROSTER, pero no asignar guardias/);
+ assert.match(file("components/dominio/ContenidoModulo.tsx"),/Tu perfil puede consultar el ROSTER, pero no modificarlo ni publicarlo/);
 });
 test("La migración de datos es aditiva y conserva las fichas y usuarios",()=>{
  const sql=file("prisma/migrations/20261123001900_datos_contacto_licencia/migration.sql");

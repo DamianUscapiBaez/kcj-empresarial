@@ -12,7 +12,7 @@ export function RosterEditarDia({r}:{r:Registro}){
  {kind==='GUARDIA'&&<label>Turno<select className="input" name="shift" defaultValue={r.shift??''} required><option value="">Seleccionar turno</option><option value="DIA">12D · Día</option><option value="NOCHE">12N · Noche</option><option value="MIXTO">Mixto</option></select></label>}
  <label>Inicio (hora Perú)<input className="input" type="datetime-local" name="startsAt" defaultValue={rosterHoraLocal(r.startsAt)} required/></label><label>Fin (hora Perú)<input className="input" type="datetime-local" name="endsAt" defaultValue={rosterHoraLocal(r.endsAt)} required/></label>
  <label className="sm:col-span-2">Motivo del cambio<textarea className="input" name="changeReason" minLength={10} maxLength={500} required/></label>
- <p className="text-sm sm:col-span-2">{r.status==='PUBLICADO'?'Se crea una rectificación en borrador; la versión vigente se mantiene hasta que Jefatura publique el cambio.':'Se actualiza el borrador con historial.'} Revisa las fechas y horas, especialmente si el turno cruza medianoche. No cambia el tareo ni la asistencia.</p>
+ <p className="text-sm sm:col-span-2">{r.status==='PUBLICADO'?'Se crea una rectificación en borrador; la versión vigente se mantiene hasta que Operaciones, RR. HH. o Centro de Control publique el cambio.':'Se actualiza el borrador con historial.'} Revisa las fechas y horas, especialmente si el turno cruza medianoche. No cambia el tareo ni la asistencia.</p>
  <button className="btn" type="submit">Guardar modificación en borrador</button>
  </form></details>;
 }
