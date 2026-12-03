@@ -11,7 +11,7 @@ export const modules = [
  {slug:"homologacion",title:"Homologación de personal",description:"Certificados externos vinculados a colaboradores"},
  {slug:"tareo",title:"Tareo general",description:"Horas reales y validación"},
  {slug:"aula",title:"Aula Virtual",description:"Cursos, exámenes y HHC"},
- {slug:"simulacros-tecsup",title:"Simulacros TECSUP",description:"Seis temas teóricos y preparación práctica"},
+ {slug:"simulacros-tecsup",title:"Simulacros TECSUP",description:"Seis temas teóricos"},
  {slug:"simulacros-mmg",title:"Simulacro MMG – Manejo a la Izquierda",description:"Práctica teórica para conductores"},
  {slug:"rrhh",title:"Recursos Humanos",description:"Contratos y expediente laboral"},
  {slug:"salud",title:"Salud Ocupacional",description:"Solo aptitud operativa"},

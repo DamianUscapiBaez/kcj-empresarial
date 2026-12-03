@@ -32,6 +32,6 @@ test("Colaboradores captura fallos de lectura sin habilitar formularios",()=>{
  assert.match(component,/try \{\s*resultado\s*=\s*await cargarColaboradoresCompat/);
  assert.match(component,/catch\s*\(error:\s*unknown\)/);
  assert.match(component,/consulta temporalmente no disponible/);
- assert.match(component,/!soloLectura\s*&&\s*<div className="grid/);
+ assert.match(component,/!soloLectura\s*&&\s*tieneRol\(user,"ADMIN","RRHH"\)\s*&&\s*<div className="grid/);
  assert.match(component,/no mostrará registros incompletos ni habilitará altas/);
 });

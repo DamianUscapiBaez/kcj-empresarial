@@ -13,7 +13,7 @@ test('La publicación directa conserva validación documental, cruces, cobertura
  for(const tipo of ['GUARDIA','DESCANSO','TRASLADO'])assert.doesNotThrow(()=>validarPublicacionAusencia(tipo,null));
  assert.throws(()=>validarPublicacionAusencia('VACACIONES',null));
  assert.doesNotThrow(()=>validarPublicacionAusencia('VACACIONES',new Date()));
- const s=readFileSync('app/actions-operativas.ts','utf8').split('export async function publicarRoster')[1].split('export async function crearServicio')[0];
- for(const fragment of ['requireRole(...ROLES_PUBLICAR_ROSTER)','validarPublicacionAusencia(r.kind,r.reviewedAtHR)','regulariza la programación','Cruce de horarios','publishedBy:u.id','action:"PUBLICAR"','Serializable'])assert.ok(s.includes(fragment),fragment);
+ const s=readFileSync('app/actions-operativas.ts','utf8').split('async function publicarRegistroRoster')[1].split('export async function crearServicio')[0];
+ for(const fragment of ['requireRole(...ROLES_PUBLICAR_ROSTER)','validarPublicacionAusencia(r.kind,r.reviewedAtHR)','regulariza la programación','Cruce de horarios','publishedBy:actorId','action:"PUBLICAR"','Serializable'])assert.ok(s.includes(fragment),fragment);
  const r=readFileSync('app/actions-relevos.ts','utf8');assert.ok(r.includes('requireRole(...ROLES_PUBLICAR_ROSTER)'));
 });

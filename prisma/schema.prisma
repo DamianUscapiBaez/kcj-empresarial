@@ -93,6 +93,7 @@ model Worker {
   createdAt DateTime @default(now())
   user User?
   rosters Roster[]
+  rosterRegimen RosterRegimen?
   services Service[]
   timesheets Timesheet[]
   fitness MedicalFitness?
@@ -365,6 +366,23 @@ model Roster {
   createdAt DateTime @default(now())
   @@index([workerId,startsAt,endsAt])
   @@index([replacesRosterId])
+}
+
+// Configuración vigente de la recurrencia; los días publicados siguen en Roster.
+model RosterRegimen {
+  workerId String @id
+  worker Worker @relation(fields:[workerId],references:[id],onDelete:Restrict)
+  anchor String
+  workDays Int
+  restDays Int
+  shift String
+  nightDays Int
+  shiftOrder String
+  projectedThrough String
+  active Boolean @default(true)
+  createdBy String
+  updatedAt DateTime @updatedAt
+  @@index([active,projectedThrough])
 }
 
 model Service {

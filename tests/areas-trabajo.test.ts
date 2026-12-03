@@ -28,7 +28,7 @@ test("Formulario de colaborador usa dos áreas, no exige cargo",()=>{
  assert.match(s,/Primera área de trabajo/);
  assert.match(s,/Segunda área de trabajo/);
  assert.doesNotMatch(s,/name="job"/);
- assert.match(read("components/dominio/ContenidoModulo.tsx"),/Padrón de colaboradores/);
+ assert.match(read("components/dominio/ContenidoModulo.tsx"),/<PadronFiltrado/);assert.match(read("components/dominio/PadronFiltrado.tsx"),/Padrón de colaboradores/);
 });
 test("No se alteran los roles al cambiar áreas",()=>{
  const s=read("app/actions-operativas.ts");

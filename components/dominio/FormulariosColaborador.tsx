@@ -1,6 +1,8 @@
 "use client";
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import {useAltaSegura,MensajeAlta,type AccionAlta} from "./AltaSegura";
+import {consultarDocumentoColaborador} from "@/app/actions-operativas";
+import Link from "next/link";
 import type {Option} from "@/components/ui/fields";
 
 type Action=(data:FormData)=>Promise<void>;
@@ -19,11 +21,14 @@ function Submit({text,disabled=false}:{text:string;disabled?:boolean}){return <d
 
 export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{action:AccionAlta;areas:Option[];puedeCrearAcceso?:boolean}){
  const [principal,setPrincipal]=useState("");const [secundaria,setSecundaria]=useState("");const [crearAcceso,setCrearAcceso]=useState(false);
- const alta=useAltaSegura(action,()=>{setPrincipal("");setSecundaria("");setCrearAcceso(false);});
+ const [doc,setDoc]=useState("");const [found,setFound]=useState<Awaited<ReturnType<typeof consultarDocumentoColaborador>>>(null);const [checking,setChecking]=useState(false);const [lookupError,setLookupError]=useState(false);
+ useEffect(()=>{let alive=true;setFound(null);setLookupError(false);if(doc.trim().length<6){setChecking(false);return;}setChecking(true);const timer=setTimeout(()=>{consultarDocumentoColaborador(doc).then(r=>{if(alive)setFound(r);}).catch(()=>{if(alive)setLookupError(true);}).finally(()=>{if(alive)setChecking(false);});},350);return()=>{alive=false;clearTimeout(timer);};},[doc]);
+ const alta=useAltaSegura(action,()=>{setPrincipal("");setSecundaria("");setCrearAcceso(false);setDoc("");});
  return <form className="card overflow-hidden !p-0" onSubmit={alta.submit}>
   <Intro title="Registrar colaborador" subtitle="Una ficha por persona. Selecciona el área de trabajo principal y, solo si corresponde, una segunda área."/>
   <div className="grid gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6">
-   <label className={label}>DNI / documento *<input className={input} name="document" minLength={6} maxLength={16} required autoComplete="off"/></label>
+   <label className={label}>DNI / documento *<input className={input} name="document" value={doc} onChange={e=>{setDoc(e.target.value);setFound(null);setChecking(e.target.value.trim().length>=6);}} minLength={6} maxLength={16} required autoComplete="off"/></label>
+   {checking&&<p role="status" className="sm:col-span-2 text-sm">Comprobando documento…</p>}{found&&<div role="alert" className="sm:col-span-2 rounded-lg border p-3"><strong>DNI/documento ya registrado.</strong><p>{found.name} · {found.active?"Activo":"Inactivo"}</p><Link className="btn-secondary mt-2 inline-block" href={`/dashboard/ficha-colaborador/${found.id}`}>Abrir ficha existente</Link></div>}{lookupError&&<p role="status" className="sm:col-span-2 text-sm">No se pudo consultar el documento. El servidor volverá a verificarlo al guardar.</p>}
    <label className={label}>Nombres y apellidos *<input className={`${input} uppercase`} name="name" onChange={e=>{e.currentTarget.value=e.currentTarget.value.toLocaleUpperCase("es-PE");}} minLength={3} maxLength={150} required autoComplete="name"/></label>
    <label className={label}>Primera área de trabajo (principal) *<AreaSelect name="area" areas={areas} value={principal} onChange={v=>{setPrincipal(v);if(v===secundaria)setSecundaria("");}}/></label>
    <label className={label}>Segunda área de trabajo (opcional)<AreaSelect name="secondaryArea" areas={areas} value={secundaria} onChange={setSecundaria} optional excluded={principal}/></label>
@@ -46,7 +51,7 @@ export function RegistrarColaboradorForm({action,areas,puedeCrearAcceso=false}:{
   <p className="px-5 pb-4 text-xs text-kcj-muted">La licencia puede registrarse incluso si el colaborador NO es conductor; no le otorga autorización para conducir vehículos de KCJ. Si la registras, completa categoría y vencimiento.</p>
   <p className="px-5 pb-4 text-xs text-kcj-muted">Las áreas determinan el trabajo; los privilegios especiales (como ADMIN o Jefatura) se autorizan por separado en Centro de Control, no por este formulario.</p>
   <MensajeAlta estado={alta.estado} pending={alta.pending}/>
-  <Submit text={crearAcceso?"Registrar colaborador y crear cuenta":"Registrar colaborador"} disabled={!areas.length||alta.pending}/>
+  <Submit text={crearAcceso?"Registrar colaborador y crear cuenta":"Registrar colaborador"} disabled={!areas.length||alta.pending||checking||!!found}/>
  </form>;
 }
 

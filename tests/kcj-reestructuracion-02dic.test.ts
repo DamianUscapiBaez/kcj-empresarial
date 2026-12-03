@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {proyectarSegmentoKCJ,proyectarRegimenKCJ,HORARIO_REFERENCIAL_ROSTER,sumarDiaCivilRoster} from '../lib/relevos-roster.ts';
+import {versionSimulacro} from '../lib/version-simulacro.ts';
+import {mensajeOperacion} from '../lib/errores-operacion.ts';
+const read=(p:string)=>readFileSync(p,'utf8');
+test('Recurrencia conserva día civil, ordinal y turno nocturno al extender un ciclo',()=>{
+ const c={anchor:'2026-12-13',workDays:14,restDays:7,shift:'NOCHE',nightDays:0,shiftOrder:'DIA_PRIMERO'};const h=HORARIO_REFERENCIAL_ROSTER;
+ const all=proyectarRegimenKCJ(c.anchor,100,c.workDays,c.restDays,c.shift,c.nightDays,c.shiftOrder,h.horaDia,h.horaNoche,h.duracion);
+ for(const [i,n] of [[1,20],[14,20],[15,10],[21,24],[78,20]])assert.deepEqual(proyectarSegmentoKCJ(c,sumarDiaCivilRoster(c.anchor,i),sumarDiaCivilRoster(c.anchor,i+n-1)),all.slice(i,i+n));
+ assert.equal(proyectarSegmentoKCJ(c,'2029-01-01','2029-01-03').length,3);
+});
+test('Firma del simulacro impide calificar con otro banco, otra cuenta o respuesta modificada',()=>{
+ const qs=[{id:'a',statement:'P',optionA:'a',optionB:'b',optionC:'c',optionD:'d',correctOption:'A'},{id:'b',statement:'Q',optionA:'a',optionB:'b',optionC:'c',optionD:'d',correctOption:'B'}];const sign=versionSimulacro('secret','topic',qs);
+ assert.equal(sign,versionSimulacro('secret','topic',[...qs].reverse()));assert.notEqual(sign,versionSimulacro('other','topic',qs));assert.notEqual(sign,versionSimulacro('secret','other',qs));assert.notEqual(sign,versionSimulacro('secret','topic',[{...qs[0],correctOption:'C'},qs[1]]));
+});
+test('DNI duplicado devuelve el mensaje propio y el formulario consulta con permisos',()=>{const a=read('app/actions-operativas.ts');const section=a.split('export async function consultarDocumentoColaborador')[1].split('export async function registrarColaboradorSeguro')[0];assert.match(section,/requireRole\("ADMIN","RRHH"\)/);assert.match(section,/worker.findUnique/);assert.match(read('components/dominio/FormulariosColaborador.tsx'),/Abrir ficha existente/);assert.match(mensajeOperacion(new Error('El DNI/documento ya está registrado. Busca la ficha existente: no se permiten duplicados.')),/ya está registrado/);});
+test('Lotes ROSTER reutilizan validación original, protegen dependencias y detienen recurrencia',()=>{const a=read('app/actions-operativas.ts');assert.match(a,/for\(const id of ids\)workers.add\(await publicarRegistroRoster/);assert.match(a,/rosterRegimen.updateMany/);assert.match(a,/tx.timesheet.findFirst/);assert.match(a,/status:"SUPERADO"/);assert.match(a,/avisoCambioRoster/);assert.match(read('lib/roster-regimen-autonomo.ts'),/status:true/);assert.match(read('lib/roster-regimen-autonomo.ts'),/roster.createMany/);});
+test('Simulacro solo expone alternativas al conductor, verifica panel y conserva respuesta original',()=>{const view=read('components/dominio/ContenidoSimulacros.tsx'),a=read('app/actions-simulacros.ts');assert.match(view,/questions=\{qActivas.map\(\(\{id,statement,optionA,optionB,optionC,optionD\}\)/);assert.match(a,/puedePracticar\(await rolesSesion\(u\),topicCode\)/);assert.match(a,/__snapshot:preguntas/);assert.match(view,/BancoPreguntasVista/);assert.match(view,/Volver a cursos/);});
+test('Acciones individuales del simulacro devuelven errores propios y no muestran alta con banco publicado',()=>{const view=read('components/dominio/ContenidoSimulacros.tsx'),server=read('app/actions-simulacros.ts'),form=read('components/ui/FormAccionSegura.tsx');for(const name of ['agregarPreguntaSegura','editarPreguntaSegura','estadoPreguntaSeguro','agregarMaterialSeguro','publicacionSimulacroSegura']){assert.ok(view.includes('safeAction={acciones.'+name+'}'));assert.ok(server.includes('export async function '+name));}assert.match(view,/currentView==="banco"&&!published.has\(selected.code\)&&<details/);assert.match(form,/busy.current/);assert.equal(mensajeOperacion(new Error('Agrega al menos una pregunta completa antes de publicar el simulacro')),'Agrega al menos una pregunta completa antes de publicar el simulacro');assert.doesNotMatch(mensajeOperacion(new Error('private SQL details')),/private SQL details/);});

@@ -17,6 +17,14 @@ export function mensajeOperacion(error:unknown):string {
  if(error instanceof Error&&error.name==='ZodError')return 'Revisa los campos obligatorios, el formato y la longitud de los datos.';
  // Solo frases de validación conocidas del propio sistema, no prefijos abiertos ni texto de SQL.
  const known=new Set([
+ "La pregunta ya existe en este curso.",
+ "Confirma el archivado de las preguntas actuales del curso.",
+ "El contenido preparado fue editado. Revisa esa pregunta antes de reemplazar el banco.","No hay contenido preparado para este curso.",
+ "Despublica antes de editar preguntas","Agrega al menos una pregunta completa antes de publicar el simulacro","Agrega texto, enlace o archivo de estudio","Utiliza una dirección https:// válida","El enlace debe usar HTTPS","Registra cuatro alternativas y selecciona exactamente una respuesta correcta",
+ "El lote contiene preguntas que ya existen, incluso archivadas. No se importó ninguna.",
+ "Vigencia no válida para el régimen seleccionado.","Ya existe un régimen permanente vigente. Anula o finaliza la programación anterior antes de reemplazarlo.","La proyección no puede preceder la subida inicial.","Selecciona un segmento de hasta 365 días.",
+ "RR. HH. debe validar la ausencia antes de publicar.","Selecciona de 1 a 1000 preguntas.","Despublica el simulacro antes de modificar preguntas","La selección cambió. Actualiza el banco de preguntas.","El cuestionario cambió. Vuelve a iniciar el simulacro actualizado.","El simulacro aún no ha sido publicado","Responde todas las preguntas antes de finalizar","Tu perfil no está autorizado para este simulacro",
+ "Selecciona entre 1 y 5000 registros para publicar.","Selecciona un alcance válido.","El final del período debe ser posterior al inicio.","No hay programación elegible para anular.","Reduce el período: máximo 5000 registros por operación.","No se puede anular programación publicada histórica o iniciada.","La programación tiene servicios, tareos o relevos vinculados. Regulariza esas dependencias antes de anular.","El ROSTER ya fue publicado o no está en borrador","Existe un servicio asignado o en curso: regulariza la programación antes de publicar descanso, traslado o ausencia.","La versión anterior dejó de ser rectificable.","La rectificación deja servicios sin cobertura. Regulariza asignaciones primero.","Cruce de horarios con un ROSTER ya publicado: revisa la programación antes de aprobar",
  'Tipo de unidad no válido. Seleccione Camioneta, Microbús, Minibús u Ómnibus.',
  'Placa inválida. Ingresa entre 5 y 12 letras o números, con o sin guion.',
  'Ya existe una unidad con esa placa, activa o inactiva. Consulta su ficha; no registres otra.',

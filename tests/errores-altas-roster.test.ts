@@ -20,7 +20,7 @@ test('Un área arbitraria no hereda propiedades del prototipo como roles',()=>{
 });
 test('Altas conservan autorización, estado de error y bloqueo de envío simultáneo',()=>{
  const a=read('app/actions-operativas.ts');for(const [action,inner] of [['registrarColaboradorSeguro','crearTrabajador'],['activarCuentaSegura','crearCuentaDesdeFicha'],['crearCuentaSegura','crearCuenta']]){
-  const section=a.split(`function ${action}(`)[1].split('\n}')[0];assert.match(section,/requireRole/);assert.ok(section.includes(`()=>${inner}(form)`));
+  const section=a.split(`function ${action}(`)[1].split('\n}')[0];assert.match(section,/requireRole/);assert.ok(section.includes(`()=>${inner}(form)`)||(action==="registrarColaboradorSeguro"&&section.includes("await crearTrabajador(form)")&&section.includes("worker.findUnique")));
  }
  const ui=read('components/dominio/AltaSegura.tsx');assert.match(ui,/if\(ocupado.current\)return/);assert.match(ui,/if\(result.ok\)\{form.reset\(\)/);assert.match(ui,/role=\{estado.ok\?'status':'alert'\}/);
 });

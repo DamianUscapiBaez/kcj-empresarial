@@ -1,0 +1,12 @@
+'use client';
+import {useState} from 'react';
+import {publicarRosterLoteSeguro,anularRosterLoteSeguro} from '@/app/actions-operativas';
+import {useAltaSegura,MensajeAlta} from './AltaSegura';
+export function PublicarLote({ids}:{ids:string[]}){
+ const alta=useAltaSegura(publicarRosterLoteSeguro,()=>{});
+ return <form onSubmit={e=>{if(!window.confirm(`¿Publicar ${ids.length} borradores seleccionados?`)){e.preventDefault();return;}void alta.submit(e);}} className="rounded-lg border p-3 space-y-2">{ids.map(id=><input key={id} name="ids" type="hidden" value={id}/>)}<button className="btn" disabled={alta.pending||!ids.length||ids.length>5000}>Publicar {ids.length} borradores seleccionados</button><p className="text-xs">Se publican únicamente los borradores seleccionados dentro del período y colaboradores visibles. Las ausencias sin validar quedan pendientes. Si existe un conflicto, no se publica el lote.</p><MensajeAlta estado={alta.estado} pending={alta.pending}/></form>;
+}
+export function AnularLote({workerId,name,desde,hasta}:{workerId:string;name:string;desde:string;hasta:string}){
+ const [scope,setScope]=useState('range');const alta=useAltaSegura(anularRosterLoteSeguro,()=>{});
+ return <details className="rounded-lg border p-3"><summary className="cursor-pointer font-bold">Anular programación de {name}</summary><form className="space-y-3 mt-3" onSubmit={e=>{if(!window.confirm(`¿Anular la programación seleccionada de ${name}?`)){e.preventDefault();return;}void alta.submit(e);}}><input name="workerId" type="hidden" value={workerId}/><label>Alcance<select className="input" name="scope" value={scope} onChange={e=>setScope(e.target.value)}><option value="range">Período seleccionado</option><option value="draft">Todos sus borradores</option><option value="future">Toda su programación futura y finalizar régimen permanente</option></select></label>{scope==='range'&&<div className="grid sm:grid-cols-2 gap-2"><label>Desde (incluido)<input className="input" name="desde" type="date" defaultValue={desde} required/></label><label>Hasta (excluido)<input className="input" name="hasta" type="date" defaultValue={hasta} required/></label></div>}<label>Motivo<input className="input" name="reason" required minLength={5} maxLength={500}/></label><p className="text-sm">No borra historial. Protege servicios, relevos y tareos asociados; no anula guardias publicadas iniciadas.</p><button className="btn-secondary" disabled={alta.pending}>Anular programación</button><MensajeAlta estado={alta.estado} pending={alta.pending}/></form></details>;
+}

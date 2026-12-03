@@ -7,8 +7,10 @@ const links=[
  {href:"#mi-checklist",label:"Inspección diaria",detail:"Revisar unidad asignada",icon:"clipboard"},
  {href:"/dashboard/charlas-seguridad/mi-charla",label:"Charla de seguridad",detail:"Leer y responder",icon:"book"},
  {href:"#mis-pausas",label:"Pausas activas",detail:"Registrar evidencia",icon:"clock"},
- {href:"#mis-guardias",label:"Mis guardias",detail:"Programación publicada",icon:"calendar"},
+ {href:"/dashboard/mis-guardias",label:"Mis guardias",detail:"Programación publicada",icon:"calendar"},
  {href:"#reportar-evento",label:"Reportar novedad",detail:"Incidente o condición insegura",icon:"shield"},
+ {href:"/dashboard/simulacros-tecsup",label:"Simulacros TECSUP",detail:"Seleccionar curso",icon:"book"},
+ {href:"/dashboard/simulacros-mmg",label:"Simulacro MMG",detail:"Manejo a la izquierda",icon:"book"},
  {href:"/dashboard/nuestra-empresa",label:"Nuestra Empresa",detail:"Políticas y documentos",icon:"folder"},
 ] as const;
 export function ConnectQuickActions({activeCount}:{activeCount:number}){

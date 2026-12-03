@@ -92,3 +92,24 @@ export function diasHastaRoster(desde:string,hasta:string){
 }
 /** Intervalos referenciales para compatibilidad con el ROSTER vigente, no horario de servicio ni tareo. */
 export const HORARIO_REFERENCIAL_ROSTER={horaDia:'06:00',horaNoche:'18:00',duracion:12} as const;
+
+/** Desplazamiento civil exacto en Perú y proyección de un segmento de régimen persistente. */
+export function sumarDiaCivilRoster(day:string,delta:number){
+ const start=new Date(day+'T00:00:00-05:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(start.getTime())||fechaPeruDia(start.toISOString())!==day||!Number.isInteger(delta))throw new Error('Selecciona fechas válidas.');
+ return fechaPeruDia(new Date(start.getTime()+delta*86400000).toISOString());
+}
+export type RegimenKCJConfig={anchor:string;workDays:number;restDays:number;shift:string;nightDays:number;shiftOrder:string};
+/** Permite continuar después de años sin repetir el traslado inicial ni reiniciar los ordinales. */
+export function proyectarSegmentoKCJ(c:RegimenKCJConfig,desde:string,hasta:string){
+ const count=diasHastaRoster(desde,hasta);const offset=(Date.parse(desde+'T00:00:00-05:00')-Date.parse(c.anchor+'T00:00:00-05:00'))/86400000;
+ if(!Number.isInteger(offset)||offset<0)throw new Error('La proyección no puede preceder la subida inicial.');
+ const h=HORARIO_REFERENCIAL_ROSTER;
+ if(offset===0)return proyectarRegimenKCJ(c.anchor,count,c.workDays,c.restDays,c.shift,c.nightDays,c.shiftOrder,h.horaDia,h.horaNoche,h.duracion);
+ const pattern=patronRegimenKCJ(c.workDays,c.restDays,c.shift,c.nightDays,c.shiftOrder).split(',');const len=pattern.length;
+ // Incluir el día precedente para respetar el fin de un turno nocturno.
+ const previous=offset>1,firstOffset=previous?offset-1:offset,phase=(firstOffset-1)%len;
+ const rotated=[...pattern.slice(phase),...pattern.slice(0,phase)].join(',');
+ if(previous&&count>=366)throw new Error('Selecciona un segmento de hasta 365 días.');
+ const rs=proyectarRotacion(previous?sumarDiaCivilRoster(desde,-1):desde,count+(previous?1:0),rotated,h.horaDia,h.horaNoche,h.duracion).slice(previous?1:0);
+ return rs.map((r,i)=>{const n=((offset+i-1)%len)+1;return {...r,plannedCivilDay:sumarDiaCivilRoster(desde,i),cycleDay:n<=c.workDays?n:n-c.workDays,descentOnLastWorkDay:n===c.workDays,ascentOnLastRestDay:n===len};});
+}

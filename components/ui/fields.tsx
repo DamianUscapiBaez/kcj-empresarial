@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import {FormAccionSegura} from "./FormAccionSegura";
+import type {EstadoAlta} from "@/lib/errores-operacion";
 import {EvidenceUploader} from "@/components/ui/EvidenceUploader";
 import {UIIcon} from "@/components/ui/ModuleIcon";
 
@@ -9,11 +11,11 @@ export interface FieldSpec {
  uniforme?:boolean;type?:FieldType;required?:boolean;options?:Option[];value?:string;placeholder?:string;min?:number;max?:number;step?:number;suggestions?:string[];
 }
 /** Usa la misma Server Action; solo mejora su presentación y accesibilidad. */
-export function RecordForm({title,action,fields,submit="Guardar",children}:{title:string;action:(formData:FormData)=>Promise<void>;fields:FieldSpec[];submit?:string;children?:ReactNode}){
+export function RecordForm({title,action,fields,submit="Guardar",children,safeAction,resetOnSuccess}:{title:string;action:(formData:FormData)=>Promise<void>;fields:FieldSpec[];submit?:string;children?:ReactNode;safeAction?:(data:FormData)=>Promise<EstadoAlta>;resetOnSuccess?:boolean}){
  const listId=encodeURIComponent(`${title}-${fields.find(f=>f.name==="itemId")?.value??"nuevo"}`);
  const missingRequired=fields.filter(f=>f.type==="select"&&f.required&&!f.options?.length);
  const blocked=missingRequired.length>0;
- return <form action={action} className="card overflow-hidden !p-0">
+ const body=<>
   <div className="flex items-start gap-3 border-b border-kcj-border px-5 py-5 sm:px-6">
    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-kcj-redSoft text-kcj-red"><UIIcon name="clipboard" size={20}/></span>
    <div className="min-w-0 flex-1"><h2 className="kcj-card-heading">{title}</h2><p className="mt-1 text-xs leading-5 text-kcj-muted">Completa la información y guarda el registro en el sistema.</p></div>
@@ -39,20 +41,23 @@ export function RecordForm({title,action,fields,submit="Guardar",children}:{titl
    <p className="text-xs text-kcj-muted">Los campos marcados con * son obligatorios.</p>
    <button type="submit" className="btn" disabled={blocked} aria-disabled={blocked}><UIIcon name="check" size={17}/>{submit}</button>
   </div>
- </form>;
+ </>;
+ return safeAction?<FormAccionSegura action={safeAction} resetOnSuccess={resetOnSuccess} className="card overflow-hidden !p-0">{body}</FormAccionSegura>:<form action={action} className="card overflow-hidden !p-0">{body}</form>;
 }
 export interface TableRow {id:string;data:Record<string,string>;actions?:ReactNode}
 export function DataTable({title,rows,emptyMessage}:{title:string;rows:TableRow[];emptyMessage?:string}){
  const headers=rows.length?Object.keys(rows[0].data):[];
+ const hasActions=rows.some(r=>r.actions!=null);
  return <section className="card overflow-hidden !p-0">
   <header className="flex flex-wrap items-center justify-between gap-3 border-b border-kcj-border px-5 py-5 sm:px-6">
    <div><h2 className="kcj-card-heading">{title}</h2><p className="mt-1 text-xs text-kcj-muted">Consulta y seguimiento de la información registrada</p></div>
    <span className="badge tabular-nums">{rows.length} {rows.length===1?"registro":"registros"}</span>
   </header>
   {rows.length===0?<div className="flex flex-col items-center px-5 py-10 text-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-slate-100 text-[#64717C]"><UIIcon name="folder" size={25}/></span><p className="mt-4 font-semibold text-slate-700">Aún no hay registros</p><p className="mt-1 max-w-sm text-sm text-kcj-muted">{emptyMessage??"Aquí aparecerán los registros disponibles para tu perfil. Si no ves el formulario de registro, este proceso corresponde a otra función autorizada."}</p></div>
-   :<div className="kcj-table-wrap overflow-x-auto"><table className="kcj-record-table min-w-full text-left text-sm" role="table"><caption className="sr-only">{title}</caption><thead role="rowgroup" className="bg-[#F0F3F5] text-[11px] font-semibold uppercase tracking-wide text-[#46545F]"><tr role="row">{headers.map(k=><th role="columnheader" scope="col" key={k} className="whitespace-nowrap px-4 py-3">{k}</th>)}<th role="columnheader" scope="col" className="whitespace-nowrap px-4 py-3">Acciones</th></tr></thead><tbody role="rowgroup" className="divide-y divide-slate-100">{rows.map(r=><tr role="row" key={r.id} className="align-middle transition hover:bg-[#F5F7F8]">{headers.map(k=><td role="cell" key={k} className="whitespace-nowrap px-4 py-3.5 text-slate-700"><span aria-hidden="true" className="kcj-cell-label">{k}</span><span className="kcj-cell-value">{r.data[k]??"—"}</span></td>)}<td role="cell" className="whitespace-nowrap px-4 py-3"><span aria-hidden="true" className="kcj-cell-label">Acciones</span>{r.actions??<span className="text-[#64717C]">—</span>}</td></tr>)}</tbody></table></div>}
+   :<div className="kcj-table-wrap overflow-x-auto"><table className="kcj-record-table min-w-full text-left text-sm" role="table"><caption className="sr-only">{title}</caption><thead role="rowgroup" className="bg-[#F0F3F5] text-[11px] font-semibold uppercase tracking-wide text-[#46545F]"><tr role="row">{headers.map(k=><th role="columnheader" scope="col" key={k} className="whitespace-nowrap px-4 py-3">{k}</th>)}{hasActions&&<th role="columnheader" scope="col" className="whitespace-nowrap px-4 py-3">Acciones</th>}</tr></thead><tbody role="rowgroup" className="divide-y divide-slate-100">{rows.map(r=><tr role="row" key={r.id} className="align-middle transition hover:bg-[#F5F7F8]">{headers.map(k=><td role="cell" key={k} className="whitespace-nowrap px-4 py-3.5 text-slate-700"><span aria-hidden="true" className="kcj-cell-label">{k}</span><span className="kcj-cell-value">{r.data[k]??"—"}</span></td>)}{hasActions&&<td role="cell" className="whitespace-nowrap px-4 py-3"><span aria-hidden="true" className="kcj-cell-label">Acciones</span>{r.actions??<span className="text-[#64717C]">—</span>}</td>}</tr>)}</tbody></table></div>}
  </section>;
 }
-export function InlineAction({action,fields,label}:{action:(data:FormData)=>Promise<void>;fields:{name:string;value:string}[];label:string}){
- return <form action={action} className="inline-block">{fields.map(f=><input key={f.name} type="hidden" name={f.name} value={f.value}/>)}<button type="submit" className="kcj-focus rounded-lg border border-kcj-border bg-white px-3 py-1.5 text-xs font-semibold text-kcj-charcoal transition hover:border-kcj-red/40 hover:bg-kcj-redSoft hover:text-kcj-red">{label}</button></form>;
+export function InlineAction({action,fields,label,safeAction}:{action:(data:FormData)=>Promise<void>;fields:{name:string;value:string}[];label:string;safeAction?:(data:FormData)=>Promise<EstadoAlta>}){
+ const body=<>{fields.map(f=><input key={f.name} type="hidden" name={f.name} value={f.value}/>)}<button type="submit" className="kcj-focus rounded-lg border border-kcj-border bg-white px-3 py-1.5 text-xs font-semibold text-kcj-charcoal transition hover:border-kcj-red/40 hover:bg-kcj-redSoft hover:text-kcj-red">{label}</button></>;
+ return safeAction?<FormAccionSegura action={safeAction} className="inline-block">{body}</FormAccionSegura>:<form action={action} className="inline-block">{body}</form>;
 }

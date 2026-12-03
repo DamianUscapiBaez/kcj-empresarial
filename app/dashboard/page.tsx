@@ -11,7 +11,7 @@ import {redirect} from "next/navigation";
 import {UIIcon,moduleIcon} from "@/components/ui/ModuleIcon";
 
 const highlights:Record<ModuleSlug,string>={
- acceso:"Perfiles y seguridad",personal:"Áreas de trabajo y ficha única",operaciones:"Servicios y movimientos",roster:"Programación de guardias",connect:"Mis actividades",flota:"Control de unidades",mantenimiento:"Órdenes y liberaciones",ssoma:"Hallazgos y prevención",homologacion:"Habilitaciones externas",tareo:"Horas efectivas",aula:"Formación y evaluaciones","simulacros-tecsup":"Preparación teórica y práctica TECSUP","simulacros-mmg":"Práctica de Manejo a la Izquierda",rrhh:"Gestión laboral",salud:"Aptitud operacional",propietarios:"Mis unidades",comunicaciones:"Avisos y confirmaciones",reportes:"Indicadores e informes",custodia:"Actas y devoluciones",almacen:"Inventario compartido",
+ acceso:"Perfiles y seguridad",personal:"Áreas de trabajo y ficha única",operaciones:"Servicios y movimientos",roster:"Programación de guardias",connect:"Mis actividades",flota:"Control de unidades",mantenimiento:"Órdenes y liberaciones",ssoma:"Hallazgos y prevención",homologacion:"Habilitaciones externas",tareo:"Horas efectivas",aula:"Formación y evaluaciones","simulacros-tecsup":"Preparación teórica TECSUP","simulacros-mmg":"Práctica de Manejo a la Izquierda",rrhh:"Gestión laboral",salud:"Aptitud operacional",propietarios:"Mis unidades",comunicaciones:"Avisos y confirmaciones",reportes:"Indicadores e informes",custodia:"Actas y devoluciones",almacen:"Inventario compartido",
 };
 export default async function Dashboard(){
  const user=await requireUser();
@@ -26,11 +26,13 @@ export default async function Dashboard(){
 
  // El menú siempre debe renderizar aunque falle un indicador secundario.
  // Un error de PostgreSQL no debe presentarse como si hubiera cero registros.
- const showStats=rolesParaPanel(user,panel).some(r=>!["CONDUCTOR","PROPIETARIO","SALUD"].includes(r));
+ const roles=rolesParaPanel(user,panel);
+ const metricRoles=[["ADMIN","GERENCIA","RRHH","OPERACIONES","JEFE_OPERACIONES"],["ADMIN","GERENCIA","OPERACIONES","JEFE_OPERACIONES","MANTENIMIENTO","SSOMA"],["ADMIN","GERENCIA","OPERACIONES","JEFE_OPERACIONES"],["ADMIN","GERENCIA","SSOMA","OPERACIONES","JEFE_OPERACIONES"],["ADMIN","GERENCIA","INSTRUCTOR","SSOMA","RRHH"]];
+ const allowedMetrics=metricRoles.map(rs=>roles.some(r=>rs.includes(r)));const showStats=allowedMetrics.some(Boolean);
  const results=showStats?await Promise.allSettled([
-  prisma.worker.count(),prisma.vehicle.count(),prisma.service.count(),
-  prisma.safetyCase.count({where:{status:{not:"CERRADO"}}}),
-  prisma.course.count({where:{published:true}}),
+  allowedMetrics[0]?prisma.worker.count():Promise.resolve(null),allowedMetrics[1]?prisma.vehicle.count():Promise.resolve(null),allowedMetrics[2]?prisma.service.count():Promise.resolve(null),
+  allowedMetrics[3]?prisma.safetyCase.count({where:{status:{not:"CERRADO"}}}):Promise.resolve(null),
+  allowedMetrics[4]?prisma.course.count({where:{published:true}}):Promise.resolve(null),
  ]):[];
  const metric=(index:number):number|null=>{
   const result=results[index];
@@ -78,7 +80,7 @@ export default async function Dashboard(){
   {canReadPersonalTalk(user.workerId,rolesParaPanel(user,panel))&&<Link href="/dashboard/charlas-seguridad/mi-charla" className="kcj-focus block rounded-2xl border border-kcj-border p-5 shadow-pane"><h2 className="font-bold">Mi charla de seguridad del día</h2><p className="text-sm">Leer, responder y consultar mis resultados.</p></Link>}
   {showStats&&failedMetrics>0&&<section role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900"><p className="font-bold">Algunos indicadores no pudieron cargarse.</p><p className="mt-1">La navegación permanece disponible. Esto no significa que los registros estén vacíos: TI debe revisar la conexión, las migraciones y los registros del servidor.</p></section>}
   {showStats&&<section aria-label="Indicadores generales" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-   {counts.map((item,i)=><article key={item.l} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-pane transition hover:-translate-y-0.5 hover:border-slate-300">
+   {counts.map((item,i)=>allowedMetrics[i]&&<article key={item.l} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-pane transition hover:-translate-y-0.5 hover:border-slate-300">
     <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-kcj-charcoal group-hover:bg-kcj-redSoft group-hover:text-kcj-red"><UIIcon name={item.icon} size={20}/></span><span className={`h-1.5 w-7 rounded-full ${i===3?"bg-kcj-red":"bg-slate-300"}`}/></div>
     <p className="mt-4 text-3xl font-black tabular-nums tracking-tight text-kcj-charcoal">{item.n===null?"—":item.n.toLocaleString("es-PE")}</p>
     <h2 className="mt-1 text-sm font-semibold text-slate-800">{item.l}</h2>

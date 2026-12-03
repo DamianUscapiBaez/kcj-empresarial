@@ -18,6 +18,7 @@ import { ContenidoSimulacros } from "@/components/dominio/ContenidoSimulacros";
 import { PausaConductor } from "@/components/dominio/PausaConductor";
 import { TareoRegistroForm } from "@/components/dominio/TareoRegistroForm";
 import { AdminEditarCuentaForm } from "@/components/dominio/AdminEditarCuentaForm";
+import {PadronFiltrado} from "@/components/dominio/PadronFiltrado";
 import { RegistrarColaboradorForm, ActualizarColaboradorForm } from "@/components/dominio/FormulariosColaborador";
 import { CrearCuentaForm, ActivarCuentaTrabajadorForm } from "@/components/dominio/CrearCuentaForm";
 import { GestionPropietarios } from "@/components/dominio/GestionPropietarios";
@@ -117,12 +118,12 @@ export async function ContenidoModulo({ modulo, user }: { modulo: ModuleSlug; us
           <p className="mt-2">La base de datos aún no tiene toda la estructura que necesita este módulo ({workerPendiente ? "columna de segunda área" : ""}{workerPendiente && catalogoPendiente ? " y " : ""}{catalogoPendiente ? "catálogo de áreas" : ""}{fichaAmpliadaPendiente ? "campos de contacto, licencia o nacimiento (migraciones pendientes)" : ""}). Los colaboradores existentes se muestran sin modificarlos. El alta y la edición permanecerán bloqueadas hasta que TI aplique y verifique la migración pendiente.</p>
           {tieneRol(user, "ADMIN") && <a className="mt-2 inline-block font-semibold underline" href="/api/diagnostico/colaboradores" target="_blank" rel="noopener noreferrer">Abrir diagnóstico de Colaboradores para TI</a>}
         </section>}
-        {!soloLectura && <div className="grid gap-5 lg:grid-cols-2">
-          {tieneRol(user, "ADMIN", "RRHH") && <RegistrarColaboradorForm action={op.registrarColaboradorSeguro} areas={areas} puedeCrearAcceso={tieneRol(user, "ADMIN")} />}
-          {tieneRol(user, "ADMIN", "RRHH") && <ActualizarColaboradorForm action={op.actualizarTrabajador} areas={areas} people={people.map(p => ({ id: p.id, name: p.name, document: p.document, area: p.area, secondaryArea: p.secondaryArea, active: p.active }))} />}
+        {!soloLectura && tieneRol(user,"ADMIN","RRHH") && <div className="grid gap-3 lg:grid-cols-2">
+          {tieneRol(user, "ADMIN", "RRHH") && <details className="card"><summary className="cursor-pointer font-bold">+ Registrar colaborador</summary><div className="mt-3"><RegistrarColaboradorForm action={op.registrarColaboradorSeguro} areas={areas} puedeCrearAcceso={tieneRol(user, "ADMIN")} /></div></details>}
+          {tieneRol(user, "ADMIN", "RRHH") && <details className="card"><summary className="cursor-pointer font-bold">Actualizar colaborador</summary><div className="mt-3"><ActualizarColaboradorForm action={op.actualizarTrabajador} areas={areas} people={people.map(p => ({ id: p.id, name: p.name, document: p.document, area: p.area, secondaryArea: p.secondaryArea, active: p.active }))} /></div></details>}
         </div>}
-        <DataTable title="Padrón de colaboradores" emptyMessage="Aún no hay colaboradores. Registra primero su ficha laboral única." rows={rows(people, x => ({ id: x.id, data: { Documento: x.document, Colaborador: x.name, "Área principal": x.area, "Segunda área": workerPendiente ? "No disponible (migración pendiente)" : x.secondaryArea ?? "—", Licencia: x.license ?? "—", Vence: fmt(x.licenseExpires), Estado: x.active ? "Activo" : "Inactivo" }, actions: <Link href={`/dashboard/ficha-colaborador/${x.id}`} className="text-sm font-semibold text-kcj-red hover:underline">Abrir ficha</Link> }))} />
-        {tieneRol(user, "ADMIN") && !soloLectura && <div className="space-y-3">
+        <PadronFiltrado rows={rows(people, x => ({ id: x.id, data: { Documento: x.document, Colaborador: x.name, "Área principal": x.area, "Segunda área": workerPendiente ? "No disponible (migración pendiente)" : x.secondaryArea ?? "—", Licencia: x.license ?? "—", Vence: fmt(x.licenseExpires), Estado: x.active ? "Activo" : "Inactivo" }, actions: <Link href={`/dashboard/ficha-colaborador/${x.id}`} className="text-sm font-semibold text-kcj-red hover:underline">Abrir ficha</Link> }))} />
+        {tieneRol(user, "ADMIN") && !soloLectura && <details className="card"><summary className="cursor-pointer font-bold">Administrar catálogo de áreas y fichas erróneas</summary><div className="space-y-3 mt-3">
           <Note><strong>Centro de Control · Catálogo de áreas.</strong> Las áreas de trabajo son asignaciones laborales; no son roles de acceso. Crea únicamente áreas reales de KCJ. Homologación, Flota, ROSTER y Tareo siguen siendo procesos, no áreas.</Note>
           <RecordForm title="Agregar área de trabajo al catálogo" submit="Agregar área" action={op.crearAreaTrabajo} fields={[field("name", "Nombre del área de trabajo")]} />
           <div className="grid gap-4 lg:grid-cols-2">
@@ -133,7 +134,7 @@ export async function ContenidoModulo({ modulo, user }: { modulo: ModuleSlug; us
           </div>
           <Note>La desactivación preserva el historial y solo se permite cuando ningún trabajador activo usa el área. La eliminación definitiva únicamente se permite si el registro no tiene dependencias. El DNI es único; los nombres coincidentes requieren revisión de identidad.</Note>
           <DataTable title="Áreas de trabajo disponibles" rows={rows(allAreas, x => ({ id: x.name, data: { "Área de trabajo": x.name, Estado: x.active ? "Disponible" : "Inactiva" } }))} />
-        </div>}
+        </div></details>}
       </div>;
     }
     case "propietarios": {

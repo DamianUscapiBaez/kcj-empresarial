@@ -62,8 +62,8 @@ test("Colaboradores: solo se degradan P2021 y P2022",()=>{
 });
 test("Colaboradores: formularios solo aparecen cuando esquema completo",()=>{
  const component=readFileSync("components/dominio/ContenidoModulo.tsx","utf8");
- assert.match(component,/!soloLectura\s*&&\s*<div className="grid gap-5 lg:grid-cols-2">/);
- assert.match(component,/tieneRol\(user,\s*"ADMIN"\)\s*&&\s*!soloLectura\s*&&\s*<div/);
+ assert.match(component,/!soloLectura\s*&&\s*tieneRol\(user,"ADMIN","RRHH"\)\s*&&\s*<div className="grid gap-3 lg:grid-cols-2">/);
+ assert.match(component,/tieneRol\(user,\s*"ADMIN"\)\s*&&\s*!soloLectura\s*&&\s*<details/);
  assert.match(component,/cargarColaboradoresCompat\(/);
  assert.match(component,/No disponible \(migración pendiente\)/);
 });

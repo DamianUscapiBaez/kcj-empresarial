@@ -232,9 +232,13 @@ async function resultadoAlta(operacion:string,accion:()=>Promise<void>):Promise<
  try{await accion();return {ok:true,message:"Registro guardado correctamente."};}
  catch(error:unknown){const reference=randomUUID();console.error("[KCJ_ALTA]",{operacion,reference,codigo:codigoOperacion(error)});return {ok:false,message:mensajeOperacion(error),reference};}
 }
+export async function consultarDocumentoColaborador(document:string){
+ await requireRole("ADMIN","RRHH");const doc=document.trim();if(doc.length<6||doc.length>16)return null;
+ return prisma.worker.findUnique({where:{document:doc},select:{id:true,name:true,active:true}});
+}
 export async function registrarColaboradorSeguro(form:FormData):Promise<EstadoAlta>{
  await requireRole("ADMIN","RRHH");
- return resultadoAlta("COLABORADOR",()=>crearTrabajador(form));
+ return resultadoAlta("COLABORADOR",async()=>{const doc=field(form,"document",6,16);if(await prisma.worker.findUnique({where:{document:doc},select:{id:true}}))throw new Error("El DNI/documento ya está registrado. Busca la ficha existente: no se permiten duplicados.");await crearTrabajador(form);});
 }
 export async function activarCuentaSegura(form:FormData):Promise<EstadoAlta>{
  await requireRole("ADMIN");
@@ -499,9 +503,11 @@ export async function modificarDiaRoster(form:FormData){
   await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:next.id,action:"MODIFICAR_TRABAJO_DESCANSO",payload:{previousId:r.id,previous:{kind:r.kind,shift:r.shift,reason:r.reason,version:r.version,startsAt:r.startsAt.toISOString(),endsAt:r.endsAt.toISOString()},next:{kind,shift,startsAt:startsAt.toISOString(),endsAt:endsAt.toISOString(),version:next.version},reason}}});
  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
 }
-export async function publicarRoster(form:FormData){
- const u=await requireRole(...ROLES_PUBLICAR_ROSTER),id=field(form,"id");
- await prisma.$transaction(async tx=>{
+async function avisoCambioRoster(tx:Prisma.TransactionClient,workerId:string,actorId:string,eventKey:string){
+ const account=await tx.user.findUnique({where:{workerId},select:{id:true,active:true}});if(!account?.active)return;
+ await tx.kcjNotice.createMany({data:{userId:account.id,eventKey,category:"ROSTER",senderId:actorId,expiresAt:new Date(Date.now()+7*86400000)},skipDuplicates:true});
+}
+async function publicarRegistroRoster(tx:Prisma.TransactionClient,id:string,actorId:string){
   const r=await tx.roster.findUniqueOrThrow({where:{id}});
   if(r.status!=="BORRADOR")throw new Error("El ROSTER ya fue publicado o no está en borrador");
   validarPublicacionAusencia(r.kind,r.reviewedAtHR);
@@ -512,10 +518,43 @@ export async function publicarRoster(form:FormData){
   }
   const others=await tx.roster.findMany({where:{workerId:r.workerId,status:"PUBLICADO",id:{notIn:[id,...(old?[old.id]:[])]},startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}}});
   if(others.some(x=>overlaps({startsAt:r.startsAt,endsAt:r.endsAt},x)))throw new Error("Cruce de horarios con un ROSTER ya publicado: revisa la programación antes de aprobar");
-  if(old){await tx.roster.update({where:{id:old.id,status:"PUBLICADO"},data:{status:"SUPERADO"}});await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:old.id,action:"SUPERSEDER",payload:{newId:id,reason:r.reason,version:old.version}}});}
-  await tx.roster.update({where:{id,status:"BORRADOR"},data:{status:"PUBLICADO",publishedBy:u.id,publishedAt:new Date()}});
-  await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:id,action:"PUBLICAR"}});
- },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
+  if(old){await tx.roster.update({where:{id:old.id,status:"PUBLICADO"},data:{status:"SUPERADO"}});await tx.auditLog.create({data:{userId:actorId,entity:"Roster",entityId:old.id,action:"SUPERSEDER",payload:{newId:id,reason:r.reason,version:old.version}}});}
+  await tx.roster.update({where:{id,status:"BORRADOR"},data:{status:"PUBLICADO",publishedBy:actorId,publishedAt:new Date()}});
+  await tx.auditLog.create({data:{userId:actorId,entity:"Roster",entityId:id,action:"PUBLICAR"}});
+ return r.workerId;
+}
+export async function publicarRoster(form:FormData){
+ const u=await requireRole(...ROLES_PUBLICAR_ROSTER),id=field(form,"id");
+ await prisma.$transaction(async tx=>{const workerId=await publicarRegistroRoster(tx,id,u.id);await avisoCambioRoster(tx,workerId,u.id,"roster:publicar:"+id);},{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});change();
+}
+export async function publicarRosterLoteSeguro(form:FormData):Promise<EstadoAlta>{
+ return resultadoAlta("ROSTER_LOTE",async()=>{
+ const u=await requireRole(...ROLES_PUBLICAR_ROSTER);const ids=[...new Set(form.getAll("ids").map(String))];
+ if(!ids.length||ids.length>5000)throw new Error("Selecciona entre 1 y 5000 registros para publicar.");
+ await prisma.$transaction(async tx=>{const workers=new Set<string>();for(const id of ids)workers.add(await publicarRegistroRoster(tx,id,u.id));const eventKey="roster:lote:"+randomUUID();for(const workerId of workers)await avisoCambioRoster(tx,workerId,u.id,eventKey);},{isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:60000});change();
+ });
+}
+export async function anularRosterLoteSeguro(form:FormData):Promise<EstadoAlta>{
+ return resultadoAlta("ROSTER_ANULAR",async()=>{
+ const u=await requireRole(...ROLES_PLAN_ROSTER),workerId=field(form,"workerId"),reason=field(form,"reason",5,500),scope=field(form,"scope");
+ if(!["draft","range","future"].includes(scope))throw new Error("Selecciona un alcance válido.");
+ const now=new Date();const desde=scope==="range"?instant(form,"desde"):now;const hasta=scope==="range"?instant(form,"hasta"):null;
+ if(hasta&&hasta<=desde)throw new Error("El final del período debe ser posterior al inicio.");
+ await prisma.$transaction(async tx=>{
+ const records=await tx.roster.findMany({where:{workerId,status:scope==="draft"?"BORRADOR":{in:["BORRADOR","PUBLICADO"]},...(scope==="draft"?{}:{startsAt:{gte:desde,...(hasta?{lt:hasta}:{})}})}});
+ if(!records.length&&scope!=="future")throw new Error("No hay programación elegible para anular.");
+ if(records.length>5000)throw new Error("Reduce el período: máximo 5000 registros por operación.");
+ if(scope==="future"){const stopped=await tx.rosterRegimen.updateMany({where:{workerId,active:true},data:{active:false}});if(!records.length&&!stopped.count)throw new Error("No hay programación elegible para anular.");if(stopped.count)await tx.auditLog.create({data:{userId:u.id,entity:"RosterRegimen",entityId:workerId,action:"FINALIZAR_REGIMEN",payload:{reason}}});}
+ for(const r of records){
+ if(r.status==="PUBLICADO"&&r.startsAt<=now)throw new Error("No se puede anular programación publicada histórica o iniciada.");
+ const interval={startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}};
+ if(await tx.service.findFirst({where:{workerId,status:{not:"CANCELADO"},...interval}})||await tx.timesheet.findFirst({where:{workerId,...interval}})||await tx.rosterCoverage.findFirst({where:{OR:[{titularId:workerId},{cubreId:workerId}],status:{not:"ANULADO"},...interval}})||await tx.safetyTalkReading.findFirst({where:{rosterId:r.id}}))throw new Error("La programación tiene servicios, tareos o relevos vinculados. Regulariza esas dependencias antes de anular.");
+ await tx.roster.update({where:{id:r.id},data:{status:"SUPERADO"}});
+ await tx.auditLog.create({data:{userId:u.id,entity:"Roster",entityId:r.id,action:"ANULAR_PROGRAMACION",payload:{reason,previousStatus:r.status,workerId,startsAt:r.startsAt.toISOString(),endsAt:r.endsAt.toISOString()}}});
+ }
+ if(records.some(r=>r.status==="PUBLICADO")||scope==="future")await avisoCambioRoster(tx,workerId,u.id,"roster:anular:"+randomUUID());
+ },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:60000});change();
+ });
 }
 export async function crearServicio(form:FormData){const u=await requireRole("OPERACIONES","JEFE_OPERACIONES");const startsAt=instant(form,"startsAt"),endsAt=instant(form,"endsAt");if(!validInterval({startsAt,endsAt}))throw new Error("Horas inválidas");const s=await prisma.service.create({data:{code:uniforme(field(form,"code",3,40)),customer:uniforme(field(form,"customer",2,120)),route:field(form,"route",3,300),supervisor:optionalField(form,"supervisor",150),startsAt,endsAt,mineRequired:flag(form,"mineRequired"),mineScope:flag(form,"mineRequired")?field(form,"mineScope",3,120):null}});await log(u.id,"Service",s.id,"CREAR");change();}
 export async function asignarServicio(form:FormData){

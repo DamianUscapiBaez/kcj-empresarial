@@ -55,7 +55,7 @@ test("ADMIN: evidencia ofrece botones legibles y estado de carga, no mensaje té
 });
 test("ADMIN: formulario de personal ocupa toda la anchura en su padrón",()=>{
  assert.match(content,/lg:grid-cols-2/);
- assert.match(content,/DataTable title="Padrón de colaboradores"/);
+ assert.match(content,/<PadronFiltrado/);assert.match(read("components/dominio/PadronFiltrado.tsx"),/DataTable title="Padrón de colaboradores"/);
 });
 test("ADMIN: el logo original y los permisos de procesos se conservan",()=>{
  assert.match(read("app/login/page.tsx"),/<KcjLogo/);

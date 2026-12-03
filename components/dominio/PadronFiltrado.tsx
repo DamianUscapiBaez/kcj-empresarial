@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import {DataTable,type TableRow} from '@/components/ui/fields';
+export function PadronFiltrado({rows}:{rows:TableRow[]}){
+ const [query,setQuery]=useState(''),[area,setArea]=useState(''),[state,setState]=useState(''),[page,setPage]=useState(0);
+ const norm=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('es-PE');
+ const filtered=rows.filter(r=>(!query||norm(`${r.data.Documento} ${r.data.Colaborador}`).includes(norm(query)))&&(!area||r.data['Área principal']===area||r.data['Segunda área']===area)&&(!state||r.data.Estado===state));const p=Math.min(page,Math.max(0,Math.ceil(filtered.length/25)-1));
+ const areas=[...new Set(rows.flatMap(r=>[r.data['Área principal'],r.data['Segunda área']]).filter(x=>x&&x!=='—'&&!x.startsWith('No disponible')))].sort();
+ return <section className="space-y-3"><div className="grid gap-2 sm:grid-cols-3"><label>Buscar por DNI o nombre<input type="search" className="input" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}/></label><label>Área<select className="input" value={area} onChange={e=>{setArea(e.target.value);setPage(0)}}><option value="">Todas</option>{areas.map(x=><option key={x}>{x}</option>)}</select></label><label>Estado<select className="input" value={state} onChange={e=>{setState(e.target.value);setPage(0)}}><option value="">Todos</option><option>Activo</option><option>Inactivo</option></select></label></div><DataTable title="Padrón de colaboradores" rows={filtered.slice(p*25,(p+1)*25)} emptyMessage="No hay registros que coincidan con los filtros."/><div className="flex items-center gap-2"><button className="btn-secondary" disabled={p===0} onClick={()=>setPage(p-1)}>Anterior</button><span className="text-sm">{filtered.length} coincidencias · Página {p+1}/{Math.max(1,Math.ceil(filtered.length/25))}</span><button className="btn-secondary" disabled={(p+1)*25>=filtered.length} onClick={()=>setPage(p+1)}>Siguiente</button></div>{rows.length>=300&&<p className="text-xs">Se consultan hasta 300 fichas en esta vista; la validación de documento consulta toda la base.</p>}</section>;
+}

@@ -43,7 +43,7 @@ test("Menú desplegable accesible y coherente en escritorio y móvil",()=>{
  assert.match(read("components/ui/MobileNavigation.tsx"),/showModal\(\)/);
  assert.match(layout,/MobileNavigation/);
  assert.match(read("components/ui/MobileNavigation.tsx"),/setOpen\(false\)/);
- assert.equal((layout.match(/<Navigation sections=\{sections\} showRutina=\{showRutina\} showCharlas=\{showCharlas\} showRoster=\{showRoster\} showMiCharla=\{showMiCharla\} showMisAsignaciones=\{!!user.workerId&&currentRoles.some\(r=>r!=="PROPIETARIO"\)\} showCumpleanos=\{showCumpleanos\} showMiCalendario=\{showMiCalendario\}\/>/g)??[]).length,2);
+ assert.equal((layout.match(/<Navigation sections=\{sections\} showRutina=\{showRutina\} showCharlas=\{showCharlas\} showRoster=\{showRoster\} showMiCharla=\{showMiCharla\} showMisAsignaciones=\{!!user.workerId&&currentRoles.some\(r=>\["ADMIN","RRHH","OPERACIONES","JEFE_OPERACIONES","ALMACEN"\].includes\(r\)\)\} showCumpleanos=\{showCumpleanos\} showMiCalendario=\{showMiCalendario\}\/>/g)??[]).length,2);
  assert.match(panel,/navigationForRole\(rolesParaPanel\(user,panel\)\)/);
 });
 test("Etiquetas más claras sin cambiar los identificadores de negocio",()=>{

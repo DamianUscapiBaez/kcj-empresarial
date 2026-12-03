@@ -20,5 +20,5 @@ test('Aprobación y retiro: autorización desde sesión, nombre histórico, obse
 });
 test('Aviso autenticado y privado, consulta respuesta propia y no crea asistencia',()=>{
  const s=readFileSync('app/api/charlas/alerta/route.ts','utf8');for(const x of ['currentUser()','rolesSesion(u)','canReadPersonalTalk(workerId,roles)','readings:{where:{workerId}',"'Cache-Control':'private, no-store'",'personalTalkContext(workerId,now)'])assert.ok(s.includes(x),x);assert.doesNotMatch(s,/safetyTalkReading\.create|safetyBriefing\.create/);
- const c=readFileSync('components/dominio/AlertaCharlaDiaria.tsx','utf8');assert.match(c,/setInterval\(visible,30000\)/);assert.match(c,/kcj:charla-actualizada/);assert.match(readFileSync('app/dashboard/layout.tsx','utf8'),/showMiCharla&&<AlertaCharlaDiaria/);
+ const c=readFileSync('components/dominio/AlertaCharlaDiaria.tsx','utf8');assert.match(c,/setInterval\(visible,30000\)/);assert.match(c,/kcj:charla-actualizada/);assert.match(readFileSync('app/dashboard/layout.tsx','utf8'),/showMiCharla&&panel==="conductor"&&<AlertaCharlaDiaria/);
 });

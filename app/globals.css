@@ -456,3 +456,10 @@ body { background-color: var(--kcj-page); color: var(--kcj-text); }
 .kcj-roster-worker-list input { flex-shrink:0; accent-color:var(--kcj-action); }
 @media(max-width:640px){.kcj-roster-grid .kcj-roster-name{min-width:120px;width:140px;max-width:140px;}}
 @media print{.kcj-roster-grid .kcj-roster-name{position:static;}}
+
+/* ROSTER: códigos compactos, ancho de cada día uniforme, nombres legibles. */
+.kcj-roster-grid th:not(.kcj-roster-name),.kcj-roster-grid td{min-width:58px;width:58px;max-width:58px;white-space:normal;overflow-wrap:anywhere;}
+.kcj-roster-grid thead th{position:sticky;top:0;z-index:2;}
+.kcj-roster-grid thead .kcj-roster-name{z-index:4;}
+.kcj-roster-scroll{max-height:65vh;overflow:auto;}
+@media print{.kcj-roster-scroll{max-height:none;overflow:visible}.kcj-roster-grid thead th{position:static;}}

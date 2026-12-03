@@ -24,10 +24,10 @@ test('cuatro alternativas y calificación no oficial por aciertos',()=>{
  assert.throws(()=>validarRespuesta(['a','b','c','d'],'E'));
  assert.deepEqual(calificarSimulacro([{id:'1',correctOption:'B'},{id:'2',correctOption:'A'}],{'1':'B','2':'C'}),{aciertos:1,total:2,porcentaje:50});
 });
-test('preparación práctica sin evaluación e interfaz restringida a conductor o editor',()=>{
+test('material práctico histórico se conserva pero no se ofrece en la interfaz teórica',()=>{
  assert.equal(TIPOS_PRACTICOS.length,4);
  assert.equal(PRACTICO_TECSUP,'TEC_PRACTICO_VIDEO');
  const view=readFileSync(new URL('../components/dominio/ContenidoSimulacros.tsx',import.meta.url),'utf8');
- assert.match(view,/esTecsup&&\(roles\.includes\("CONDUCTOR"\)\|\|editor\)/);
+ assert.doesNotMatch(view,/Preparación para examen práctico TECSUP/);assert.match(view,/Selecciona tu curso/);
  assert.doesNotMatch(view,/topicCode\s*:\s*PRACTICO_TECSUP.*correctOption/s);
 });

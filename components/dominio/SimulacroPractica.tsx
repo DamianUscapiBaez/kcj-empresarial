@@ -1,0 +1,11 @@
+'use client';
+import {useState} from 'react';
+import {comprobarRespuestaPractica} from '@/app/actions-simulacros';
+type Q={id:string;statement:string;optionA:string;optionB:string;optionC:string;optionD:string};
+const letters=['A','B','C','D'] as const;
+export function SimulacroPractica({topic,version,questions}:{topic:string;version:string;questions:Q[]}){
+ const [i,setI]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState<Awaited<ReturnType<typeof comprobarRespuestaPractica>>|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);const q=questions[i];if(!q)return <p>No hay preguntas disponibles.</p>;
+ async function check(){setBusy(true);setError('');try{setFeedback(await comprobarRespuestaPractica({topicCode:topic,questionId:q.id,answer,version}));}catch{setError('No se pudo comprobar la respuesta. Si el curso cambió, vuelve a abrirlo.');}finally{setBusy(false);}}
+ function next(n:number){setI(n);setAnswer('');setFeedback(null);setError('');}
+ return <div className="card space-y-4"><p className="text-sm">Modo práctica · Pregunta {i+1} / {questions.length}. No registra nota ni asistencia.</p><fieldset className="space-y-3"><legend className="text-lg font-bold mb-2">{q.statement}</legend>{letters.map(l=><label key={l} className="flex gap-3 border rounded-lg p-3"><input type="radio" name="practiceAnswer" checked={answer===l} disabled={busy||!!feedback} onChange={()=>setAnswer(l)}/>{l}. {q[`option${l}`]}</label>)}</fieldset>{feedback&&<p role="status" className="rounded-lg border p-3"><strong>{feedback.correct?'Respuesta correcta':'Respuesta incorrecta'}</strong><br/>Respuesta: {feedback.letter}. {feedback.text}{feedback.explanation&&<><br/><span className="mt-2 block">{feedback.explanation}</span></>}</p>}{error&&<p role="alert">{error}</p>}<div className="flex flex-wrap gap-2"><button className="btn-secondary" disabled={busy||i===0} onClick={()=>next(i-1)}>Anterior</button>{!feedback?<button className="btn" disabled={!answer||busy} onClick={check}>Comprobar respuesta</button>:<button className="btn" onClick={()=>next((i+1)%questions.length)}>{i===questions.length-1?'Volver a empezar':'Siguiente'}</button>}</div></div>;
+}
