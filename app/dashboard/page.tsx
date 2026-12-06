@@ -6,7 +6,7 @@ import {modules,canAccess,type ModuleSlug} from "@/lib/modulos";
 import {navigationForRole,labelsNavegacion} from "@/lib/navegacion-kcj";
 import {requireUser} from "@/lib/auth";
 import {panelActual} from "@/lib/panel-sesion";
-import {panelesDisponibles,rolesParaPanel} from "@/lib/paneles-kcj";
+import {panelesDisponibles,rolesParaPanel,identidadPanel} from "@/lib/paneles-kcj";
 import {redirect} from "next/navigation";
 import {UIIcon,moduleIcon} from "@/components/ui/ModuleIcon";
 
@@ -71,7 +71,7 @@ export default async function Dashboard(){
    <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
     <div>
      <p className="text-xs font-bold uppercase tracking-[.2em] text-[#F8D7DE]">Panel de control</p>
-     <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Bienvenido a KCJ CONTROL</h1>
+     <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Bienvenido(a), {identidadPanel(user,panel).name}</h1>
      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Gestión integrada de KCJ PERÚ S.A.C. Consulta información y accede a los procesos autorizados para tus funciones autorizadas.</p>
     </div>
     <div className="shrink-0 rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-xs text-slate-200"><span className="block text-[10px] uppercase tracking-widest text-slate-400">Fecha de consulta</span><span className="mt-1 block font-semibold capitalize">{date}</span></div>

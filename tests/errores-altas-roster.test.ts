@@ -11,7 +11,7 @@ test('Diagnóstico de tablas/columnas, conexión, duplicidad y transacción sin 
  assert.equal(codigoOperacion({code:'SECRET'}),'SIN_CODIGO');assert.doesNotMatch(mensajeOperacion(new Error('SECRET')),/SECRET/);
 });
 test('Validación ROSTER de fechas y cruces se comunica sin convertir el fallo en éxito',()=>{
- for(const m of ['La proyección masiva debe iniciar en el futuro.','Existe programación que se cruza con el lote; no se guardó ningún registro.','Solo conductores activos.'])assert.equal(mensajeOperacion(new Error(m)),m);
+ for(const m of ['Existe programación que se cruza con el lote; no se guardó ningún registro.','Solo conductores activos.'])assert.equal(mensajeOperacion(new Error(m)),m);
  assert.match(read('app/actions-relevos.ts'),/proyectarGuardiasSeguro[\s\S]+requireRole\(\.\.\.ROLES_PLAN_ROSTER\)[\s\S]+await proyectarGuardias\(form\)[\s\S]+ok:false/);
  assert.match(read('components/dominio/RosterProyectarCiclo.tsx'),/useAltaSegura\(proyectarGuardiasSeguro/);
 });

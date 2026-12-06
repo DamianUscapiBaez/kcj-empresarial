@@ -43,3 +43,12 @@ export function rolesParaPanel(user:CuentaConRoles,panel:PanelKCJ):Role[]{
  }
  return roles.filter(r=>r!=="CONDUCTOR"&&r!=="PROPIETARIO");
 }
+
+/** Identificación de la cuenta autenticada, sin inferir áreas a partir del rol principal. */
+export function identidadPanel(user:CuentaConRoles&{displayName:string;worker?:{name:string}|null},panel:PanelKCJ){
+ const name=user.worker?.name?.trim()||user.displayName.trim()||'Usuario sin nombre registrado';
+ const roles=rolesParaPanel(user,panel);
+ const area=panel==='administrativo'?(roles.includes('ADMIN')?'Centro de Control':roles.filter(r=>!['HOMOLOGACION','ALMACEN','INSTRUCTOR'].includes(r)).map(r=>TITULOS_AREA[r]??r.replaceAll('_',' ')).join(' · ')||roles.map(r=>TITULOS_AREA[r]??r.replaceAll('_',' ')).join(' · ')||nombrePanel(panel)):nombrePanel(panel);
+ const initials=name.split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
+ return {name,area,initials};
+}

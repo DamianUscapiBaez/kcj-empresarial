@@ -20,10 +20,10 @@ export function AlertaCharlaDiaria(){
  },[pathname]);
  if(!alert||pathname==='/dashboard/charlas-seguridad/mi-charla')return null;
  const required=alert.mode==='OBLIGATORIA';
- return <section role="status" className={'card space-y-2 border-l-4 '+(required?'!border-l-kcj-red':'border-kcj-border')}>
-  <h2 className="font-bold text-lg">{required?'🔔 Charla de seguridad pendiente':'Charla de seguridad disponible'}</h2>
+ return <section role="status" className={'card flex flex-wrap items-center justify-between gap-2 border-l-4 print:hidden '+(required?'!border-l-kcj-red':'border-kcj-border')}>
+  <div className="min-w-0 flex-1"><h2 className="font-bold text-base">{required?'🔔 Charla de seguridad pendiente':'Charla de seguridad disponible'}</h2>
   <p>{alert.title} · {alert.day.split('-').reverse().join('/')}</p>
-  <p className="text-sm">{required?'Lee y responde las dos preguntas durante tu jornada.':alert.mode==='VOLUNTARIA'?'Lectura voluntaria fuera de jornada, sin penalización.':'Puedes leer y responder. Tu jornada aún no está verificada; no se presume incumplimiento.'} Realiza la actividad en un lugar seguro, nunca mientras conduces.</p>
+  <p className="text-sm">{required?'Lee y responde las dos preguntas durante tu jornada.':alert.mode==='VOLUNTARIA'?'Lectura voluntaria fuera de jornada, sin penalización.':'Puedes leer y responder. Tu jornada aún no está verificada; no se presume incumplimiento.'} Realiza la actividad en un lugar seguro, nunca mientras conduces.</p></div>
   <Link className="btn inline-flex" href="/dashboard/charlas-seguridad/mi-charla">Leer mi charla de seguridad</Link>
  </section>;
 }

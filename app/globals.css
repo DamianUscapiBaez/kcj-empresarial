@@ -463,3 +463,34 @@ body { background-color: var(--kcj-page); color: var(--kcj-text); }
 .kcj-roster-grid thead .kcj-roster-name{z-index:4;}
 .kcj-roster-scroll{max-height:65vh;overflow:auto;}
 @media print{.kcj-roster-scroll{max-height:none;overflow:visible}.kcj-roster-grid thead th{position:static;}}
+
+/* Identidad visible en el encabezado también en teléfonos y tablets. */
+@media(max-width:1279px){
+ .kcj-anchor,.kcj-shell #contenido [id] { scroll-margin-top:168px; }
+ .kcj-header-inner > :first-child { min-width:0; }
+ .kcj-header-logo { max-width:100%; }
+ .kcj-header-logo img { max-width:100%; object-fit:contain; }
+}
+@media(max-width:374px){
+ .kcj-header-inner { column-gap:4px; padding-inline:8px; }
+ .kcj-header-logo img { width:76px; height:36px; }
+}
+
+/* KCJ CONNECT: navegación independiente y calendario personal compacto. */
+.kcj-connect-hero { border-left:4px solid var(--kcj-accent,#a6263a); }
+.kcj-personal-calendar { max-width: 960px; margin-inline:auto; }
+.kcj-personal-day { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; min-width:0; padding:4px 1px; border:2px solid transparent; border-radius:9px; text-decoration:none; font-size:0.94rem; line-height:1.2; }
+.kcj-personal-day span { font-size:0.7rem; font-weight:600; overflow-wrap:anywhere; max-width:100%; }
+.kcj-day-trabajo { background:#c7dfcf; color:#203b2b; }
+.kcj-day-descanso { background:#e2e5e9; color:#374151; }
+.kcj-day-traslado { background:#c9deed; color:#203b50; }
+.kcj-day-bajada { background:#f1dbb5; color:#584018; }
+.kcj-day-otro { background:#e2d8e9; color:#47304e; }
+.kcj-day-vacio { background:var(--kcj-subtle,#f1f3f5); color:inherit; }
+.kcj-day-selected { outline:2px solid var(--kcj-accent,#a6263a); outline-offset:-2px; }
+.kcj-personal-day:focus-visible { outline:3px solid var(--kcj-accent,#a6263a); }
+@media(max-width:359px){.kcj-personal-day{min-height:50px;font-size:.84rem}.kcj-personal-day span{font-size:.64rem}}
+@media print {.kcj-personal-calendar{max-width:none}.kcj-personal-day{print-color-adjust:exact;-webkit-print-color-adjust:exact;min-height:42px}.kcj-personal-calendar .card{box-shadow:none;break-inside:avoid}}
+.kcj-connect .kcj-record-table td { white-space:normal; }
+.kcj-connect section.card > div.text-center { padding-top:1rem; padding-bottom:1rem; }
+@media print{.kcj-personal-calendar details,.kcj-personal-calendar .print\:hidden{display:none!important;}}

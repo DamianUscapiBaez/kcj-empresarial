@@ -8,7 +8,7 @@ import {consultaMonitoreo} from '@/lib/acceso-charlas';
 import {ThemeToggle} from "@/components/ui/ThemeToggle";
 import {rolesActivos} from "@/lib/permisos-kcj";
 import {panelActual} from "@/lib/panel-sesion";
-import {panelesDisponibles,rolesParaPanel,nombrePanel} from "@/lib/paneles-kcj";
+import {panelesDisponibles,rolesParaPanel,nombrePanel,identidadPanel} from "@/lib/paneles-kcj";
 import {redirect} from "next/navigation";
 import Link from "next/link";
 import {requireUser} from "@/lib/auth";
@@ -56,7 +56,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
  const showMiCalendario=!!user.workerId&&currentRoles.some(r=>r!=='PROPIETARIO');
  const showCumpleanos=currentRoles.some(r=>['ADMIN','RRHH','GERENCIA'].includes(r));
  let saludo=false;if(showMiCalendario){try{const own=await prisma.worker.findUnique({where:{id:user.workerId!},select:{birthDate:true}});saludo=cumpleHoy(own?.birthDate??null,hoyPeru());}catch(e){if(!errorEstructuraPrisma(e))console.error('[KCJ] Consulta de cumpleaños no disponible');}}
- const initials=user.displayName.trim().split(/\s+/).map(w=>w.charAt(0)).slice(0,2).join("").toUpperCase();
+ const identity=identidadPanel(user,panel);
  return <div className="kcj-shell min-h-screen xl:grid xl:grid-cols-[260px_minmax(0,1fr)]">
   <aside className="hidden xl:sticky xl:top-0 xl:flex xl:h-screen xl:flex-col xl:overflow-y-auto border-r border-kcj-border bg-kcj-sidebar text-kcj-charcoal">
    <div className="border-b border-kcj-border px-5 pb-6 pt-6">
@@ -73,7 +73,7 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
   </aside>
   <div className="flex min-w-0 flex-col">
    <header className="kcj-topbar sticky top-0 z-30 border-b border-kcj-border bg-white/95 backdrop-blur-xl">
-    <div className="kcj-header-inner mx-auto flex min-h-[64px] max-w-[1536px] items-center justify-between gap-2 px-3 sm:px-5 xl:px-6">
+    <div className="kcj-header-inner mx-auto grid min-h-[64px] max-w-[1536px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-3 py-2 sm:px-5 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:px-6">
      <div className="flex min-w-0 items-center gap-3">
       <div className="xl:hidden"><KcjLogo className="kcj-header-logo"/></div>
       <div className="hidden border-l-2 border-kcj-red pl-3 xl:block">
@@ -81,11 +81,9 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
        <p className="text-xs text-slate-500">Control y gestión empresarial</p>
       </div>
      </div>
-     <div className="flex min-w-0 items-center gap-2">
+     <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-center justify-end gap-1 sm:gap-2 xl:col-start-3">
       <ThemeToggle scope={user.id}/>
       {(showMiCharla||categoriesFor(currentRoles).length>0)&&<Link href="/dashboard/notificaciones" aria-label="Centro de notificaciones" className="kcj-focus shrink-0 rounded-lg border border-kcj-border p-2 text-xs font-bold" title="Notificaciones">🔔 <span className="hidden sm:inline">Avisos</span></Link>}
-      <div className="hidden min-w-0 text-right 2xl:block"><p className="truncate text-sm font-semibold text-slate-800">{user.role==="ADMIN"?"Centro de Control":user.displayName}</p><p className="text-xs text-[#56636F]">{panel==="conductor"?"Panel Conductor · KCJ CONNECT":panel.startsWith("area:")?`Panel de ${nombrePanel(panel)}`:user.role==="ADMIN"?`Administración principal · ${user.displayName}`:user.role.replaceAll("_"," ")}</p></div>
-      <div title={user.displayName} className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-kcj-charcoal text-xs font-bold text-white sm:grid">{initials||"KC"}</div>
       {dual&&<Link href="/seleccionar-panel" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar área</Link>}
       <Link href="/cambiar-clave" className="kcj-focus hidden rounded-lg border border-kcj-border px-3 py-2 text-xs font-semibold text-kcj-charcoal hover:bg-kcj-redSoft xl:inline-flex">Cambiar mi contraseña</Link><div className="hidden xl:block"><SignOut/></div>
       <MobileNavigation>
@@ -95,6 +93,14 @@ export default async function DashboardLayout({children}:{children:React.ReactNo
        <Link href="/dashboard/acerca-del-sistema" className="mt-4 block rounded-lg border border-kcj-border bg-white p-2 text-sm font-medium text-kcj-charcoal">Acerca del sistema</Link>
        <form action={logout} className="mt-4 border-t border-kcj-border pt-3"><button type="submit" className="w-full rounded-lg bg-white p-2 text-sm font-medium text-kcj-charcoal">Cerrar sesión</button></form>
       </MobileNavigation>
+     </div>
+     <div aria-label="Identificación de sesión activa" className="kcj-session-identity col-span-2 row-start-2 flex min-w-0 items-center gap-2 border-t border-kcj-border pt-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:border-t-0 xl:pt-0">
+      <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-kcj-charcoal text-xs font-bold text-white">{identity.initials}</span>
+      <div className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
+       <p className="text-xs text-kcj-muted">Sesión activa</p>
+       <p className="text-sm font-bold leading-snug text-kcj-charcoal">{identity.name}</p>
+       <p className="text-xs leading-snug text-kcj-muted">{identity.area}</p>
+      </div>
      </div>
     </div>
    </header>

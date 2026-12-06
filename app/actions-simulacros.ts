@@ -14,7 +14,7 @@ import {randomUUID} from "node:crypto";
 import {field,optionalField} from "@/lib/form";
 import {requireEvidenceOwned} from "@/lib/evidencias";
 import {prisma} from "@/lib/prisma";
-import {calificarSimulacro,esTema,esMaterial,puedePracticar,validarRespuesta,PRACTICO_TECSUP,TIPOS_PRACTICOS,TEMAS_SIMULACROS} from "@/lib/simulacros-kcj";
+import {calificarSimulacro,esTema,puedePracticar,validarRespuesta,PRACTICO_TECSUP,TIPOS_PRACTICOS,TEMAS_SIMULACROS} from "@/lib/simulacros-kcj";
 
 const refrescar=()=>{revalidatePath("/dashboard/simulacros-tecsup");revalidatePath("/dashboard/simulacros-mmg");};
 const editor=()=>requireRole("ADMIN","INSTRUCTOR");

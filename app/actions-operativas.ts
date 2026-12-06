@@ -512,6 +512,11 @@ async function publicarRegistroRoster(tx:Prisma.TransactionClient,id:string,acto
   if(r.status!=="BORRADOR")throw new Error("El ROSTER ya fue publicado o no está en borrador");
   validarPublicacionAusencia(r.kind,r.reviewedAtHR);
   if(r.kind!=="GUARDIA"&&await tx.service.findFirst({where:{workerId:r.workerId,status:{in:["ASIGNADO","EN_CURSO"]},startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}}}))throw new Error("Existe un servicio asignado o en curso: regulariza la programación antes de publicar descanso, traslado o ausencia.");
+  // La programación retroactiva no cambia trabajo acreditado ni servicios ya realizados.
+  if(r.kind!=="GUARDIA"&&r.startsAt<new Date()){
+   const interval={startsAt:{lt:r.endsAt},endsAt:{gt:r.startsAt}};
+   if(await tx.timesheet.findFirst({where:{workerId:r.workerId,status:"VALIDADO",hours:{gt:0},...interval}})||await tx.service.findFirst({where:{workerId:r.workerId,status:"FINALIZADO",...interval}}))throw new Error("El descanso, traslado o ausencia se cruza con trabajo histórico registrado. Revisa el ROSTER sin modificar el tareo validado ni el servicio finalizado.");
+  }
   const old=r.replacesRosterId?await tx.roster.findUniqueOrThrow({where:{id:r.replacesRosterId}}):null;
   if(old){if(old.status!=="PUBLICADO"||old.workerId!==r.workerId||old.startsAt<=new Date())throw new Error("La versión anterior dejó de ser rectificable.");
    const linked=await tx.service.findMany({where:{workerId:r.workerId,status:{in:["ASIGNADO","EN_CURSO"]},startsAt:{lt:old.endsAt},endsAt:{gt:old.startsAt}}});if(linked.some(s=>r.kind!=="GUARDIA"||s.startsAt<r.startsAt||s.endsAt>r.endsAt))throw new Error("La rectificación deja servicios sin cobertura. Regulariza asignaciones primero.");
@@ -520,7 +525,7 @@ async function publicarRegistroRoster(tx:Prisma.TransactionClient,id:string,acto
   if(others.some(x=>overlaps({startsAt:r.startsAt,endsAt:r.endsAt},x)))throw new Error("Cruce de horarios con un ROSTER ya publicado: revisa la programación antes de aprobar");
   if(old){await tx.roster.update({where:{id:old.id,status:"PUBLICADO"},data:{status:"SUPERADO"}});await tx.auditLog.create({data:{userId:actorId,entity:"Roster",entityId:old.id,action:"SUPERSEDER",payload:{newId:id,reason:r.reason,version:old.version}}});}
   await tx.roster.update({where:{id,status:"BORRADOR"},data:{status:"PUBLICADO",publishedBy:actorId,publishedAt:new Date()}});
-  await tx.auditLog.create({data:{userId:actorId,entity:"Roster",entityId:id,action:"PUBLICAR"}});
+  await tx.auditLog.create({data:{userId:actorId,entity:"Roster",entityId:id,action:"PUBLICAR",payload:{retroactiva:r.startsAt<new Date(),startsAt:r.startsAt.toISOString(),endsAt:r.endsAt.toISOString()}}});
  return r.workerId;
 }
 export async function publicarRoster(form:FormData){

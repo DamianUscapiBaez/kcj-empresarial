@@ -9,10 +9,10 @@ test('La cabecera usa el logo original y menú móvil hasta 1280 px, sin deshabi
  assert.match(root,/width:"device-width",initialScale:1/);
  assert.doesNotMatch(root,/userScalable:false|maximumScale:1/);
 });
-test('Las acciones frecuentes de CONNECT llevan a secciones existentes y no crean nuevas operaciones',()=>{
+test('Las acciones frecuentes de CONNECT llevan a vistas independientes y conservan operaciones',()=>{
  const view=read('components/dominio/ContenidoModulo.tsx'), links=read('components/dominio/ConnectQuickActions.tsx');
  for(const id of ['mis-servicios','mi-checklist','mis-pausas','reportar-evento']){
-  assert.ok(links.includes(`href:"#${id}"`)); assert.ok(view.includes(`id="${id}"`));
+  assert.ok(links.includes(`href:connectHref('${id}')`)); assert.ok(view.includes(`id="${id}"`)); assert.ok(view.includes(`view==="${id}"`));
  }
  assert.match(links,/href:"\/dashboard\/mis-guardias"/);assert.match(links,/href:"\/dashboard\/simulacros-tecsup"/);
  assert.match(links,/navigator.onLine/);assert.match(links,/No se garantiza el guardado sin internet/);

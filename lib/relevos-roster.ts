@@ -113,3 +113,12 @@ export function proyectarSegmentoKCJ(c:RegimenKCJConfig,desde:string,hasta:strin
  const rs=proyectarRotacion(previous?sumarDiaCivilRoster(desde,-1):desde,count+(previous?1:0),rotated,h.horaDia,h.horaNoche,h.duracion).slice(previous?1:0);
  return rs.map((r,i)=>{const n=((offset+i-1)%len)+1;return {...r,plannedCivilDay:sumarDiaCivilRoster(desde,i),cycleDay:n<=c.workDays?n:n-c.workDays,descentOnLastWorkDay:n===c.workDays,ascentOnLastRestDay:n===len};});
 }
+
+/** Régimen permanente: conserva la subida real y cubre el presente sin superar el límite de lote. */
+export function finProyeccionPermanenteRoster(desde:string,now=new Date()){
+ const hoy=fechaPeruDia(now.toISOString());
+ const limite=sumarDiaCivilRoster(desde,365);
+ if(hoy>limite)throw new Error('Para un régimen permanente, la fecha de subida debe permitir cubrir el día actual dentro de 366 días. Proyecta los períodos históricos por separado.');
+ const objetivo=sumarDiaCivilRoster(desde>hoy?desde:hoy,89);
+ return objetivo<limite?objetivo:limite;
+}
